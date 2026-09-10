@@ -1,0 +1,14 @@
+name = "drill-lean"
+version = "0.1.0"
+defaultTargets = ["drill-lean"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "DrillLean"
+
+[[lean_exe]]
+name = "drill-lean"
+root = "Main"
