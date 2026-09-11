@@ -15,7 +15,7 @@ example (A : Type)
     (hp : ∀ x : A, P x) :
     ∀ x : A, Q x := by
     intro x
-    exact (hpq x) (hp x)
+    exact (hpq x) (hp x) -- я тут сто лет пытался объяснить этому говну в каком порядке это надо применить
 
 
 -- 2
@@ -32,7 +32,9 @@ example (A : Type)
     (P Q : A → Prop)
     (h : ∃ x : A, P x ∧ Q x) :
     ∃ x : A, Q x ∧ P x := by
-  sorry
+    cases h with
+    | intro x hx =>
+    exact Exists.intro x hx.symm -- я даже не знаю как прочитать это доказательство по-человечески
 
 
 -- 3
@@ -50,7 +52,9 @@ example (P Q R : Prop)
     (hpq : P ↔ Q)
     (hqr : Q → R) :
     P → R := by
-  sorry
+    intro a
+    have h := hpq.1 a
+    exact hqr h
 
 
 -- 4
@@ -70,8 +74,11 @@ example (P Q R S : Prop)
     (hp : P → R ∧ S)
     (hq : Q → R ∧ S) :
     R := by
-  sorry
-
+  cases h with
+  | inl h =>
+  exact (hp h).1
+  | inr h =>
+  exact (hq h).1
 
 -- 5
 --
@@ -89,7 +96,11 @@ example (A : Type)
     (hiff : ∀ x : A, P x ↔ Q x)
     (hex : ∃ x : A, P x) :
     ∃ x : A, Q x := by
-  sorry
+    cases hex with
+    | intro x h =>
+    have hiff_rv := (hiff x).1
+    have _2 := hiff_rv h
+    exact Exists.intro x _2
 
 
 -- 6
@@ -111,8 +122,11 @@ example (A : Type)
     (hPa : P a)
     (hQb : Q b) :
     ∃ x : A, P x ∧ Q x := by
-  sorry
-
+    apply Exists.intro a
+    constructor
+    · exact hPa
+    · rw [hab] at *
+      exact hQb
 
 -- 7
 --
@@ -131,7 +145,9 @@ example (P Q : Prop)
     (hpq : P → Q)
     (hnq : ¬ Q) :
     ¬ P := by
-  sorry
+    intro p
+    have q:= hpq p
+    exact hnq q
 
 
 -- 8
@@ -153,4 +169,10 @@ example (A : Type)
     (hp : ∀ x : A, P x → R)
     (hq : ∀ x : A, Q x → R) :
     R := by
-  sorry
+    cases hex with
+    | intro a h =>
+      cases h with
+      | inl hlhs =>
+        exact hp a hlhs
+      | inr hrhs =>
+        exact hq a hrhs
