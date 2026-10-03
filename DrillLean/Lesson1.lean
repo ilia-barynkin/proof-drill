@@ -1,96 +1,101 @@
--- intro: если цель A → B, вводим A как гипотезу
-example (A B : Prop) (h : B) : A → B := by
-  intro hA
-  exact h
+-- 1
+-- Дано: из P следует Q, из Q следует R.
+-- Нужно доказать: из P следует R.
+-- Можно использовать: intro, применение гипотез как функций, exact, apply.
+
+example (P Q R : Prop)
+    (hpq : P → Q)
+    (hqr : Q → R) :
+    P → R := by
+  intro hp
+  exact hqr (hpq hp)
 
 
--- constructor: если цель A ∧ B, разбиваем её на две цели
-example (A B : Prop) (hA : A) (hB : B) : A ∧ B := by
+--2
+
+-- Дано: пара, внутри которой лежат P ∧ Q и R.
+-- Нужно собрать P ∧ (Q ∧ R).
+-- Можно использовать: intro, constructor, .1, .2, .left, .right.
+
+example (P Q R : Prop) :
+    (P ∧ Q) ∧ R → P ∧ (Q ∧ R) := by
+  intro hpqr
   constructor
-  · exact hA
-  · exact hB
+  · exact hpqr.1.1
+  · constructor
+    · exact hpqr.1.2
+    · exact hpqr.2
 
 
--- .1 / .2: достать части из A ∧ B
-example (A B : Prop) (h : A ∧ B) : B := by
-  exact h.2
+--3
+-- Дано: P эквивалентно Q.
+-- Нужно построить направление от Q к P.
+-- Можно использовать: intro, .1, .2, применение импликации, exact.
 
--- то же самое можно писать как .left / .right
-example (A B : Prop) (h : A ∧ B) : A := by
-  exact h.left
-
-
--- применение функции / импликации
-example (A B : Prop) (f : A → B) (hA : A) : B := by
-  exact f hA
+example (P Q : Prop)
+    (h : P ↔ Q) :
+    Q → P := by
+  intro hq
+  exact h.2 hq
 
 
--- apply: если f : A → B, а цель B,
--- Lean заменит цель B на цель A
-example (A B : Prop) (f : A → B) (hA : A) : B := by
-  apply f
-  exact hA
+
+--4
+-- Дано: и из P, и из Q можно получить R.
+-- Нужно доказать R, если известно только P ∨ Q.
+-- Можно использовать: intro, cases, exact, применение гипотез.
+
+example (P Q R : Prop)
+    (hp : P → R)
+    (hq : Q → R) :
+    P ∨ Q → R := by
+  intro hpqr
+  cases hpqr with
+  | inl hpqr_l =>
+    exact hp hpqr_l
+  | inr hpqr_r =>
+    exact hq hpqr_r
 
 
--- cases для A ∨ B
-example (A B C : Prop)
-    (h : A ∨ B)
-    (ha : A → C)
-    (hb : B → C) : C := by
+--5
+-- Дано: существует некоторый объект x, для которого одновременно верны P x и Q x.
+-- Нужно доказать: существует объект, для которого верно Q.
+-- Можно использовать: cases, .1/.2, Exists.intro, exact.
+
+example (A : Type)
+    (P Q : A → Prop)
+    (h : ∃ x : A, P x ∧ Q x) :
+    ∃ x : A, Q x := by
   cases h with
-  | inl hA =>
-      exact ha hA
-  | inr hB =>
-      exact hb hB
+  | intro x hpqa =>
+    apply Exists.intro x
+    exact hpqa.2
 
 
--- match: та же общая идея разбора значения,
--- только выражением
-example (A B : Prop) (h : A ∧ B) : B := by
-  exact match h with
-  | And.intro hA hB => hB
+--6
+-- Дано: P выполняется для любого объекта A.
+-- Нужно доказать: для любого объекта одновременно верны P x и ещё раз P x.
+-- Можно использовать: intro, применение h к конкретному объекту, constructor, exact.
+
+example (A : Type)
+    (P : A → Prop)
+    (h : ∀ x : A, P x) :
+    ∀ x : A, P x ∧ P x := by
+    intro x
+    constructor
+    · exact h x
+    · exact h x
 
 
--- ∃: указать конкретный объект и доказательство свойства
-example (A : Type) (P : A → Prop)
-    (a : A) (ha : P a) : ∃ x : A, P x := by
-  exact Exists.intro a ha
+--7
+-- Дано: a = b и b = c.
+-- Нужно получить равенство в обратную сторону: c = a.
+-- Можно использовать: rw, .symm, exact
 
-
--- ∀: гипотезу "для любого x" можно применить к конкретному x
-example (A : Type) (P : A → Prop)
-    (h : ∀ x : A, P x)
-    (a : A) : P a := by
-  exact h a
-
-
--- ↔: .1 идёт слева направо, .2 справа налево
-example (A B : Prop) (h : A ↔ B) (hA : A) : B := by
-  exact h.1 hA
-
-example (A B : Prop) (h : A ↔ B) (hB : B) : A := by
-  exact h.2 hB
-
-
--- rw: переписать одно равное выражение в другое
-example (a b c : Nat)
+example (A : Type)
+    (a b c : A)
     (hab : a = b)
-    (hbc : b = c) : a = c := by
-  rw [hab]
-  exact hbc
-
-
--- .symm: развернуть равенство
-example (A : Type) (a b : A) (h : a = b) : b = a := by
-  exact h.symm
-
-
--- unfold: раскрыть собственное определение
-def Twice (P : Prop) : Prop :=
-  P ∧ P
-
-example (P : Prop) (h : P) : Twice P := by
-  unfold Twice
-  constructor
-  · exact h
-  · exact h
+    (hbc : b = c) :
+    c = a := by
+  rw [←hab] at hbc
+  rw [←hbc]

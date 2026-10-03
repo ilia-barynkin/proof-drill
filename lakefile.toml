@@ -5,6 +5,7 @@ defaultTargets = ["drill-lean"]
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
+rev = "v4.34.0"
 
 [[lean_lib]]
 name = "DrillLean"
