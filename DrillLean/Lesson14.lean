@@ -1,6 +1,7 @@
 import Mathlib
 
 open Filter
+open scoped Topology
 
 set_option autoImplicit false
 
@@ -23,6 +24,15 @@ namespace PositiveLimitPractice
 
 -- theorem point_pos_from_near ...
 
+theorem point_pos_from_near
+    (x: ℝ)
+    (L: ℝ)
+    (hL: L > 0)
+    (h: |x - L| < L / 2):
+    0 < x := by
+    rw [abs_lt] at h
+    linarith
+
 
 /- ============================================================
    2. tail_near_half
@@ -43,8 +53,17 @@ namespace PositiveLimitPractice
 с ε = L / 2.
 -/
 
--- theorem tail_near_half ...
-
+theorem tail_near_half
+    (u: ℕ → ℝ)
+    (L: ℝ)
+    (h: Tendsto u atTop (𝓝 L))
+    (hL: L > 0):
+    ∃ N, ∀ n ≥ N, |u n - L| < L / 2 := by
+    simp only [Metric.tendsto_atTop, Real.dist_eq] at h
+    have : L / 2 > 0 := by
+        linarith
+    specialize h (L / 2) this
+    exact h
 
 /- ============================================================
    3. eventually_positive
@@ -64,8 +83,18 @@ namespace PositiveLimitPractice
 Используй две предыдущие теоремы.
 -/
 
--- theorem eventually_positive ...
-
+theorem eventually_positive
+    (u: ℕ → ℝ)
+    (L: ℝ)
+    (hL: L > 0)
+    (h: Tendsto u atTop (𝓝 L)):
+    ∃ N: ℕ, ∀ n ≥ N, 0 < u n := by
+    have htnh := tail_near_half u L h hL
+    rcases htnh with ⟨N, h⟩
+    apply Exists.intro N
+    intros n hn
+    have hppfn := point_pos_from_near (u n) L hL (h n hn)
+    exact hppfn
 
 /- ============================================================
    4. eventually_above_half_limit
@@ -85,7 +114,13 @@ namespace PositiveLimitPractice
 удобно переиспользовать, а какие нет.
 -/
 
--- theorem eventually_above_half_limit ...
+theorem eventually_above_half_limit
+    (u: ℕ -> ℝ)
+    (L: ℝ)
+    (hL: L > 0)
+    (h: Tendsto u atTop (𝓝 L)):
+    ∃ N: ℕ, ∀ n ≥ N, L / 2 < u n := by
+
 
 
 end PositiveLimitPractice
