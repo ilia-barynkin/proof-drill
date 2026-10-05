@@ -1,7 +1,5 @@
 import Mathlib.Tactic.Find
 import DrillLean.Basic
-import DrillLean.Lesson1
-import DrillLean.Lesson1_Practice
 
 -- 1
 example (P Q R : Prop)
@@ -28,8 +26,6 @@ example (P Q R : Prop)
     · exact h.left
     · exact h.right.1
   · exact h.right.2
-
-∀
 
 -- Дано:
 --   либо P, либо Q;
