@@ -108,6 +108,26 @@ theorem continuous_mul_const:
 -- стремится к f a.
 -- Здесь, наоборот, ε–δ раскрывать не надо. Попробуй связать ContinuousAt с уже знакомым тебе Tendsto.
 
-
+theorem composition_bound
+  (u: ℕ → ℝ)
+  (f: ℝ → ℝ)
+  (a: ℝ)
+  (hf: ContinuousAt (fun x => f x) a)
+  (hu: Tendsto u atTop (𝓝 a)):
+  Tendsto (f ∘ u) atTop (𝓝 (f a)) := by
+  simp only [continuousAt_iff, dist_eq] at hf
+  simp only [Metric.tendsto_atTop, Real.dist_eq] at *
+  intros ε hε
+  specialize hf ε hε
+  rcases hf with ⟨δ, hδ⟩
+  specialize hu δ
+  rcases hδ with ⟨h⟩
+  specialize hu h
+  rcases hu with ⟨N, hN⟩
+  apply Exists.intro N
+  intro n hn
+  specialize hN n hn
+  --aesop?
+  simp_all only [gt_iff_lt, ge_iff_le, Function.comp_apply]
 
 end ContinuousPractice
