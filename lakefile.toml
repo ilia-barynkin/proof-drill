@@ -1,6 +1,6 @@
 name = "drill-lean"
 version = "0.1.0"
-defaultTargets = ["drill-lean"]
+defaultTargets = ["DrillLean", "drill-lean"]
 
 [[require]]
 name = "mathlib"
@@ -9,6 +9,7 @@ rev = "v4.34.0"
 
 [[lean_lib]]
 name = "DrillLean"
+globs = ["DrillLean.*"]
 
 [[lean_exe]]
 name = "drill-lean"
