@@ -1,8 +1,7 @@
 import Mathlib
-
+import Lesson15
 open Filter
-open scoped Topology
-
+open scoped Topology Real Metric
 set_option autoImplicit false
 
 namespace ContinuousAlgebraPractice
@@ -18,7 +17,6 @@ namespace ContinuousAlgebraPractice
 -- ```lean
 -- x ↦ k * x + c
 -- ```
-
 -- непрерывна в точке `a`.
 
 -- Здесь не надо снова делать ε–δ. Используй свой уже доказанный результат про `x ↦ k * x`, а затем библиотечный факт:
@@ -26,6 +24,24 @@ namespace ContinuousAlgebraPractice
 -- ```lean
 -- ContinuousAt.add_const
 -- ```
+
+theorem affine_fun_cont:
+  ∀ k c a : ℝ, ContinuousAt (fun x: ℝ => k * x + c) a := by
+  intro k c a
+  set f := fun x: ℝ => k * x + c
+  let f_k := fun x: ℝ => k * x
+  have f_k: ContinuousAt (f_k) a := by
+    continuous
+  let f_c := fun x: ℝ => c
+
+  have hf: f = f_k + f_c := by
+    funext x
+    rfl
+  sorry
+
+
+
+
 -- 2. Произведение двух непрерывных функций
 
 -- Пусть `f g : ℝ → ℝ` непрерывны в `a`.
