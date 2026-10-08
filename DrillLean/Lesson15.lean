@@ -12,7 +12,7 @@ namespace ContinuousPractice
 -- непрерывна в точке a.
 -- Здесь именно раскрой ContinuousAt через Metric.continuousAt_iff.
 
-theorem continous_at_point_add_const:
+theorem continuous_add_const:
   ∀ c a: ℝ, ContinuousAt (fun x: ℝ => x + c) a := by
     intros c a
     simp only [continuousAt_iff, dist_eq]
@@ -56,7 +56,7 @@ theorem continuous_mul_const:
 -- x ↦ f x + g x
 -- тоже непрерывна в a.
 -- Здесь не используй готовую библиотечную лемму о непрерывности суммы. Смысл задачи — самому собрать доказательство: ε / 2 и минимум двух δ.
-  theorem continuous_sum
+  theorem continuous_fun_sum
     (a: ℝ)
     (f g : ℝ -> ℝ)
     (hf: ContinuousAt (fun x => f x) a)
@@ -108,7 +108,7 @@ theorem continuous_mul_const:
 -- стремится к f a.
 -- Здесь, наоборот, ε–δ раскрывать не надо. Попробуй связать ContinuousAt с уже знакомым тебе Tendsto.
 
-theorem composition_bound
+theorem composition_fun_bound
   (u: ℕ → ℝ)
   (f: ℝ → ℝ)
   (a: ℝ)

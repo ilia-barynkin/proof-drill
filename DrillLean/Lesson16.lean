@@ -1,12 +1,11 @@
 import Mathlib
-import Lesson15
+import DrillLean.Lesson15
 open Filter
 open scoped Topology Real Metric
+open ContinuousPractice
 set_option autoImplicit false
 
 namespace ContinuousAlgebraPractice
-
--- Главный смысл `Lesson16`: перестать воспринимать `ContinuousAt` только как штуку, которую надо немедленно раскрыть. Теперь это свойство, из которого можно строить другие свойства. Mathlib как раз специально даёт для этого удобные леммы в projection-стиле. [Lean Community](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Continuous.html)
 
 -- 1. Аффинная функция
 
@@ -25,22 +24,14 @@ namespace ContinuousAlgebraPractice
 -- ContinuousAt.add_const
 -- ```
 
-theorem affine_fun_cont:
+theorem cont_affine_fun:
   ∀ k c a : ℝ, ContinuousAt (fun x: ℝ => k * x + c) a := by
   intro k c a
   set f := fun x: ℝ => k * x + c
   let f_k := fun x: ℝ => k * x
-  have f_k: ContinuousAt (f_k) a := by
-    continuous
-  let f_c := fun x: ℝ => c
-
-  have hf: f = f_k + f_c := by
-    funext x
-    rfl
-  sorry
-
-
-
+  have hf_k: ContinuousAt (f_k) a := by
+    apply ContinuousPractice.continuous_mul_const
+  apply ContinuousAt.add_const hf_k c
 
 -- 2. Произведение двух непрерывных функций
 
@@ -56,16 +47,35 @@ theorem affine_fun_cont:
 
 -- Здесь цель — не ε–δ, а именно работа с `ContinuousAt` как с готовым свойством.
 
+theorem cont_fun_mul
+  (a : ℝ)
+  (f g : ℝ -> ℝ)
+  (hf : ContinuousAt f a)
+  (hg : ContinuousAt g a):
+  ContinuousAt (fun x: ℝ => f x * g x) a := by
+  apply ContinuousAt.mul
+  exact hf
+  exact hg
+
 -- 3. Собрать более сложную функцию
 
 -- Используя предыдущие результаты, докажи непрерывность в произвольной точке `a` функции
 
--- ```lean
 -- x ↦ (p * x + q) * (r * x + s)
--- ```
 
 -- для любых `p q r s : ℝ`.
 
 -- Здесь уже хочется, чтобы ты использовал свои именованные теоремы как маленькую библиотеку, а не снова доказывал всё снизу.
+
+theorem cont_affine_fun_mul
+  (p q r s a: ℝ)
+  : ContinuousAt (fun x: ℝ => (p * x + q) * (r * x + s)) a := by
+  set fpq := fun x:ℝ => (p * x + q)
+  set frs := fun x:ℝ => (r * x + s)
+  set fpqrs := fun x:ℝ => fpq x * frs x
+  apply cont_fun_mul
+  apply cont_affine_fun
+  apply cont_affine_fun
+
 
 end ContinuousAlgebraPractice
