@@ -24,7 +24,7 @@ namespace ContinuousAlgebraPractice
 -- ContinuousAt.add_const
 -- ```
 
-theorem cont_affine_fun:
+theorem continuous_affine_fun:
   ∀ k c a : ℝ, ContinuousAt (fun x: ℝ => k * x + c) a := by
   intro k c a
   set f := fun x: ℝ => k * x + c
@@ -47,7 +47,7 @@ theorem cont_affine_fun:
 
 -- Здесь цель — не ε–δ, а именно работа с `ContinuousAt` как с готовым свойством.
 
-theorem cont_fun_mul
+theorem continuous_fun_mul
   (a : ℝ)
   (f g : ℝ -> ℝ)
   (hf : ContinuousAt f a)
@@ -67,15 +67,15 @@ theorem cont_fun_mul
 
 -- Здесь уже хочется, чтобы ты использовал свои именованные теоремы как маленькую библиотеку, а не снова доказывал всё снизу.
 
-theorem cont_affine_fun_mul
+theorem continuous_affine_fun_mul
   (p q r s a: ℝ)
   : ContinuousAt (fun x: ℝ => (p * x + q) * (r * x + s)) a := by
   set fpq := fun x:ℝ => (p * x + q)
   set frs := fun x:ℝ => (r * x + s)
   set fpqrs := fun x:ℝ => fpq x * frs x
-  apply cont_fun_mul
-  apply cont_affine_fun
-  apply cont_affine_fun
+  apply continuous_fun_mul
+  apply continuous_affine_fun
+  apply continuous_affine_fun
 
 
 end ContinuousAlgebraPractice
