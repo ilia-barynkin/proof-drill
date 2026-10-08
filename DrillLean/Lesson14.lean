@@ -120,6 +120,13 @@ theorem eventually_above_half_limit
     (hL: L > 0)
     (h: Tendsto u atTop (𝓝 L)):
     ∃ N: ℕ, ∀ n ≥ N, L / 2 < u n := by
+    have htnh := tail_near_half u L h hL
+    rcases htnh with ⟨N, hN⟩
+    apply Exists.intro N
+    intros n hn
+    specialize hN n hn
+    rw [abs_lt] at hN
+    linarith
 
 
 
