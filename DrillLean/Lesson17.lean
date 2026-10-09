@@ -4,11 +4,14 @@ import DrillLean.Lesson16
 open Filter
 open scoped Topology Real Metric
 
+open ContinuousPractice
 open ContinuousAlgebraPractice
 
 set_option autoImplicit false
 
 namespace ContinuousCompositionPractice
+
+set_option maxHeartbeats 2000000
 
 
 /- ============================================================
@@ -39,9 +42,7 @@ theorem continuous_comp_at
   (hf : ContinuousAt f a)
   (hg : ContinuousAt g (f a)):
   ContinuousAt (g ∘ f) a := by
-  apply ContinuousAt.comp
-  exact hg
-  exact hf
+  exact hg.comp hf
 
 /- ============================================================
    2. continuous_affine_after_fun
@@ -71,18 +72,7 @@ theorem continuous_affine_after_fun
   (hf: ContinuousAt f a):
   ∀ k c: ℝ, ContinuousAt (fun x: ℝ => k * f x + c) a := by
   intro k c
-  set g: ℝ → ℝ := (fun y: ℝ => k * y + c)
-  have hg : ContinuousAt g a := by
-    apply ContinuousAlgebraPractice.continuous_affine_fun
-  set fg := fun x : ℝ => g (f x)
-  have hgf : (fun x: ℝ => (g ∘ f) x) = (fun x: ℝ => g (f x)) := by
-    funext x
-    --aesop?
-    simp_all only [Function.comp_apply, g]
-  apply?
-
-
-
+  exact (hf.const_mul k).add_const c
 
 /- ============================================================
    3. affine_image_seq_limit
@@ -106,8 +96,13 @@ theorem continuous_affine_after_fun
 Нужны continuous_affine_fun, .tendsto и Tendsto.comp.
 -/
 
--- theorem affine_image_seq_limit ...
-
+theorem affine_image_seq_limit
+  (u: ℕ → ℝ)
+  (L: ℝ)
+  (hu: Tendsto u atTop (𝓝 L)):
+  ∀ k c : ℝ, Tendsto (fun n: ℕ => k * u n + c) atTop (𝓝 (k * L + c)) := by
+  intro k c
+  exact (continuous_affine_fun k c L).tendsto.comp hu
 
 /- ============================================================
    4. continuous_double_image_limit
@@ -134,7 +129,15 @@ theorem continuous_affine_after_fun
 Выбирай сам.
 -/
 
--- theorem continuous_double_image_limit ...
-
+theorem continuous_double_image_limit
+  (u : ℕ → ℝ)
+  (a: ℝ)
+  (hu: Tendsto u atTop (𝓝 a))
+  (f: ℝ → ℝ)
+  (hf: ContinuousAt f a)
+  (g: ℝ → ℝ)
+  (gf: ContinuousAt g (f a)):
+  Tendsto (fun n => g (f (u n))) atTop (𝓝 (g (f a))) := by
+  exact gf.tendsto.comp (hf.tendsto.comp hu)
 
 end ContinuousCompositionPractice
