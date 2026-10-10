@@ -34,8 +34,8 @@ theorem eventually_strict_order
   specialize hv n hnv
   specialize hu n hnu
   rw [abs_lt] at hu hv
-  rcases hu with ⟨_, right_u⟩
-  rcases hv with ⟨_, right_v⟩
+  rcases hu with ⟨_, _⟩
+  rcases hv with ⟨_, _⟩
   linarith
 
 theorem limit_le_of_eventually_le
