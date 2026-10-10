@@ -1,6 +1,5 @@
 import Mathlib
 import DrillLean.Lesson18
-import DrillLean.Lesson17
 
 open Filter
 open scoped Topology Real Metric Nat
