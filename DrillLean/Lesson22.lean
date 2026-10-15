@@ -57,38 +57,6 @@ theorem squeeze_limit
   linarith
   linarith
 
-theorem unsqueeze
-  (u w : ℕ → ℝ)
-  (L : ℝ )
-  (hL : L ≥ 0)
-  (hu: Tendsto u atTop (𝓝 0))
-  (hw : ∃ N : ℕ, ∀ n ≥ N, |w n| ≤ L):
-  ∃ N : ℕ, ∀ n ≥ N, u n ≤ (u * w) n ∧ (u * w) n ≤ w n := by
-  simp only [Metric.tendsto_atTop, dist, abs_lt, abs_le, sub_zero] at *
-  let ε : ℝ := ?_
-  let hε := ε > 0
-  specialize hu ε hε
-
-
-
-  rcases hu with ⟨N₁, hu⟩
-  rcases hw with ⟨N₂, hw⟩
-  apply Exists.intro (max N₁ N₂)
-  intro n hn
-  specialize hu n ?_
-  aesop
-  specialize hw n ?_
-  aesop
-  rcases hw with ⟨hwl, hwr⟩
-  rcases hu with ⟨hul, hur⟩
-  simp_all only [lt_abs]
-  rcases h with ⟨hl⟩
-  aesop?
-  apply?
-
-
-
-
 /- 2. tendsto_of_abs_error_bound
 
 Пусть u, r : ℕ → ℝ и L : ℝ.
@@ -154,8 +122,12 @@ theorem tendsto_zero_of_sq_tendsto_zero
   refine abs_lt_of_sq_lt_sq hu ?_
   linarith
 
-
--- композиция стремящейся к 0 последовательности a и любой ограниченной с двух сторон значением M последовательности b, стремится к нулю
+-- произведение стремящейся к 0 последовательности a и любой ограниченной с двух сторон значением M последовательности b, стремится к нулю
+-- эта хуйня меня выебала в рот и в жопу
+-- у Lean тупо нет нормального средства для неравенств, вместо этого набор нечитаемых и незапоминаемых лемм и linarith которое не работает в половине случаев
+-- ладно бы еще оно как-то примерно логически следовало из tendsto_of_abs_error_bound, но сама эта теорема связана с этой херней супер-косвенно
+-- если бы гугл не подсказал про gcongr так и сидел бы
+-- признаю свою тупизну, можешь шеймить
 
 theorem bounded_mul_vanishing
   (a b : ℕ → ℝ)
@@ -164,12 +136,15 @@ theorem bounded_mul_vanishing
   (ha : Tendsto a atTop (𝓝 0))
   (hb : ∃ N : ℕ, ∀ n ≥ N, |b n| ≤ M):
   Tendsto (a * b) atTop (𝓝 0) := by
-  simp only [Metric.tendsto_atTop, dist] at *
-  intro ε hε
-  apply ha
-
-
-
-
-
+  --let r := |a|
+  have haa := (ha.abs).mul_const M
+  set r: ℕ → ℝ := fun n => |a n| * M
+  aesop
+  refine tendsto_of_abs_error_bound (a * b) r 0 haa ?_
+  simp_all only [Metric.tendsto_atTop, dist, sub_zero]
+  aesop
+  apply Exists.intro w
+  intro n hn
+  specialize h n hn
+  gcongr
 end SqueezePractice
