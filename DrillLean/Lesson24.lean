@@ -1,3 +1,35 @@
+import Mathlib
+import DrillLean.Lesson22
+
+open Filter SqueezePractice Real
+open scoped Topology
+
+set_option autoImplicit false
+
+namespace QuotientLimitPractice
+
+
+/- ============================================================
+   1. abs_lower_bound
+
+Пусть b : ℝ, b ≠ 0 и
+
+    |x - b| < |b| / 2.
+
+Докажи:
+
+    |b| / 2 < |x|.
+
+То есть число, достаточно близкое к ненулевому b,
+не может иметь сколь угодно маленький модуль.
+-/
+theorem abs_lower_bound
+  (b x: ℝ)
+  (hb: b ≠ 0) -- здесь это вообще не нужно
+  (hxb: |x - b| < |b| / 2) :
+  |b| / 2 < |x| := by
+  --have hbp : |b| > 0 := by aesop
+  have h : |x - b| = |b - x| := by
     exact abs_sub_comm x b
   rw [h] at hxb
   have h' : |b| - |x| ≤ |b-x| := by
