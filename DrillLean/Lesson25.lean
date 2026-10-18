@@ -41,19 +41,27 @@ theorem inverse_limit
   simp_all only [Metric.tendsto_atTop, dist, sub_zero]
   intro ε a
   simp_all only [gt_iff_lt, ge_iff_le, Pi.div_apply, Pi.inv_apply]
-  have : ε * |L| > 0 := by
+  have _0 : ε * |L| > 0 := by
     positivity
-  specialize h (ε * |L|) this
-  rcases h with ⟨N, h⟩
-  apply Exists.intro N
+  have _1 : |L| > 0 := by
+    positivity
+  specialize h (ε * |L|) _0
+  specialize hu |L| _1
+  rcases hu with ⟨N, hu⟩
+  rcases h with ⟨N', h⟩
+  let Nm := max N N'
+  apply Exists.intro (N + N')
   intro n hn
-  specialize h n hn
+  have _2 : n ≥ N := by
+    linarith
+  have _3 : n ≥ N' := by
+    linarith
+  specialize h n _3
+  specialize hu n _2
   rw [sub_div, div_self] at h
   rw [abs_sub_comm]
-  have : |L| > 0 := by
-    positivity
   replace h : (|1 - L / u n|) / |L| < ε := by
-    exact (div_lt_iff₀ this).mpr h
+    exact (div_lt_iff₀ _1).mpr h
 
   conv at h =>
     pattern |1 - L / u _| / |L|
@@ -66,6 +74,20 @@ theorem inverse_limit
   linarith
   field_simp at *
   exact right
+
+  have _4 : |u n| - |L| ≤ |u n - L| := by
+    exact abs_sub_abs_le_abs_sub (u n) L
+  --have _5 :
+  have _5 : |u n| - |L| < |L| := by
+    linarith
+  have _6 : |u n| < 2 * |L| := by linarith
+  simp only [abs_lt] at _6
+  obtain ⟨l, r⟩ := _6
+
+
+
+
+
 
 
 
