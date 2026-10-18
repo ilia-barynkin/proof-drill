@@ -36,8 +36,6 @@ theorem inverse_limit
   have hu_0:= hu.sub_const L
   simp_all only [sub_self, one_div]
   have h := vanishing_quotient (fun x => u x - L) (fun x => u x) L hL hu_0 hu
-  --clear hu_0
-  -- clear hu
   simp_all only [Metric.tendsto_atTop, dist, sub_zero]
   intro ε a
   simp_all only [gt_iff_lt, ge_iff_le, Pi.div_apply, Pi.inv_apply]
@@ -74,26 +72,8 @@ theorem inverse_limit
   linarith
   field_simp at *
   exact right
-
-  have _4 : |u n| - |L| ≤ |u n - L| := by
-    exact abs_sub_abs_le_abs_sub (u n) L
-  --have _5 :
-  have _5 : |u n| - |L| < |L| := by
-    linarith
-  have _6 : |u n| < 2 * |L| := by linarith
-  simp only [abs_lt] at _6
-  obtain ⟨l, r⟩ := _6
-
-
-
-
-
-
-
-
-
-
-
+  by_contra! hc
+  simp_all
 
 /- ============================================================
    2. quotient_limit
