@@ -111,6 +111,15 @@ example (f : ℝ → ℝ) (a : ℝ)
    Сначала получи ContinuousAt f a, затем воспользуйся
    композицией Tendsto. В примере 2 была только ContinuousAt.
 -/
+theorem global_continuity_sends_limits
+  (f : ℝ -> ℝ)
+  (u : ℕ -> ℝ)
+  (a : ℝ)
+  (hf: Continuous f)
+  (hu: Tendsto u atTop (𝓝 a)) :
+  Tendsto (fun n => f (u n)) atTop (𝓝 (f a)) := by
+  have h:= continuous_iff_continuousAt.mp hf a
+  exact h.tendsto.comp hu
 
 /- УПРАЖНЕНИЕ 2. seq_rule_implies_global_continuity
 
@@ -129,6 +138,19 @@ example (f : ℝ → ℝ) (a : ℝ)
    Обрати внимание на ОБА квантора всеобщности.
 -/
 
+theorem seq_rule_implies_global_continuity
+  (f : ℝ -> ℝ)
+  (ha : ∀ a : ℝ, ∀ u : ℕ -> ℝ, Tendsto u atTop (𝓝 a) ->
+    Tendsto (f ∘ u) atTop (𝓝 (f a))) :
+    Continuous f := by
+    apply continuous_iff_continuousAt.mpr
+    change ∀ a : ℝ, Tendsto f (𝓝 a) (𝓝 (f a))
+    intro a
+    specialize ha a
+    apply tendsto_nhds_iff_seq_tendsto.mpr ha
+
+
+
 /- УПРАЖНЕНИЕ 3. continuous_composition_at_point
 
    Пусть f g : ℝ → ℝ и a : ℝ.
@@ -144,6 +166,14 @@ example (f : ℝ → ℝ) (a : ℝ)
    (б) через ContinuousAt.comp' (тип можно посмотреть #check).
    Не нужны ε-δ и предельные оценки.
 -/
+
+theorem continuous_composition_at_point
+  (f g : ℝ -> ℝ)
+  (a : ℝ)
+  (hf : Continuous f a)
+  (hg : ContinuousAt g (f a)) :
+  ContinuousAt (fun x => g (f x)) a := by
+
 
 /- УПРАЖНЕНИЕ 4. sequence_with_replaced_prefix
 
