@@ -79,7 +79,7 @@ example (u : ℕ → ℝ)
    начального участка последовательности.
 
    u =ᶠ[atTop] v — сокращение для
-       ∀ᶠ n in atTop, u n = v n.
+       ∀у n in atTop, u n = v n.
    У congr' направление: из Tendsto u и u =ᶠ v
    получаем Tendsto v.
 -/
@@ -103,6 +103,18 @@ example (u v : ℕ → ℝ) (L : ℝ)
    Не нужно искать общий max вручную.
 -/
 
+example
+  (u : ℕ -> ℝ)
+  (A B : ℝ)
+  (hN : ∃ N : ℕ , ∀ n ≥ N, A ≤ u n)
+  (hM : ∃ M : ℕ, ∀ n ≥ M, u n ≤ B):
+  (∀ᶠ n in atTop, A ≤ u n ∧ u n ≤ B) := by
+    apply Filter.eventually_atTop.mpr at hN
+    apply Filter.eventually_atTop.mpr at hM
+    filter_upwards [hN, hM] with n hn hm
+    exact ⟨hn, hm⟩
+
+
 /- УПРАЖНЕНИЕ 2. same_limit_after_tail
 
    Пусть u v : ℕ → ℝ, L : ℝ.
@@ -115,6 +127,15 @@ example (u v : ℕ → ℝ) (L : ℝ)
 
    Переиспользуй EventuallyEq и congr'.
 -/
+
+theorem same_limit_after_tail
+  (u v : ℕ -> ℝ)
+  (L : ℝ)
+  (h : Tendsto u atTop (𝓝 L))
+  (hN: ∃ N: ℕ, ∀ n ≥ N, u n = v n):
+  Tendsto v atTop (𝓝 L) := by
+  rw [<-Filter.eventually_atTop] at hN
+  exact h.congr' hN
 
 /- УПРАЖНЕНИЕ 3. finite_prefix_ignored
 
@@ -132,5 +153,29 @@ example (u v : ℕ → ℝ) (L : ℝ)
    Если цель включает if, можно разделить случаи или упростить
    ветвление, имея соответствующее неравенство.
 -/
+
+theorem finite_prefix_ignored
+  (u : ℕ -> ℝ)
+  (N : ℕ)
+  (L c : ℝ)
+  (h: Tendsto u atTop (𝓝 L)) :
+  Tendsto (fun n : ℕ => if n < N then c else u n)
+    atTop (𝓝 L) := by
+  apply h.congr'
+  apply Filter.eventually_atTop.mpr
+  use N
+  intro n hn
+  dsimp only
+  split
+  · rename_i hN
+    absurd hn
+    linarith
+  · rename_i hN
+    rfl
+
+
+
+
+
 
 end BridgeFilters
