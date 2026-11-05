@@ -170,9 +170,10 @@ theorem seq_rule_implies_global_continuity
 theorem continuous_composition_at_point
   (f g : ℝ -> ℝ)
   (a : ℝ)
-  (hf : Continuous f a)
+  (hf : ContinuousAt f a)
   (hg : ContinuousAt g (f a)) :
   ContinuousAt (fun x => g (f x)) a := by
+    exact ContinuousAt.comp' hg hf
 
 
 /- УПРАЖНЕНИЕ 4. sequence_with_replaced_prefix
@@ -189,5 +190,16 @@ theorem continuous_composition_at_point
    Используй Bridge01 и Bridge02 вместе.
    Не нужно превращать этот предел в ε-N форму.
 -/
+
+theorem sequence_with_replaced_prefix
+  (f : ℝ -> ℝ)
+  (u v : ℕ -> ℝ)
+  (a : ℝ)
+  (hf : ContinuousAt f a)
+  (hu : Tendsto u atTop (𝓝 a))
+  (huv: u =ᶠ[atTop] v) :
+  Tendsto (fun n => f (v n)) atTop (𝓝 (f a)) := by
+    have d:= hu.congr' huv
+    refine hf.tendsto.comp d
 
 end BridgeContinuity
