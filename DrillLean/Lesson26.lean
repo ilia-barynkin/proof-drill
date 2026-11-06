@@ -110,9 +110,13 @@ noncomputable def filledQuotient (a c x : ℝ) : ℝ :=
   theorem extension_continuous
   (a : ℝ):
   Continuous (fun x: ℝ => filledQuotient a (2 * a) x) := by
-    rw [continuous_iff_continuousAt]
-
-
+    have ha : Continuous (fun x => x + a) := by
+      exact SeparatelyContinuousAdd.continuous_add_const
+    conv =>
+      arg 1
+      pattern filledQuotient a (2 * a) _
+      apply extension_identity a _
+    exact ha
 
 /- 4. difference_quotient_limit
 
@@ -131,5 +135,29 @@ noncomputable def filledQuotient (a c x : ℝ) : ℝ :=
    (Tendsto.congr') и известные свойства пределов суммы.
    Не раскрывай ε–N.
 -/
+
+  theorem difference_quotient_limit
+  (u : ℕ -> ℝ)
+  (a : ℝ)
+  (hu: Tendsto u atTop (𝓝 a))
+  (hun : ∀ᶠ n in atTop, u n ≠ a):
+  Tendsto (fun n => (u n ^ 2 - a ^ 2) / (u n - a)) atTop (𝓝 (2 * a)) := by
+    have hu2 := hu.add_const a
+
+    have : a + a = 2 * a := by ring_nf
+    conv at hu2 =>
+      pattern a + a
+      apply this
+
+
+    apply hu2.congr'
+    filter_upwards [hun] with n hn
+
+    conv =>
+      arg 2
+      apply difference_quotient_cancel
+      exact hn
+
+
 
 end RemovableSingularityPractice

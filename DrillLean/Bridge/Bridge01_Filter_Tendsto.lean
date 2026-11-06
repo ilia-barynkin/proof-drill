@@ -79,7 +79,7 @@ example (u : ℕ → ℝ)
    начального участка последовательности.
 
    u =ᶠ[atTop] v — сокращение для
-       ∀у n in atTop, u n = v n.
+       ∀ᶠ n in atTop, u n = v n.
    У congr' направление: из Tendsto u и u =ᶠ v
    получаем Tendsto v.
 -/

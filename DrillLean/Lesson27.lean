@@ -68,6 +68,13 @@ example (f : ℝ → ℝ) (a : ℝ) (u : ℕ → ℝ)
    выше последовательности 1 / (n + 1).
 -/
 
+theorem approach_off_point_limit
+  (a : ℝ)
+  (u := fun n : ℕ => a + 1 / (↑n + 1)) :
+    Tendsto u atTop (𝓝 a) := by
+    refine Tendsto.sub_const ?_ a
+
+
 /- 1b. approach_off_point_ne
 
    Для того же u докажи:
