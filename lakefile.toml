@@ -7,6 +7,11 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.34.0"
 
+[[require]]
+name = "LeanTeX"
+git = "https://github.com/0art0/LeanTeX"
+rev = "9340e94576aeedbc089deab0f3c9f4b847ebcd1d"
+
 [[lean_lib]]
 name = "DrillLean"
 globs = ["DrillLean.*"]
