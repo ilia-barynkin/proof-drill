@@ -1,9 +1,11 @@
 import Mathlib
+import LeanTeX
 
 open Filter
 open scoped Topology
 
 set_option autoImplicit false
+set_option pp.showLetValues true
 
 namespace ContinuousExtensionPractice
 
@@ -68,11 +70,15 @@ example (f : ℝ → ℝ) (a : ℝ) (u : ℕ → ℝ)
    выше последовательности 1 / (n + 1).
 -/
 
+
 theorem approach_off_point_limit
-  (a : ℝ)
-  (u := fun n : ℕ => a + 1 / (↑n + 1)) :
-    Tendsto u atTop (𝓝 a) := by
-    refine Tendsto.sub_const ?_ a
+  (a : ℝ) :
+  Tendsto (fun n: ℕ => a + 1 / (↑n + 1)) atTop (𝓝 a) := by
+    have h:= (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).add_const a
+    simp_all only [zero_add]
+    simp only [add_comm] at h
+    exact h
+
 
 
 /- 1b. approach_off_point_ne
@@ -83,6 +89,15 @@ theorem approach_off_point_limit
    Назови теорему approach_off_point_ne.
    Это алгебра и положительность n + 1, не анализ.
 -/
+  theorem approach_off_point_ne
+    (a : ℝ):
+    let u : ℕ -> ℝ := fun (n :ℕ) => a + 1 / (↑n + 1)
+    ∀ n : ℕ, u n ≠ a := by
+      intro u n
+      simp_all only [u]
+      by_contra! h
+      simp_all
+      linarith
 
 /- 2. continuous_extension_unique
 
@@ -102,7 +117,7 @@ theorem approach_off_point_limit
 -/
 
 -- Меняем значение функции f в одной точке a.
-def pointOverride (f : ℝ → ℝ) (a c x : ℝ) : ℝ :=
+noncomputable def pointOverride (f : ℝ → ℝ) (a c x : ℝ) : ℝ :=
   if x = a then c else f x
 
 /- 3. point_override_continuous_iff
