@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="625" viewBox="0 0 1000 625" role="img" aria-label="Инъективность и сюръективность независимы">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L7,3 z" fill="#738599"/></marker></defs>
+<rect width="1000" height="625" fill="white"/>
+<text x="32" y="39" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#243447" text-anchor="start" font-weight="600">Инъективность и сюръективность независимы</text>
+<rect x="30" y="72" width="460" height="235" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="46" y="100" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#243447" text-anchor="start" font-weight="600">Инъективна, не сюръективна</text>
+<text x="130" y="126" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="middle" font-weight="400">α</text>
+<text x="390" y="126" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="middle" font-weight="400">β</text>
+<line x1="147" y1="150.0" x2="370" y2="150.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="147" y1="206.0" x2="370" y2="187.33333333333334" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="147" y1="262.0" x2="370" y2="224.66666666666669" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<circle cx="130" cy="150.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="130" y="155.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">a</text>
+<circle cx="130" cy="206.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="130" y="211.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">b</text>
+<circle cx="130" cy="262.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="130" y="267.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">c</text>
+<circle cx="390" cy="150.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="390" y="155.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">1</text>
+<circle cx="390" cy="187.33333333333334" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="390" y="192.33333333333334" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">2</text>
+<circle cx="390" cy="224.66666666666669" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="390" y="229.66666666666669" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">3</text>
+<circle cx="390" cy="262.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="390" y="267.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">4</text>
+<text x="260.0" y="294" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#596b7b" text-anchor="middle" font-weight="400">Совпадений нет, но значение 4 пропущено.</text>
+<rect x="510" y="72" width="460" height="235" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="526" y="100" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#243447" text-anchor="start" font-weight="600">Сюръективна, не инъективна</text>
+<text x="610" y="126" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="middle" font-weight="400">α</text>
+<text x="870" y="126" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="middle" font-weight="400">β</text>
+<line x1="627" y1="150.0" x2="850" y2="150.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="627" y1="187.33333333333334" x2="850" y2="206.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="627" y1="224.66666666666669" x2="850" y2="206.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="627" y1="262.0" x2="850" y2="262.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<circle cx="610" cy="150.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="610" y="155.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">a</text>
+<circle cx="610" cy="187.33333333333334" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="610" y="192.33333333333334" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">b</text>
+<circle cx="610" cy="224.66666666666669" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="610" y="229.66666666666669" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">c</text>
+<circle cx="610" cy="262.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="610" y="267.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">d</text>
+<circle cx="870" cy="150.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="870" y="155.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">1</text>
+<circle cx="870" cy="206.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="870" y="211.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">2</text>
+<circle cx="870" cy="262.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="870" y="267.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">3</text>
+<text x="740.0" y="294" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#596b7b" text-anchor="middle" font-weight="400">Все значения достигнуты; b и c совпали.</text>
+<rect x="30" y="327" width="460" height="235" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="46" y="355" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#243447" text-anchor="start" font-weight="600">Биективна</text>
+<text x="130" y="381" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="middle" font-weight="400">α</text>
+<text x="390" y="381" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="middle" font-weight="400">β</text>
+<line x1="147" y1="405.0" x2="370" y2="517.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="147" y1="461.0" x2="370" y2="405.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="147" y1="517.0" x2="370" y2="461.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<circle cx="130" cy="405.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="130" y="410.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">a</text>
+<circle cx="130" cy="461.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="130" y="466.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">b</text>
+<circle cx="130" cy="517.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="130" y="522.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">c</text>
+<circle cx="390" cy="405.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="390" y="410.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">1</text>
+<circle cx="390" cy="461.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="390" y="466.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">2</text>
+<circle cx="390" cy="517.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="390" y="522.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">3</text>
+<text x="260.0" y="549" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#596b7b" text-anchor="middle" font-weight="400">У каждого значения ровно один прообраз.</text>
+<rect x="510" y="327" width="460" height="235" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="526" y="355" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#243447" text-anchor="start" font-weight="600">Ни то ни другое</text>
+<text x="610" y="381" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="middle" font-weight="400">α</text>
+<text x="870" y="381" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="middle" font-weight="400">β</text>
+<line x1="627" y1="405.0" x2="850" y2="405.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="627" y1="461.0" x2="850" y2="405.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="627" y1="517.0" x2="850" y2="461.0" stroke="#738599" stroke-width="1.7" marker-end="url(#arrow)"/>
+<circle cx="610" cy="405.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="610" y="410.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">a</text>
+<circle cx="610" cy="461.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="610" y="466.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">b</text>
+<circle cx="610" cy="517.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="610" y="522.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">c</text>
+<circle cx="870" cy="405.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="870" y="410.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">1</text>
+<circle cx="870" cy="461.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="870" y="466.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">2</text>
+<circle cx="870" cy="517.0" r="16" fill="#ffffff" stroke="#243447" stroke-width="1.5"/>
+<text x="870" y="522.0" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#243447" text-anchor="middle" font-weight="400">3</text>
+<text x="740.0" y="549" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#596b7b" text-anchor="middle" font-weight="400">Есть совпадение и пропущенное значение.</text>
+<text x="32" y="599" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#596b7b" text-anchor="start" font-weight="400">Injective: одинаковые значения ⇒ одинаковые аргументы. Surjective: у каждого y есть x.</text>
+</svg>

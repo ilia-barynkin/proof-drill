@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430" role="img" aria-label="Две стороны обратимости">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L7,3 z" fill="#738599"/></marker></defs>
+<rect width="1000" height="430" fill="white"/>
+<text x="32" y="39" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#243447" text-anchor="start" font-weight="600">Две стороны обратимости</text>
+<rect x="30" y="75" width="940" height="150" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="50" y="106" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#148b85" text-anchor="start" font-weight="600">LeftInverse g f</text>
+<text x="180" y="156" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">x ∈ α</text>
+<text x="500" y="156" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">f(x) ∈ β</text>
+<text x="820" y="156" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">g(f(x)) = x</text>
+<line x1="280" y1="150" x2="394" y2="150" stroke="#738599" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="337.0" y="135" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#148b85" text-anchor="middle" font-weight="400">f</text>
+<line x1="603" y1="150" x2="702" y2="150" stroke="#738599" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="652.5" y="135" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#148b85" text-anchor="middle" font-weight="400">g</text>
+<text x="50" y="202" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#596b7b" text-anchor="start" font-weight="400">Следствие: Injective f</text>
+<rect x="30" y="245" width="940" height="150" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="50" y="276" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#148b85" text-anchor="start" font-weight="600">RightInverse g f</text>
+<text x="180" y="326" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">y ∈ β</text>
+<text x="500" y="326" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">g(y) ∈ α</text>
+<text x="820" y="326" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">f(g(y)) = y</text>
+<line x1="280" y1="320" x2="394" y2="320" stroke="#738599" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="337.0" y="305" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#148b85" text-anchor="middle" font-weight="400">g</text>
+<line x1="603" y1="320" x2="702" y2="320" stroke="#738599" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="652.5" y="305" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#148b85" text-anchor="middle" font-weight="400">f</text>
+<text x="50" y="372" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#596b7b" text-anchor="start" font-weight="400">Следствие: Surjective f</text>
+</svg>

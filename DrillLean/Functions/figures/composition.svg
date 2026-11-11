@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="445" viewBox="0 0 1000 445" role="img" aria-label="Композиция функций и порядок прообразов">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L7,3 z" fill="#738599"/></marker></defs>
+<rect width="1000" height="445" fill="white"/>
+<text x="32" y="39" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#243447" text-anchor="start" font-weight="600">Композиция функций и порядок прообразов</text>
+<rect x="90" y="85" width="160" height="72" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="170" y="132" font-family="DejaVu Sans, sans-serif" font-size="31" fill="#243447" text-anchor="middle" font-weight="400">α</text>
+<rect x="420" y="85" width="160" height="72" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="500" y="132" font-family="DejaVu Sans, sans-serif" font-size="31" fill="#243447" text-anchor="middle" font-weight="400">β</text>
+<rect x="750" y="85" width="160" height="72" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="830" y="132" font-family="DejaVu Sans, sans-serif" font-size="31" fill="#243447" text-anchor="middle" font-weight="400">γ</text>
+<line x1="260" y1="121" x2="402" y2="121" stroke="#738599" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="335" y="106" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#148b85" text-anchor="middle" font-weight="400">f</text>
+<line x1="590" y1="121" x2="732" y2="121" stroke="#738599" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="665" y="106" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#148b85" text-anchor="middle" font-weight="400">g</text>
+<text x="170" y="195" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">x</text>
+<text x="500" y="195" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">f(x)</text>
+<text x="830" y="195" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#243447" text-anchor="middle" font-weight="400">g(f(x))</text>
+<text x="500" y="237" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#148b85" text-anchor="middle" font-weight="400">(g ∘ f)(x) = g(f(x))</text>
+<rect x="40" y="285" width="260" height="58" rx="12" fill="#fff5e8" stroke="none"/>
+<text x="170" y="322" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#243447" text-anchor="middle" font-weight="400">f⁻¹(g⁻¹(w))</text>
+<rect x="370" y="285" width="260" height="58" rx="12" fill="#fff5e8" stroke="none"/>
+<text x="500" y="322" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#243447" text-anchor="middle" font-weight="400">g⁻¹(w)</text>
+<rect x="700" y="285" width="260" height="58" rx="12" fill="#fff5e8" stroke="none"/>
+<text x="830" y="322" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#243447" text-anchor="middle" font-weight="400">w ⊆ γ</text>
+<line x1="694" y1="313" x2="636" y2="313" stroke="#738599" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="364" y1="313" x2="306" y2="313" stroke="#738599" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="500" y="391" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#148b85" text-anchor="middle" font-weight="400">(g ∘ f)⁻¹(w) = f⁻¹(g⁻¹(w))</text>
+<text x="500" y="426" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#596b7b" text-anchor="middle" font-weight="400">В Lean: (g ∘ f) ⁻¹&#x27; w = f ⁻¹&#x27; (g ⁻¹&#x27; w)</text>
+</svg>

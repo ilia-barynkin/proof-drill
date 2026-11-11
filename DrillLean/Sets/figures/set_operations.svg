@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-label="Операции над множествами">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L7,3 z" fill="#738599"/></marker></defs>
+<rect width="1000" height="680" fill="white"/>
+<text x="32" y="39" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#243447" text-anchor="start" font-weight="600">Операции над множествами</text>
+<rect x="30" y="74" width="470" height="278" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="50" y="104" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#243447" text-anchor="start" font-weight="600">Объединение</text>
+<text x="470" y="104" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#148b85" text-anchor="end" font-weight="400">s ∪ t</text>
+<rect x="54" y="124" width="422" height="202" rx="6" fill="#ffffff" stroke="#cad5de"/>
+<text x="64" y="145" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="start" font-weight="400">α</text>
+<defs><clipPath id="c0"><circle cx="214" cy="224" r="78"/></clipPath><mask id="m0"><rect x="54" y="124" width="422" height="202" fill="white"/><circle cx="214" cy="224" r="78" fill="black"/></mask></defs>
+<circle cx="214" cy="224" r="78" fill="#a8ded8" stroke="none" stroke-width="1.5"/>
+<circle cx="311" cy="224" r="78" fill="#a8ded8" stroke="none" stroke-width="1.5"/>
+<circle cx="214" cy="224" r="78" fill="none" stroke="#148b85" stroke-width="2"/>
+<text x="179" y="230" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#148b85" text-anchor="middle" font-weight="400">s</text>
+<circle cx="311" cy="224" r="78" fill="none" stroke="#4a6ec0" stroke-width="2"/>
+<text x="346" y="230" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#4a6ec0" text-anchor="middle" font-weight="400">t</text>
+<rect x="520" y="74" width="470" height="278" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="540" y="104" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#243447" text-anchor="start" font-weight="600">Пересечение</text>
+<text x="960" y="104" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#148b85" text-anchor="end" font-weight="400">s ∩ t</text>
+<rect x="544" y="124" width="422" height="202" rx="6" fill="#ffffff" stroke="#cad5de"/>
+<text x="554" y="145" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="start" font-weight="400">α</text>
+<defs><clipPath id="c1"><circle cx="704" cy="224" r="78"/></clipPath><mask id="m1"><rect x="544" y="124" width="422" height="202" fill="white"/><circle cx="704" cy="224" r="78" fill="black"/></mask></defs>
+<circle cx="801" cy="224" r="78" fill="#a8ded8" clip-path="url(#c1)"/>
+<circle cx="704" cy="224" r="78" fill="none" stroke="#148b85" stroke-width="2"/>
+<text x="669" y="230" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#148b85" text-anchor="middle" font-weight="400">s</text>
+<circle cx="801" cy="224" r="78" fill="none" stroke="#4a6ec0" stroke-width="2"/>
+<text x="836" y="230" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#4a6ec0" text-anchor="middle" font-weight="400">t</text>
+<rect x="30" y="368" width="470" height="278" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="50" y="398" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#243447" text-anchor="start" font-weight="600">Разность</text>
+<text x="470" y="398" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#148b85" text-anchor="end" font-weight="400">s ∖ t</text>
+<rect x="54" y="418" width="422" height="202" rx="6" fill="#ffffff" stroke="#cad5de"/>
+<text x="64" y="439" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="start" font-weight="400">α</text>
+<defs><clipPath id="c2"><circle cx="214" cy="518" r="78"/></clipPath><mask id="m2"><rect x="54" y="418" width="422" height="202" fill="white"/><circle cx="311" cy="518" r="78" fill="black"/></mask></defs>
+<circle cx="214" cy="518" r="78" fill="#a8ded8" stroke="none" stroke-width="1.5"/>
+<circle cx="311" cy="518" r="78" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<circle cx="214" cy="518" r="78" fill="none" stroke="#148b85" stroke-width="2"/>
+<text x="179" y="524" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#148b85" text-anchor="middle" font-weight="400">s</text>
+<circle cx="311" cy="518" r="78" fill="none" stroke="#4a6ec0" stroke-width="2"/>
+<text x="346" y="524" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#4a6ec0" text-anchor="middle" font-weight="400">t</text>
+<rect x="520" y="368" width="470" height="278" rx="12" fill="#eef4f7" stroke="none"/>
+<text x="540" y="398" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#243447" text-anchor="start" font-weight="600">Дополнение</text>
+<text x="960" y="398" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#148b85" text-anchor="end" font-weight="400">sᶜ</text>
+<rect x="544" y="418" width="422" height="202" rx="6" fill="#ffffff" stroke="#cad5de"/>
+<text x="554" y="439" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#596b7b" text-anchor="start" font-weight="400">α</text>
+<defs><clipPath id="c3"><circle cx="704" cy="518" r="78"/></clipPath><mask id="m3"><rect x="544" y="418" width="422" height="202" fill="white"/><circle cx="704" cy="518" r="78" fill="black"/></mask></defs>
+<rect x="545" y="419" width="420" height="200" rx="5" fill="#a8ded8" stroke="none"/>
+<circle cx="704" cy="518" r="78" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<circle cx="704" cy="518" r="78" fill="none" stroke="#148b85" stroke-width="2"/>
+<text x="669" y="524" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#148b85" text-anchor="middle" font-weight="400">s</text>
+<text x="32" y="663" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#596b7b" text-anchor="start" font-weight="400">Зелёная область — результат операции. Дополнение всегда берётся внутри α.</text>
+</svg>
