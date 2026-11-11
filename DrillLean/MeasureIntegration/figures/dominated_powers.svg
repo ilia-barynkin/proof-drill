@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="430" viewBox="0 0 850 430" role="img"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#344256"/></marker></defs><style>text{font-family:DejaVu Sans,sans-serif;fill:#243247;font-size:16px}.title{font-size:23px;font-weight:600}.small{font-size:14px}.axis{stroke:#6b7788;stroke-width:1.4}.blue{stroke:#2476b7;stroke-width:3;fill:none}.orange{stroke:#d56b2b;stroke-width:3;fill:none}.green{stroke:#25846b;stroke-width:3;fill:none}</style><rect width="100%" height="100%" fill="#fff"/><title>Степени x, x², x³ под общей интегрируемой мажорантой 1 на [0,1]</title>
+<text x="35" y="40" class="title">Мажоранта одна для всей последовательности</text>
+<rect x="70" y="80" width="440" height="240" fill="#eff6f3"/>
+<line x1="58" y1="320" x2="535" y2="320" class="axis" marker-end="url(#arrow)"/><line x1="70" y1="335" x2="70" y2="63" class="axis" marker-end="url(#arrow)"/>
+<line x1="70" y1="80" x2="510" y2="80" stroke="#5c7466" stroke-width="2" stroke-dasharray="6,4"/>
+<path d="M70,320 L510,80" class="blue"/><path d="M70,320 Q290,320 510,80" class="orange"/><path d="M70,320 C216.6666666667,320 363.3333333333,320 510,80" class="green"/>
+<circle cx="510" cy="80" r="5" fill="#243247"/><text x="46" y="85">1</text><text x="48" y="340">0</text><text x="505" y="343">1</text><text x="537" y="327">x</text>
+<text x="555" y="90">B(x) = 1</text><text x="555" y="130">Fₙ(x) = xⁿ, n ≥ 1</text>
+<text x="555" y="174">xⁿ → 0 при x &lt; 1</text><text x="555" y="204">Fₙ(1) = 1, но μ({1}) = 0</text>
+<text x="555" y="250">∫₀¹ xⁿ dx = 1 / (n + 1)</text><text x="555" y="284">Интегралы → 0</text>
+<line x1="98" y1="370" x2="128" y2="370" class="blue"/><text x="139" y="376">x</text><line x1="210" y1="370" x2="240" y2="370" class="orange"/><text x="251" y="376">x²</text><line x1="325" y1="370" x2="355" y2="370" class="green"/><text x="366" y="376">x³</text>
+<text x="35" y="417" class="small">Мера Лебега на [0,1]. Графики x, x², x³ заданы точными кривыми Безье.</text></svg>

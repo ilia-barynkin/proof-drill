@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img"><style>text {font-family:DejaVu Sans, sans-serif; fill:#183049} .title {font-size:24px;font-weight:700} .label {font-size:19px} .small {font-size:16px} .line {stroke:#708399;stroke-width:2;fill:none} </style><rect width="100%" height="100%" fill="#f7fafc"/>
+<text x="40" y="48" class="title">Объект, утверждение, доказательство</text>
+<rect x="40" y="90" width="250" height="155" rx="15" fill="#e4eefb" stroke="#4479a9"/>
+<rect x="335" y="90" width="250" height="155" rx="15" fill="#e5f3ec" stroke="#367e60"/>
+<rect x="630" y="90" width="250" height="155" rx="15" fill="#fff0d6" stroke="#b98530"/>
+<text x="60" y="125" class="label">Выражение</text><text x="60" y="170" class="title">3 + 4</text><text x="60" y="215" class="label">тип: ℕ</text>
+<text x="355" y="125" class="label">Утверждение P</text><text x="355" y="170" class="title">3 + 4 = 7</text><text x="355" y="215" class="label">тип: Prop</text>
+<text x="650" y="125" class="label">Доказательство h</text><text x="650" y="170" class="title">by rfl</text><text x="650" y="215" class="label">тип: P</text>
+<path d="M750 256 V292 H460 V256" class="line"/><polygon points="460,249 454,260 466,260" fill="#708399"/>
+<text x="470" y="327" class="label">h имеет тип самого утверждения P</text>
+<text x="40" y="385" class="small">#eval вычисляет объект. #check показывает тип. theorem требует доказательство.</text>
+</svg>

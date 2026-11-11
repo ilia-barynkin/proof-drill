@@ -1,0 +1,7 @@
+import DrillLean.NumberTheory.Lesson72_PrimeDivisibility
+import DrillLean.NumberTheory.Lesson73_Factorization
+import DrillLean.NumberTheory.Lesson74_RecursionSums
+import DrillLean.NumberTheory.Lesson75_OwnNaturals
+import DrillLean.NumberTheory.Lesson76_Euclid
+import DrillLean.NumberTheory.Lesson77_PrimesModFour
+import DrillLean.NumberTheory.Lesson78_Fibonacci

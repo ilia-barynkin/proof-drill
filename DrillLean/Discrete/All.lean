@@ -1,0 +1,7 @@
+import DrillLean.Discrete.Lesson79_FinsetLogic
+import DrillLean.Discrete.Lesson80_FiniteConstructions
+import DrillLean.Discrete.Lesson81_FiniteTypes
+import DrillLean.Discrete.Lesson82_TriangleCounting
+import DrillLean.Discrete.Lesson83_DoubleCounting
+import DrillLean.Discrete.Lesson84_Lists
+import DrillLean.Discrete.Lesson85_TreesSyntax
