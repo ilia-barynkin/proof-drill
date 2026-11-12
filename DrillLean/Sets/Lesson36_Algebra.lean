@@ -31,12 +31,12 @@ rintro x ⟨hs, ht⟩ объединяет intro и rcases. Его исполь�
 -/
 
 -- Опорные имена: наведи курсор и прочитай тип, включая неявные аргументы.
-#check Set.ext
-#check Set.Subset.antisymm
-#check Set.mem_union
-#check Set.union_subset_iff
-#check Set.union_comm
-#check Set.union_inter_distrib_left
+#check' Set.ext
+#check' Set.Subset.antisymm
+#check' Set.mem_union
+#check' Set.union_subset_iff
+#check' Set.union_comm
+#check' Set.union_inter_distrib_left
 
 -- Один факт, два способа организации доказательства.
 example (s : Set α) : s ∩ s = s := by
@@ -66,8 +66,18 @@ example (s t u : Set α) (hs : s ⊆ u) (ht : t ⊆ u) : s ∪ t ⊆ u := by
   s ∩ u ⊆ t ∩ u
 Повторение №35.
 -/
--- Моё прочтение:
+-- Моё прочтение: Если одно множество является подмножеством другого, то объединение первого множества с третьим является подмножеством объединения второго с третьим.
 -- Здесь напиши theorem inter_mono_left с собственными параметрами и доказательством.
+
+theorem inter_mono_left
+  (s t u : Set α)
+  (h : s ⊆ t) :
+  s ∩ u ⊆ t ∩ u := by
+  intro x hsu
+  obtain ⟨hxs, hxu⟩ := hsu
+  have hxt := h hxs
+  exact mem_inter hxt hxu
+
 
 /- 2. union_reorder
 
@@ -77,8 +87,32 @@ example (s t u : Set α) (hs : s ⊆ u) (ht : t ⊆ u) : s ∪ t ⊆ u := by
   s ∪ t = t ∪ s
 Сначала через ext и разбор принадлежности, затем одной опорной леммой.
 -/
--- Моё прочтение:
+-- Моё прочтение: Операция объединения множеств одного типа элементов коммутативно
 -- Здесь напиши theorem union_reorder с собственными параметрами и доказательством.
+theorem union_reorder
+  (s t : Set α):
+  s ∪ t = t ∪ s := by
+  apply ext
+  intro x
+  constructor
+  ·
+    intro hxs
+    have := (mem_union x s t).mp hxs
+    apply (mem_union x t s).mpr
+    apply (or_comm).mpr
+    exact this
+
+  ·
+    intro hxts
+    have := (mem_union x t s).mp hxts
+    apply (mem_union x s t).mpr
+    apply (or_comm).mpr
+    exact this
+
+theorem union_reorder_1
+  (s t : Set α):
+  s ∪ t = t ∪ s := by
+    rw [union_comm]
 
 /- 3. subset_iff_inter
 
@@ -88,8 +122,38 @@ example (s t u : Set α) (hs : s ⊆ u) (ht : t ⊆ u) : s ∪ t ⊆ u := by
   s ⊆ t ↔ s ∩ t = s
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если при пересечении первого и второго множества получается первое, то первое множество включено во второе, и наоборот.
 -- Здесь напиши theorem subset_iff_inter с собственными параметрами и доказательством.
+
+theorem subset_iff_inter
+  (s t : Set α):
+  s ⊆ t ↔ s ∩ t = s := by
+  rw [Set.ext_iff]
+  constructor
+  intro hst
+  rw[Set.subset_def] at hst
+  intro x
+  --rw[Set.subset_def] at hst
+  specialize hst x
+  constructor
+  intro h
+  obtain ⟨_1, _2⟩ := h
+  exact _1
+
+  intro h
+  constructor
+  exact h
+  exact hst h
+
+  intro h
+  rw [Set.subset_def]
+  intro x
+  specialize h x
+  intro hxs
+  have := h.mpr hxs
+  obtain ⟨_1', _2'⟩ := this
+  exact _2'
+
 
 /- 4. union_inter_distrib
 
@@ -101,6 +165,38 @@ example (s t u : Set α) (hs : s ⊆ u) (ht : t ⊆ u) : s ∪ t ⊆ u := by
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem union_inter_distrib с собственными параметрами и доказательством.
+
+theorem union_inter_distrib
+  (s t u : Set α):
+  s ∪ (t ∩ u) = (s ∪ t) ∩ (s ∪ u) := by
+  apply Subset.antisymm
+  rw [subset_def]
+  intro x hx
+  constructor
+  ·
+    rw [mem_union, mem_inter_iff] at hx
+    rw [mem_union]
+    constructor
+    rcases hx with ⟨_1⟩
+    exact _1
+
+
+
+
+
+
+
+  --rw [mem_union, mem_inter_iff] at hx
+  --rw [mem_union, mem_union]
+  --rcases hx with ⟨h⟩
+
+  --apply mem_union
+
+  -- apply le_antisymm
+  -- apply sup_inf_le
+  -- apply le_sup_inf
+
+
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Назови два способа доказать s = t.
