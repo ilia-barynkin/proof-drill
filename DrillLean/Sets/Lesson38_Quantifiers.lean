@@ -30,10 +30,17 @@ s.Nonempty — это ∃ x, x ∈ s. Для свидетельства подх
 -/
 
 -- Опорные имена: наведи курсор и прочитай тип, включая неявные аргументы.
-#check Set.Nonempty
-#check Set.mem_singleton_iff
-#check Set.mem_insert_iff
-#check Set.singleton_subset_iff
+#check' Set.Nonempty
+#check' nonempty_of_mem
+#check' Set.mem_singleton_iff
+#check' Set.mem_insert_iff
+#check' Set.singleton_subset_iff
+
+--Set.Nonempty (s : Set α) : Prop ⊢ {α : Type u} → Set α → Prop
+-- nonempty_of_mem (h : x ∈ s) : s.Nonempty
+--mem_singleton_iff : a ∈ {b} ↔ a = b
+--mem_insert_iff : x ∈ insert a s ↔ x = a ∨ x ∈ s
+--singleton_subset_iff : {a} ⊆ s ↔ a ∈ s
 
 example (s : Set α) (P Q : α → Prop)
     (h : ∀ x ∈ s, P x ∧ Q x) : ∀ x ∈ s, Q x := by
@@ -58,6 +65,16 @@ example (a : α) : a ∈ ({a} : Set α) := by
 -- Моё прочтение:
 -- Здесь напиши theorem restrict_forall с собственными параметрами и доказательством.
 
+theorem restrict_forall
+  (s t: Set α)
+  (P : α -> Prop)
+  (hst : s ⊆ t)
+  (h : ∀ x ∈ t, P x) :
+  ∀ x ∈ s, P x := by
+  intro x hs
+  have := hst hs
+  exact h x this
+
 /- 2. move_witness
 
 Дано:
@@ -68,6 +85,19 @@ example (a : α) : a ∈ ({a} : Set α) := by
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem move_witness с собственными параметрами и доказательством.
+
+theorem move_witness
+  (s t : Set α)
+  (P : α -> Prop)
+  (hst : s ⊆ t)
+  (h : ∃ x ∈ s, P x) :
+  ∃ x ∈ t, P x := by
+  obtain ⟨x, ⟨hs, hp⟩ ⟩ := h
+  replace hs :=  hst hs
+  apply Exists.intro x
+  constructor
+  exact hs
+  exact hp
 
 /- 3. singleton_test
 
@@ -80,6 +110,12 @@ example (a : α) : a ∈ ({a} : Set α) := by
 -- Моё прочтение:
 -- Здесь напиши theorem singleton_test с собственными параметрами и доказательством.
 
+  theorem singleton_test
+  (a : α)
+  (s : Set α) :
+  ({a} : Set α) ⊆ s <-> a ∈ s := by
+    simp only [singleton_subset_iff]
+
 /- 4. union_has_witness
 
 Дано:
@@ -88,6 +124,32 @@ example (a : α) : a ∈ ({a} : Set α) := by
   (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty
 
 -/
+
+  theorem union_has_withess
+  (s t : Set α) :
+  (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty := by
+    simp only [union_def]
+    constructor
+    rintro ⟨x, b⟩
+    simp only [mem_ofPred_eq] at b
+    obtain (hxs | hxt) := b
+    have := nonempty_of_mem hxs
+    simp only [this, true_or]
+    have := nonempty_of_mem hxt
+    simp only [this, or_true]
+
+    intro h
+    rw [nonempty_def, nonempty_def] at h
+    obtain (l | r) := h
+    obtain ⟨x, h⟩ := l
+    simp [mem_setOf_eq.mpr] at h
+
+
+
+
+
+
+
 -- Моё прочтение:
 -- Здесь напиши theorem union_has_witness с собственными параметрами и доказательством.
 
