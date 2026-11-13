@@ -122,7 +122,7 @@ theorem union_reorder_1
   s ⊆ t ↔ s ∩ t = s
 
 -/
--- Моё прочтение: Если при пересечении первого и второго множества получается первое, то первое множество включено во второе, и наоборот.
+-- Моё прочтение: Пересечение двух множеств равно одному из них титт, когда первое множество включено во второе.
 -- Здесь напиши theorem subset_iff_inter с собственными параметрами и доказательством.
 
 theorem subset_iff_inter
@@ -139,12 +139,10 @@ theorem subset_iff_inter
   intro h
   obtain ⟨_1, _2⟩ := h
   exact _1
-
   intro h
   constructor
   exact h
   exact hst h
-
   intro h
   rw [Set.subset_def]
   intro x
@@ -163,45 +161,37 @@ theorem subset_iff_inter
   s ∪ (t ∩ u) = (s ∪ t) ∩ (s ∪ u)
 После доказательства по элементам воспроизведи результат вызовом именованной леммы.
 -/
--- Моё прочтение:
+-- Моё прочтение: Операция объединения леводистрибутивна относительно пересечения.
 -- Здесь напиши theorem union_inter_distrib с собственными параметрами и доказательством.
 
 theorem union_inter_distrib
   (s t u : Set α):
   s ∪ (t ∩ u) = (s ∪ t) ∩ (s ∪ u) := by
-  apply Subset.antisymm
-  rw [subset_def]
-  intro x hx
+  ext x
+  simp
   constructor
-  ·
-    rw [mem_union, mem_inter_iff] at hx
-    rw [mem_union]
-    constructor
-    rcases hx with ⟨_1⟩
-    exact _1
+  rintro (hs | ⟨ht, hu⟩ )
+  simp [hs]
+  simp [ht, hu]
+  rintro ⟨(hs | ht), (hs' | hu)⟩
+  simp [hs]
+  simp [hs]
+  simp [hs']
+  simp [ht]
+  simp [hu]
 
-
-
-
-
-
-
-  --rw [mem_union, mem_inter_iff] at hx
-  --rw [mem_union, mem_union]
-  --rcases hx with ⟨h⟩
-
-  --apply mem_union
-
-  -- apply le_antisymm
-  -- apply sup_inf_le
-  -- apply le_sup_inf
-
-
+theorem union_inter_distrib'
+  (s t u : Set α):
+  s ∪ (t ∩ u) = (s ∪ t) ∩ (s ∪ u) := by
+  apply union_inter_distrib_left
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Назови два способа доказать s = t.
+    Можно доказать, что их дополнение равно пустому множеству, или что каждый из элементов мн-ва s содержится в t.
 2. Восстанови утверждение union_subset_iff.
+    Объединение двух множеств включено в третье титт, когда каждое из этих множеств содержится в третьем.
 3. В №3 проверь порядок двух включений.
 -/
+
 
 end DrillLean.Sets.Lesson36
