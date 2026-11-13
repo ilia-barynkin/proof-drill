@@ -38,6 +38,12 @@ h hx; при доказательстве включения всё равно �
 #check' Set.Subset.trans
 #check' Set.inter_subset_left
 
+-- mem_setOf_eq :         (x ∈ {y | p y}) = p x
+-- subset_def :           (s ⊆ t) = ∀ x ∈ s, x ∈ t
+-- mem_inter_iff          (x : α) (a b : Set α) : x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b
+-- Subset.trans           (ab : a ⊆ b) (bc : b ⊆ c) : a ⊆ c
+-- inter_subset_left :    s ∩ t ⊆ s
+
 -- Пример 1: condition — доказательство, а не булево значение.
 example (n : ℕ) (hn : n ∈ {k : ℕ | 8 ≤ k}) : 8 ≤ n := by
   change 8 ≤ n at hn

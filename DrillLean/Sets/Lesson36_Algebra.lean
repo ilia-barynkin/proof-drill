@@ -38,6 +38,15 @@ rintro x ⟨hs, ht⟩ объединяет intro и rcases. Его исполь�
 #check' Set.union_comm
 #check' Set.union_inter_distrib_left
 
+-- ext                          (h : ∀ (x : α), x ∈ a ↔ x ∈ b) : a = b
+-- Subset.antisymm              (h₁ : a ⊆ b) (h₂ : b ⊆ a) : a = b
+-- mem_union                    (x : α) (a b : Set α) : x ∈ a ∪ b ↔ x ∈ a ∨ x ∈ b
+-- union_subset_iff             s ∪ t ⊆ u ↔ s ⊆ u ∧ t ⊆ u
+-- union_comm                   (a b : Set α) : a ∪ b = b ∪ a
+-- union_inter_distrib_left     s t u : Set α) : s ∪ t ∩ u = (s ∪ t) ∩ (s ∪ u)
+
+
+
 -- Один факт, два способа организации доказательства.
 example (s : Set α) : s ∩ s = s := by
   ext x
@@ -187,7 +196,7 @@ theorem union_inter_distrib'
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Назови два способа доказать s = t.
-    Можно доказать, что их дополнение равно пустому множеству, или что каждый из элементов мн-ва s содержится в t.
+    ext, Subset.antisymm
 2. Восстанови утверждение union_subset_iff.
     Объединение двух множеств включено в третье титт, когда каждое из этих множеств содержится в третьем.
 3. В №3 проверь порядок двух включений.

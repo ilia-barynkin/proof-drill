@@ -30,10 +30,15 @@ x ∈ s \ t — пара x ∈ s и x ∉ t. Дополнение sᶜ берё�
 -/
 
 -- Опорные имена: наведи курсор и прочитай тип, включая неявные аргументы.
-#check Set.mem_sdiff
-#check Set.mem_compl_iff
-#check Set.sdiff_eq
-#check Set.compl_union
+#check' Set.mem_sdiff
+#check' Set.mem_compl_iff
+#check' Set.sdiff_eq
+#check' Set.compl_union
+-- mem_sdiff (x : α) : x ∈ s \ t ↔ x ∈ s ∧ x ∉ t
+-- mem_compl_iff (s : Set α) (x : α) : x ∈ sᶜ ↔ x ∉ s
+-- sdiff_eq (s t : Set α) : s \ t = s ∩ tᶜ
+-- compl_union (s t : Set α) : (s ∪ t)ᶜ = sᶜ ∩ tᶜ
+-- compl_inter_self (s : Set α) : sᶜ ∩ s = ∅
 
 example (s t : Set α) (x : α) (hx : x ∈ s \ t) : x ∉ t := by
   exact hx.2
@@ -58,8 +63,14 @@ example (s : Set α) : s ∪ sᶜ = univ := by
   s \ t ⊆ s
 Повторение включений.
 -/
--- Моё прочтение:
+-- Моё прочтение: Разность первого и второго множества содержится в первом.
 -- Здесь напиши theorem diff_inside с собственными параметрами и доказательством.
+theorem diff_inside
+  (s t : Set α):
+  (s \ t ⊆ s) := by
+    simp only [sdiff_eq]
+    rintro x ⟨hxs, hxtc⟩
+    exact hxs
 
 /- 2. subtract_larger
 
@@ -72,6 +83,20 @@ example (s : Set α) : s ∪ sᶜ = univ := by
 -- Моё прочтение:
 -- Здесь напиши theorem subtract_larger с собственными параметрами и доказательством.
 
+theorem subtract_larger
+  (s t u : Set α)
+  (h : t ⊆ u) :
+  s \ u ⊆ s \ t := by
+  intro x hx
+  simp_all only [mem_sdiff, true_and]
+  --rw [<-Set.mem_compl_iff]
+  rw [subset_def] at h
+  replace h := h x
+  obtain ⟨l, r⟩ := hx
+  by_contra! hc
+  replace hc := h hc
+  exact r hc
+
 /- 3. difference_disjoint
 
 Дано:
@@ -80,8 +105,16 @@ example (s : Set α) : s ∪ sᶜ = univ := by
   (s \ t) ∩ t = ∅
 
 -/
--- Моё прочтение:
+-- Моё прочтение: пересечение разности двух множеств с вычтенным равно пустому множеству.
 -- Здесь напиши theorem difference_disjoint с собственными параметрами и доказательством.
+
+theorem difference_disjoint
+  (s t : Set α) :
+  (s \ t) ∩ t = ∅ := by
+  simp only [sdiff_eq]
+  simp only [inter_assoc]
+  simp only [compl_inter_self]
+  exact inter_empty s
 
 /- 4. diff_inter_split
 
@@ -91,8 +124,16 @@ example (s : Set α) : s ∪ sᶜ = univ := by
   s \ (t ∩ u) = (s \ t) ∪ (s \ u)
 
 -/
--- Моё прочтение:
+
+-- Моё прочтение: Разность пересечения равна объединению разностей
 -- Здесь напиши theorem diff_inter_split с собственными параметрами и доказательством.
+
+#check' inter_union_distrib_left
+theorem diff_inter_split
+  (s t u : Set α):
+  (s \ (t ∩ u)) = (s \ t) ∪ (s \ u) := by
+  simp only [sdiff_eq, compl_inter, inter_union_distrib_left]
+
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Как построить и как разобрать x ∈ s \ t?
