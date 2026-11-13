@@ -97,6 +97,13 @@ theorem subset_chain
   s ⊆ u := by
   exact hst.trans htu
 
+theorem subset_chain_mem
+  (s t u : Set α)
+  (hst : s ⊆ t)
+  (htu : t ⊆ u) :
+  s ⊆ u := by
+  intro x hxs
+  simp_all only [subset_def]
 
 /- 3. inter_left
 
