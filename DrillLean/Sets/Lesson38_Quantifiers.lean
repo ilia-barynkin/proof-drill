@@ -2,6 +2,8 @@ import Mathlib
 
 set_option autoImplicit false
 
+set_option linter.unusedTactic false
+
 open Set Function
 
 namespace DrillLean.Sets.Lesson38
@@ -29,8 +31,7 @@ s.Nonempty — это ∃ x, x ∈ s. Для свидетельства подх
 перечислены в задании; α, β, γ, I — произвольные типы, если не сказано иначе.
 -/
 
--- Опорные имена: наведи курсор и прочитай тип, включая неявные аргументы.
-#check' Set.Nonempty
+-- Остальные опорные имена: наведи курсор и прочитай тип, включая неявные аргументы.
 #check' nonempty_of_mem
 #check' Set.mem_singleton_iff
 #check' Set.mem_insert_iff
@@ -109,8 +110,20 @@ theorem move_witness
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem singleton_test с собственными параметрами и доказательством.
+-- здесь опять пришлось зарываться в apply,, потому что я в душе не ебу, как из твоих подсказок надо было до этого дойти
 
   theorem singleton_test
+  (a : α)
+  (s : Set α) :
+  ({a} : Set α) ⊆ s <-> a ∈ s := by
+    rw [subset_def]
+    constructor
+    intro h
+    exact h a rfl
+    intro h x hx
+    exact mem_of_eq_of_mem hx h
+
+  theorem singleton_test_short
   (a : α)
   (s : Set α) :
   ({a} : Set α) ⊆ s <-> a ∈ s := by
@@ -123,35 +136,12 @@ theorem move_witness
 Докажи:
   (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty
 
--/
-
-  theorem union_has_withess
-  (s t : Set α) :
-  (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty := by
-    simp only [union_def]
-    constructor
-    rintro ⟨x, b⟩
-    simp only [mem_ofPred_eq] at b
-    obtain (hxs | hxt) := b
-    have := nonempty_of_mem hxs
-    simp only [this, true_or]
-    have := nonempty_of_mem hxt
-    simp only [this, or_true]
-
-    intro h
-    rw [nonempty_def, nonempty_def] at h
-    obtain (l | r) := h
-    obtain ⟨x, h⟩ := l
-    simp [mem_setOf_eq.mpr] at h
-
-
-
-
-
-
-
 -- Моё прочтение:
 -- Здесь напиши theorem union_has_witness с собственными параметрами и доказательством.
+-/
+theorem union_has_withess
+  (s t : Set α) :
+  (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty := by
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Сколько аргументов принимает h : ∀ x ∈ s, P x?
