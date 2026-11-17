@@ -137,7 +137,11 @@ example (A : I → Set α) (x : α) (hx : x ∈ ⋂ i, A i) (j : I) : x ∈ A j 
 Для каждого i доказательство h i подтверждает включение A i ⊆ s.
 Требуется включение всего объединения в s.
 -/
-example (A : I → Set α) (s : Set α) (h : ∀ i, A i ⊆ s) : (⋃ i, A i) ⊆ s := by
+example
+  (A : I → Set α)
+  (s : Set α)
+  (h : ∀ i, A i ⊆ s) :
+  (⋃ i, A i) ⊆ s := by
   -- Цель: ⊢ (⋃ i, A i) ⊆ s. Теорема Set.iUnion_subset при этих A и s
   -- требует ровно доказательство ∀ i, A i ⊆ s. Оно дано под именем h.
   -- Поэтому Set.iUnion_subset h имеет тип текущей цели. exact передаёт
@@ -152,8 +156,17 @@ example (A : I → Set α) (s : Set α) (h : ∀ i, A i ⊆ s) : (⋃ i, A i) �
   s ⊆ ⋃ _i : I, s
 Почему условие i₀ : I здесь существенно?
 -/
--- Моё прочтение:
+-- Моё прочтение: Если каждому индексу семейства множеств сопоставлено одно и то же множество, то само это множество включено в объединении семейства (т.е. входит как элемент в образ семейства). Условие i₀ : I здесь существенно, потому что мы точно знаем, что семейство включает хотя бы один индекс.
 -- Здесь напиши theorem constant_union_witness с собственными параметрами и доказательством.
+
+theorem constant_union_witness
+  (s : Set α)
+  (i₀ : I) :
+  (s ⊆ ⋃ _i : I, s) := by
+  intro x h
+  apply mem_iUnion.mpr
+  apply Exists.intro i₀
+  exact h
 
 /- 2. inter_to_member
 
@@ -163,8 +176,22 @@ example (A : I → Set α) (s : Set α) (h : ∀ i, A i ⊆ s) : (⋃ i, A i) �
   (⋂ j, A j) ⊆ A i
 Сначала через принадлежность, затем через опорную лемму.
 -/
--- Моё прочтение:
+-- Моё прочтение: Все элементы пересечения семейства множеств входят в каждое множество этого семейства.
 -- Здесь напиши theorem inter_to_member с собственными параметрами и доказательством.
+
+theorem inter_to_member
+  (A : I -> Set α)
+  (i : I):
+  (⋂ j, A j) ⊆ A i := by
+  intro x h
+  apply mem_iInter.mp
+  exact h
+
+theorem inter_to_member_short
+  (A : I -> Set α)
+  (i : I):
+  (⋂ j, A j) ⊆ A i := by
+  apply iInter_subset
 
 /- 3. union_family_mono
 
@@ -174,8 +201,20 @@ example (A : I → Set α) (s : Set α) (h : ∀ i, A i ⊆ s) : (⋃ i, A i) �
   (⋃ i, A i) ⊆ ⋃ i, B i
 
 -/
--- Моё прочтение:
+-- Моё прочтение: если каждое множество семейства A является подмножеством к-л из множеств семейства B, то объединение семейства A является подмножеством объединения семейства B.
 -- Здесь напиши theorem union_family_mono с собственными параметрами и доказательством.
+
+theorem union_family_mono
+  (A B : I -> Set α)
+  (h : ∀ i, A i ⊆ B i) :
+  (⋃ i, A i) ⊆ ⋃ i, B i := by
+  intro x hx
+  simp only [mem_iUnion] at *
+  simp only [subset_def] at h
+  obtain ⟨i, hx⟩ := hx
+  specialize h i
+  apply Exists.intro i
+  exact h x hx
 
 /- 4. inter_family_pair
 
@@ -185,8 +224,13 @@ example (A : I → Set α) (s : Set α) (h : ∀ i, A i ⊆ s) : (⋃ i, A i) �
   (⋂ i, A i ∩ B i) = (⋂ i, A i) ∩ (⋂ i, B i)
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Пересечение пересечений семейств множеств равно пересечению семейства множеств, каждое множество которого является пересечением соответствующих множеств исходных семейств.
 -- Здесь напиши theorem inter_family_pair с собственными параметрами и доказательством.
+
+theorem inter_family_pair
+  (A B : I -> Set α) :
+  (⋂ i, A i ∩ B i) = (⋂ i, A i) ∩ (⋂ i, B i) := by
+
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Чем различаются A : I → Set α, A i : Set α и x ∈ A i?

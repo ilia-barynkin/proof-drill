@@ -34,3 +34,9 @@ open Set Function
 -- mem_singleton_iff              : a ∈ {b} ↔ a = b
 -- mem_insert_iff                 : x ∈ insert a s ↔ x = a ∨ x ∈ s
 -- singleton_subset_iff           : {a} ⊆ s ↔ a ∈ s
+--
+-- indexed
+-- mem_iUnion                     : x ∈ ⋃ i, s i ↔ ∃ i, x ∈ s i
+-- mem_iInter                     : x ∈ ⋂ i, s i ↔ ∀ (i : ι), x ∈ s i
+-- iUnion_subset                  (h : ∀ (i : ι), s i ⊆ t) : ⋃ i, s i ⊆ t
+-- iInter_subset                  (s : ι → Set β) (i : ι) : ⋂ i, s i ⊆ s i
