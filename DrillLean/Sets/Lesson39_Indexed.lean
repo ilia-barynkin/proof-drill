@@ -230,7 +230,15 @@ theorem union_family_mono
 theorem inter_family_pair
   (A B : I -> Set α) :
   (⋂ i, A i ∩ B i) = (⋂ i, A i) ∩ (⋂ i, B i) := by
-
+  ext x
+  simp only [mem_iInter] at *
+  simp only [mem_inter_iff] at *
+  simp only [mem_iInter] at *
+  constructor
+  intro h
+  simp [h] at *
+  rintro ⟨l, r⟩
+  simp [l, r]
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Чем различаются A : I → Set α, A i : Set α и x ∈ A i?
