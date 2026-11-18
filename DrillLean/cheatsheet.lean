@@ -40,3 +40,8 @@ open Set Function
 -- mem_iInter                     : x ∈ ⋂ i, s i ↔ ∀ (i : ι), x ∈ s i
 -- iUnion_subset                  (h : ∀ (i : ι), s i ⊆ t) : ⋃ i, s i ⊆ t
 -- iInter_subset                  (s : ι → Set β) (i : ι) : ⋂ i, s i ⊆ s i
+--
+-- bounded families
+-- mem_iUnion₂                    : x ∈ ⋃ i, ⋃ j, s i j ↔ ∃ i j, x ∈ s i j
+-- mem_iInter₂                    : x ∈ ⋂ i, ⋂ j, s i j ↔ ∀ (i : ι) (j : κ i), x ∈ s i j
+-- exists_prop                    : (∃ (_ : a), b) ↔ a ∧ b

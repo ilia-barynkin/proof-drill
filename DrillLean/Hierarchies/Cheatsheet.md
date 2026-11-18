@@ -1,81 +1,98 @@
-# Hierarchies: интерфейсы и законы
+# Hierarchies: интерфейсы, условия и законы
 
-Проверяемый контекст: Lean 4.34.0, `import Mathlib`. Собственные имена `ToyMonoid`, `MiniOrder`, `ToyHom`, `ClosedMul`, `Balanced`, `quotientMul` локальны урокам. Сначала назови нужные типы и экземпляры, затем выбирай инструмент.
+Контекст: Lean/mathlib проекта и `import Mathlib`. Собственные `ToyMonoid`, `MiniOrder`, `integerRepeat`, `ToyHom`, `ClosedMul`, `Balanced`, `quotientMul` локальны соответствующим урокам. `h : A` обозначает доказательство `A`; квадратные скобки `[C α]` — экземпляр класса, который должен быть передан или найден.
 
 ## Алгебра и скаляры
 
-| Математическое утверждение | Точное имя | Достаточный контекст курса | Применение |
-|---|---|---|---|
-| $ab=ac\Rightarrow b=c$ | `mul_left_cancel` | `[Group G]`; библиотеке достаточно более слабой левой сокращаемости | `exact mul_left_cancel h` |
-| $a+b=a+c\Rightarrow b=c$ | `add_left_cancel` | `[AddGroup A]` | `exact add_left_cancel h` |
-| $b+a=c+a\Rightarrow b=c$ | `add_right_cancel` | `[AddGroup A]` | `exact add_right_cancel h` |
-| $(a+b)c=ac+bc$ | `add_mul` | `[Ring R]`; достаточно и соответствующего полукольцевого интерфейса | `exact add_mul a b c` |
-| $c(a+b)=ca+cb$ | `mul_add` | `[Ring R]` | `rw [mul_add]` |
-| $a\le b\Rightarrow ca\le cb$ в $\mathbb N$ | `Nat.mul_le_mul_left` | `a b c : ℕ`, `h : a≤b` | `exact Nat.mul_le_mul_left c h` |
-| $r\bullet(x+y)=r\bullet x+r\bullet y$ | `smul_add` | `[Ring R] [AddCommGroup M] [Module R M]` | `rw [smul_add]` |
-| $(r+s)\bullet x=r\bullet x+s\bullet x$ | `add_smul` | Те же условия | `rw [add_smul]` |
-| $(rs)\bullet x=r\bullet(s\bullet x)$ | `mul_smul` | Те же условия; скаляры $r,s:R$ | `rw [mul_smul]` |
-| $n\bullet a=(n:\mathbb Z)a$ в $\mathbb Z$ | `nsmul_eq_mul` | `n : ℕ`, `a : ℤ` | `exact nsmul_eq_mul n a` |
-| $z\bullet a=za$ в $\mathbb Z$ | `zsmul_eq_mul` | `z a : ℤ` | `exact zsmul_eq_mul a z` |
+Условия таблицы достаточны для серии, хотя отдельным теоремам хватает более слабых классов. В каждой строке операция должна принадлежать именно указанному экземпляру.
 
-Условия таблицы намеренно фиксируют достаточный контекст уроков. Не все они минимальны: `smul_add`, например, существует для более слабых действий, чем Module. С другой стороны, одну лишь операцию `SMul R M` нельзя считать доказательством закона `smul_add`.
-
-## Наследование и вычисления
-
-| Цель | Конструкция | Что проверить |
+| Утверждение | Имя | Достаточный контекст и применение |
 |---|---|---|
-| Создать класс и родительскую проекцию | `class C ... extends B ... where` | Совпадают ли общие поля и видны ли все параметры в цели поиска |
-| Найти экземпляр | `#synth C α` | Сначала должен быть известен `α` |
-| Посмотреть фактические поля конструктора | `#check C.mk` | `extends` может объединить совпадающие поля родителей |
-| Зарегистрировать конкретную модель | `instance : C α where ...` | Существующие экземпляры на этом типе не должны задавать несовместимые данные |
-| Создать запись, не регистрируя её | `def model : C α := ...` | Можно передать явно или локально установить через `letI := model` |
-| Перевести мультипликативную теорему | `@[to_additive target_name]` | Имена `target_name` и исходной теоремы должны быть различны |
-| Вычислительное равенство | `rfl` | Раскрытия определений действительно приводят к одним термам |
+| $ab=ac\Rightarrow b=c$ | `mul_left_cancel` | `[Group G]`, `a b c : G`, `h : a*b = a*c`; `mul_left_cancel h` |
+| $a+b=a+c\Rightarrow b=c$ | `add_left_cancel` | `[AddGroup A]`, `h : a+b = a+c`; `add_left_cancel h` |
+| $b+a=c+a\Rightarrow b=c$ | `add_right_cancel` | `[AddGroup A]`, `h : b+a = c+a`; `add_right_cancel h` |
+| $(a+b)c=ac+bc$ | `add_mul` | `[Ring R]`, `a b c : R`; `add_mul a b c` |
+| $c(a+b)=ca+cb$ | `mul_add` | `[Ring R]`, `a b c : R`; `mul_add c a b` |
+| $a\le b\Rightarrow ca\le cb$ | `Nat.mul_le_mul_left` | `a b c : ℕ`, `h : a ≤ b`; `Nat.mul_le_mul_left c h` |
+| $r\bullet(x+y)=r\bullet x+r\bullet y$ | `smul_add` | `[Ring R] [AddCommGroup M] [Module R M]`, `r : R`, `x y : M`; `smul_add r x y` |
+| $(r+s)\bullet x=r\bullet x+s\bullet x$ | `add_smul` | Те же экземпляры, `r s : R`, `x : M`; `add_smul r s x` |
+| $(rs)\bullet x=r\bullet(s\bullet x)$ | `mul_smul` | Те же экземпляры; `mul_smul r s x` |
+| $n\bullet a=(n:\mathbb Z)a$ | `nsmul_eq_mul` | `n : ℕ`, `a : ℤ`; `nsmul_eq_mul n a` |
+| $z\bullet a=za$ | `zsmul_eq_mul` | `z a : ℤ`; порядок аргументов `zsmul_eq_mul a z` |
 
-`repeat_integer_formula` показывает равенство по доказательству, пример `integerRepeat.times` — равенство по вычислению. Это разные требования.
+`SMul R M` предоставляет действие, но не доказывает его распределительность. В самом mathlib `Module R M` принимает `[Semiring R] [AddCommMonoid M]`; строки выше используют более сильный контекст уроков.
 
-## Морфизмы
+## Данные, наследование и вычисление
 
-В следующих строках `f : F`, `[FunLike F M N]`, `[Monoid M]`, `[Monoid N]`, `[MonoidHomClass F M N]`. Это обобщённый интерфейс. При `f : M →* N`, `ToyHom M N` или `R →+* S` необходимые экземпляры обычно находятся автоматически.
+| Конструкция | Роль | Что проверить |
+|---|---|---|
+| `class C … extends B … where` | Новый класс с родителем | Какие данные наследуются и какие законы относятся к ним; общие поля родительских путей должны быть согласованы |
+| `#synth C α` | Запрос поиска экземпляра | Известен ли тип `α` и зарегистрирована ли подходящая структура |
+| `#check C.mk` | Тип конструктора | Фактические аргументы после обработки наследования |
+| `instance : C α where …` | Построение и регистрация модели | Выбранные операции и доказательства их законов |
+| `def model : C α := …` | Именованная запись без регистрации | Её можно передать явно; `letI := model` устанавливает экземпляр локально в подходящем контексте |
+| `@[to_additive target_name]` | Создание аддитивного аналога декларации | Соответствующие операции и классы; `target_name` — новое имя результата |
+| `rfl` | Доказательство вычислительного равенства | После раскрытия определений обе стороны должны совпасть |
 
-| Утверждение | Точное имя | Дополнительные условия | Применение |
-|---|---|---|---|
-| $f(1)=1$ | `map_one` | Нет | `exact map_one f` |
-| $f(xy)=f(x)f(y)$ | `map_mul` | `x y : M` | `exact map_mul f x y` |
-| $f(x^{-1})=f(x)^{-1}$ | `map_inv` | В 95 `[Group M] [Group N]` | `exact map_inv f x` |
-| $\forall x,f(x)=g(x)\Rightarrow f=g$ | `DFunLike.ext` | `f g : F`, соответствующий DFunLike/FunLike | `exact DFunLike.ext f g h` |
-| Монотонное отображение сохраняет ≤ | `OrderHom.monotone` | `f : α →o β`, `[Preorder α] [Preorder β]`, `h : x≤y` | `exact f.monotone h` |
+Многоточия обозначают места, зависящие от определяемой модели; строки этой таблицы описывают синтаксические формы, а не законченные программы. В конкретном `integerRepeat.times` функция выбрана как умножение, поэтому её проекция вычисляется. Для другой реализации равенство умножению может требовать отдельного доказательства.
 
-`outParam` направляет поиск типов, но не добавляет математического закона. `FunLike` даёт применение и экстенсиональность, но само по себе не даёт `map_mul`.
+## Функции с законами
 
-## Подобъекты
+Для первых строк даны `[Monoid M] [Monoid N]`, `[FunLike F M N]`, `[MonoidHomClass F M N]` и `f : F`. `FunLike` даёт применение `f x`, `MonoidHomClass` — законы сохранения. При стандартном морфизме `M →* N`, кольцевом `R →+* S` или учебном `ToyHom M N` нужные экземпляры извлекаются из его типа.
 
-| Утверждение / действие | Точное имя | Контекст | Применение |
-|---|---|---|---|
-| Равенство подобъектов по принадлежности | `SetLike.ext` | `S T : Submonoid M` или `Subgroup G` | `apply SetLike.ext; intro x; ...` |
-| Равенство элементов подтипа | `Subtype.ext` | `x y : S`; достаточно равенства в носителе | `apply Subtype.ext; ...` |
-| Единица принадлежит подмоноиду | `Submonoid.one_mem` | `S : Submonoid M`, `[Monoid M]` | `exact S.one_mem` |
-| Замкнутость по произведению | `Submonoid.mul_mem` / `Subgroup.mul_mem` | `hx : x∈S`, `hy : y∈S` | `exact S.mul_mem hx hy` |
-| Замкнутость по обратному | `Subgroup.inv_mem` | `S : Subgroup G`, `[Group G]`, `hx : x∈S` | `exact S.inv_mem hx` |
-| $x\in S\sqcap T\leftrightarrow x\in S\land x\in T$ | `Submonoid.mem_inf` | Подмоноиды одного моноида | `exact Submonoid.mem_inf` |
-| $S\le S\sqcup T$ | `le_sup_left` | Решётка подобъектов | `have hx' : x ∈ S ⊔ T := (show S ≤ S ⊔ T from le_sup_left) hx` |
-| $T\le S\sqcup T$ | `le_sup_right` | Аналогично | `have hy' : y ∈ S ⊔ T := (show T ≤ S ⊔ T from le_sup_right) hy` |
-| $S\sqcap T\le S$ | `inf_le_left` | Решётка подобъектов | `exact inf_le_left` |
+| Утверждение | Имя | Дополнительные данные и результат |
+|---|---|---|
+| $f(1)=1$ | `map_one` | `map_one f` |
+| $f(xy)=f(x)f(y)$ | `map_mul` | `x y : M`; `map_mul f x y` |
+| $f(x^{-1})=f(x)^{-1}$ | `map_inv` | Достаточно усилить контекст до `[Group M] [Group N]`; `map_inv f x` |
+| Поточечное равенство даёт равенство объектов | `DFunLike.ext` | `f g : F`, `h : ∀ x, f x = g x`; `DFunLike.ext f g h : f = g`. Для этой строки законов морфизма не требуется |
+| Сохранение порядка | `OrderHom.monotone` | `[Preorder α] [Preorder β]`, `f : α →o β`, `h : x ≤ y`; `f.monotone h : f x ≤ f y` |
 
-Включение `S ≤ T` действует как функция: передаёшь доказательство `x∈S`, получаешь `x∈T`. Это не приведение элементов `x : S` в `T`; для нового элемента подтипа нужно снова собрать значение с доказательством.
+`DFunLike` допускает зависимый тип результата; `FunLike` описывает обычную функцию. `outParam` позволяет восстановить типы аргументов и значений из типа объекта, но не добавляет законов вроде `map_mul`.
 
-## Фактор
+## Подобъекты и элементы их носителя
 
-Здесь `S : Setoid M`, `x y : M`; `S.r x y` — отношение.
+В строках о подмоноиде даны `[Monoid M]` и `S T : Submonoid M`; в строках о подгруппе — `[Group G]` и `H : Subgroup G`.
 
-| Математический смысл | Точное имя | Условие | Применение |
-|---|---|---|---|
-| Создать класс представителя | `Quotient.mk` | Заданный Setoid | `Quotient.mk S x` |
-| Связанные представители дают один класс | `Quotient.sound` | `h : S.r x y` | `exact Quotient.sound h` |
-| Равные классы имеют связанные представители | `Quotient.exact` | `h : Quotient.mk S x = Quotient.mk S y` | `exact Quotient.exact h` |
-| Перенести функцию с постоянством на классах | `Quotient.lift` | `f : M→β`, `h : ∀ a b, S.r a b → f a=f b` | `Quotient.lift f h` |
-| Перенести бинарную операцию | `Quotient.map₂` | Совместимость по двум представителям | `Quotient.map₂ (· * ·) (fun {_ _} ha {_ _} hb => h _ _ _ _ ha hb)` |
-| Доказать свойство одного класса | `Quotient.inductionOn` | Цель — пропозиция о классе | `induction q using Quotient.inductionOn with ...` |
-| Доказать ассоциативность на классах | `Quotient.inductionOn₃` | Три класса и соответствующая пропозиция | `induction x,y,z using Quotient.inductionOn₃ with ...` |
+| Утверждение | Имя | Данные и применение |
+|---|---|---|
+| Равенство подобъектов | `SetLike.ext` | `h : ∀ x, x ∈ S ↔ x ∈ T`; `SetLike.ext h : S = T` |
+| Равенство элементов подтипа | `Subtype.ext` | `x y : S`, `h : (x : M) = (y : M)`; `Subtype.ext h : x = y` |
+| Единица в подмоноиде | `Submonoid.one_mem` | `S.one_mem : (1 : M) ∈ S` |
+| Замкнутость по произведению | `Submonoid.mul_mem` | `hx : x ∈ S`, `hy : y ∈ S`; `S.mul_mem hx hy : x*y ∈ S` |
+| Та же замкнутость в подгруппе | `Subgroup.mul_mem` | `hx : x ∈ H`, `hy : y ∈ H`; `H.mul_mem hx hy : x*y ∈ H` |
+| Замкнутость по обратному | `Subgroup.inv_mem` | `hx : x ∈ H`; `H.inv_mem hx : x⁻¹ ∈ H` |
+| Принадлежность пересечению | `Submonoid.mem_inf` | `x ∈ S ⊓ T ↔ x ∈ S ∧ x ∈ T` |
+| Левый аргумент включён в верхнюю грань | `le_sup_left` | При выбранной решётке подмоноидов: `S ≤ S ⊔ T` |
+| Правый аргумент включён в верхнюю грань | `le_sup_right` | `T ≤ S ⊔ T` |
+| Нижняя грань включена в левый аргумент | `inf_le_left` | `S ⊓ T ≤ S` |
 
-В уроке закон `h` имеет явные аргументы `a a' b b'`, затем два доказательства. Сам `Quotient.map₂` ожидает `{a a'}`, первое доказательство, `{b b'}`, второе доказательство. Лямбда в таблице переводит один порядок в другой. Если Lean не видит нужный Setoid, явно укажи `S` или тип выражения.
+Доказательство `hst : S ≤ T` принимает `hx : x ∈ S` и даёт `hst hx : x ∈ T`. Здесь передаётся доказательство принадлежности, а не объект `x : S`. Для элемента типа `T` нужны значение из `M` и подтверждение принадлежности `T`.
+
+## Представители и классы
+
+Здесь `S : Setoid M` уже содержит отношение эквивалентности, `x y : M`. Утверждение `S.r x y` относится к представителям; равенство `Quotient.mk S x = Quotient.mk S y` — к их классам.
+
+| Назначение | Имя | Условие и результат |
+|---|---|---|
+| Создать класс | `Quotient.mk` | `Quotient.mk S x : Quotient S` |
+| Из отношения получить равенство классов | `Quotient.sound` | При `h : S.r x y` терм `Quotient.sound h` доказывает равенство классов |
+| Из равенства классов получить отношение | `Quotient.exact` | При `h : Quotient.mk S x = Quotient.mk S y` терм `Quotient.exact h` доказывает `S.r x y` |
+| Функция на классах | `Quotient.lift` | `f : M → β`, `h : ∀ a b, S.r a b → f a = f b`; `Quotient.lift f h : Quotient S → β` |
+| Бинарная операция на классах | `Quotient.map₂` | Функция двух представителей и доказательство, что связанные аргументы дают связанные результаты |
+| Свойство одного класса | `Quotient.inductionOn` | Для `q : Quotient S` и `P : Quotient S → Prop` достаточно доказательства `∀ a, P (Quotient.mk S a)`; результат `P q` |
+| Свойство трёх классов | `Quotient.inductionOn₃` | Аналогичный принцип для утверждения о трёх классах и трёх произвольных представителях |
+
+В локальной `quotientMul` из №97 условие имеет вид
+
+```lean
+h : ∀ a a' b b', S.r a a' → S.r b b' → S.r (a*b) (a'*b')
+```
+
+Это запись типа параметра при `[Mul M]`, а не самостоятельная декларация Lean. `Quotient.map₂` ожидает аргументы в другом порядке: неявные `a,a'`, первое доказательство, неявные `b,b'`, второе доказательство. Поэтому определение использует адаптер
+
+```lean
+fun {_ _} ha {_ _} hb => h _ _ _ _ ha hb
+```
+
+Он передаёт те же четыре представителя и два доказательства в порядке, установленном типом `h`; пропущенные представители восстанавливаются из типов `ha` и `hb`. Этот адаптер меняет способ передачи данных, но не доказывает совместимость умножения за пользователя.

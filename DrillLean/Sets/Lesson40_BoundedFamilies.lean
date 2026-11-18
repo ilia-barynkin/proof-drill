@@ -155,8 +155,21 @@ example (A : I → Set α) (r : Set I) (x : α)
   (⋃ i ∈ r, A i) ⊆ ⋃ i ∈ q, A i
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если первое множество разрешенных индексов I является подмножеством второго II, то объединение семейства множеств по разрешенным индексам I является подмножеством объединения семейства множеств по разрешенным индексам II.
 -- Здесь напиши theorem bounded_union_mono с собственными параметрами и доказательством.
+
+theorem bounded_union_mono
+  (A: I -> Set α)
+  (r q: Set I)
+  (h : r ⊆ q) :
+  (⋃ i ∈ r, A i) ⊆ ⋃ i ∈ q, A i := by
+  simp only [subset_def]
+  intro x hx
+  simp only [subset_def] at h
+  replace hx := mem_iUnion₂.mp hx
+  obtain ⟨i, hir, hx⟩ := hx
+  specialize h i hir
+  exact mem_iUnion₂.mpr ⟨i, h, hx⟩
 
 /- 2. bounded_inter_antitone
 
@@ -166,8 +179,23 @@ example (A : I → Set α) (r : Set I) (x : α)
   (⋂ i ∈ q, A i) ⊆ ⋂ i ∈ r, A i
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если одно множество разрешенных индексов I является подмножеством другого II, то пересечение семейства множеств по разрешенным индексам из I является подмножеством пересечения семейства множеств по разрешенным индексам из II.
 -- Здесь напиши theorem bounded_inter_antitone с собственными параметрами и доказательством.
+
+theorem bounded_inter_antitone
+  (A : I -> Set α)
+  (r q : Set I)
+  (h : r ⊆ q):
+  (⋂ i ∈ q, A i) ⊆ ⋂ i ∈ r, A i := by
+  simp only [subset_def]
+  intro  x hx
+  simp only [subset_def] at h
+  replace hx := mem_iInter₂.mp hx
+  simp only [mem_iInter₂]
+  intro i hir
+  replace h := h i hir
+  specialize hx i h
+  exact hx
 
 /- 3. no_indices
 
@@ -177,8 +205,18 @@ example (A : I → Set α) (r : Set I) (x : α)
   (⋃ i ∈ (∅ : Set I), A i) = ∅
 Повторение смысла ∅ и существования.
 -/
--- Моё прочтение:
+-- Моё прочтение: Объединение семейства множеств по разрешенным индексам из пустого множества индексов равно пустому множеству.
 -- Здесь напиши theorem no_indices с собственными параметрами и доказательством.
+
+theorem no_indices
+  (A : I -> Set α) :
+  (⋃ i ∈ (∅ : Set I), A i) = ∅ := by
+  by_contra! h
+  simp only [mem_empty_iff_false] at h
+  obtain ⟨x, h⟩ := h
+  replace h := mem_iUnion₂.mp h
+  obtain ⟨i, hi, h⟩ := h
+  exact hi
 
 /- 4. split_index_set
 
@@ -188,8 +226,36 @@ example (A : I → Set α) (r : Set I) (x : α)
   (⋃ i ∈ r ∪ q, A i) = (⋃ i ∈ r, A i) ∪ (⋃ i ∈ q, A i)
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Объединение семейства по разрешенным индексам из множества индексов, являющегося пересечением множеств I и II равно объединению объединений семейств множеств по разрешенным индексам из I и II.
 -- Здесь напиши theorem split_index_set с собственными параметрами и доказательством.
+
+theorem split_index_set
+  (A : I -> Set α)
+  (r q : Set I) :
+  (⋃ i ∈ r ∪ q, A i) = (⋃ i ∈ r, A i) ∪ (⋃ i ∈ q, A i) := by
+  ext x
+  simp only [mem_iUnion₂] at *
+  constructor
+  rintro ⟨i, (hir|hiq), hix⟩
+  have hu : x ∈ ⋃ i ∈ r, A i := mem_iUnion₂.mpr ⟨i, hir, hix⟩
+  exact mem_union_left (⋃ i ∈ q, A i) hu
+  ----
+  --have hu' : x ∈ ⋃ i ∈ q, A i := mem_iUnion₂.mpr ⟨i, hiq, hix⟩
+  have hu' : x ∈ ⋃ i ∈ q, A i := mem_iUnion₂.mpr ⟨i, hiq, hix⟩
+  exact mem_union_right (⋃ i ∈ r, A i) hu'
+  simp
+  rintro (hl|hr)
+  obtain ⟨i, hi, hix⟩ := hl
+  apply Exists.intro i
+  constructor
+  exact Or.symm (Or.inr hi)
+  exact hix
+  obtain ⟨i, hi, hix⟩ := hr
+  apply Exists.intro i
+  constructor
+  exact Or.inr hi
+  exact hix
+
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Проговори различие типов r и A. Что обозначают i ∈ r и x ∈ A i?

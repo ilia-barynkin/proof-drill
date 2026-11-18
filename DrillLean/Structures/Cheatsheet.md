@@ -1,61 +1,64 @@
-# Structures: точные инструменты
+# Structures: данные, условия и инструменты
 
-Контекст: Lean 4.34.0, `import Mathlib`, `set_option autoImplicit false`. Имена собственных структур доступны внутри namespace соответствующего урока. Таблица — средство проверки памяти: сначала сформулируй утверждение с условиями, затем открывай строку.
+Контекст: Lean/mathlib проекта, `import Mathlib`, `set_option autoImplicit false`. Собственные `Point`, `Standard`, `GI` находятся в пространствах имён уроков 86, 87 и 89 соответственно. Ниже указаны достаточные условия для задач серии; библиотечные теоремы иногда работают и в более общих структурах.
 
-## Данные и равенства
+## Данные и равенство
 
-| Математический смысл | Точное имя / конструкция | Контекст и условия | Короткое применение |
-|---|---|---|---|
-| Равенство точек по координатам | `Point.ext` (86) | `p q : Point`, `hx : p.x=q.x`, `hy : p.y=q.y` | `exact Point.ext hx hy` |
-| Равенство элементов подтипа по значениям | `Subtype.ext` | `x y : {a : α // P a}`, равенство `x.val=y.val` | `apply Subtype.ext; ...` |
-| Применить функцию, обратную к биекции | `Equiv.symm_apply_apply` | `f : α ≃ β`, `x : α` | `exact f.symm_apply_apply x` |
-| Применить биекцию после её обратной | `Equiv.apply_symm_apply` | `f : α ≃ β`, `y : β` | `exact f.apply_symm_apply y` |
-| Сократить справа элемент и обратный | `mul_inv_cancel_right` | `[Group G]`, `a b : G`; коммутативность не нужна | `exact mul_inv_cancel_right a b` |
+| Задача | Имя | Данные и тип результата |
+|---|---|---|
+| Собрать точку | `Point.mk` (86) | При `a b : ℤ` выражение `Point.mk a b : Point` задаёт поля `x=a`, `y=b` |
+| Равенство точек по полям | `Point.ext` (86) | При `p q : Point`, `hx : p.x = q.x`, `hy : p.y = q.y` терм `Point.ext hx hy` доказывает `p = q` |
+| Равенство элементов подтипа | `Subtype.ext` | При `x y : {a : α // P a}` и `h : x.val = y.val` терм `Subtype.ext h` доказывает `x = y` |
+| Обратная функция после прямой | `Equiv.symm_apply_apply` | `f : α ≃ β`, `x : α`; `f.symm_apply_apply x : f.symm (f x) = x` |
+| Прямая функция после обратной | `Equiv.apply_symm_apply` | `f : α ≃ β`, `y : β`; `f.apply_symm_apply y : f (f.symm y) = y` |
+| Сократить элемент и обратный | `mul_inv_cancel_right` | `[Group G]`, `a b : G`; `mul_inv_cancel_right a b : a*b*b⁻¹ = a`. Коммутативность не нужна |
 
-`Point.ext` — имя, автоматически сгенерированное для конкретной структуры, а не универсальная лемма о любых типах. `Subtype.ext` не требует сравнивать доказательства `x.property` и `y.property`.
+`Point.ext` относится к конкретной структуре Point. `Subtype.ext` относится к значениям с доказанным условием; сравнивать `x.property` и `y.property` отдельно не требуется. `rfl` подходит, когда обе стороны совпадают после вычисления определений; совпадение математического смысла само по себе недостаточно.
 
-## Симплекс и суммы
+## Симплекс и конечные суммы
 
-| Утверждение | Точное имя | Контекст | Применение |
-|---|---|---|---|
-| $\sum_i(f_i+g_i)=\sum_i f_i+\sum_i g_i$ | `Finset.sum_add_distrib` | Конечная сумма, аддитивный коммутативный моноид значений; в 87 — `ℝ` | `rw [Finset.sum_add_distrib]` |
-| $c\sum_i f_i=\sum_i cf_i$ | `Finset.mul_sum` | Конечная сумма и распределительность; в 87 — `ℝ` | `rw [← Finset.mul_sum]` выносит $c$ |
-| $\sum_i f_i\,c=(\sum_i f_i)c$ | `Finset.sum_mul` | Аналогично предыдущей строке | `rw [← Finset.sum_mul]` выносит правый множитель |
-| Неотрицательное произведение | `mul_nonneg` | `ha : 0≤a`, `hb : 0≤b`; в уроке вещественные числа | `exact mul_nonneg ha hb` |
-| $0<a\Rightarrow0<a^2$ | `sq_pos_of_pos` | В 87 `a : ℝ`; более общий тип должен поддерживать соответствующий упорядоченный кольцевой интерфейс | `exact sq_pos_of_pos ha` |
+Для `p : Standard n` поле `p.weight : Fin n → ℝ` содержит веса, `p.nonneg i` доказывает их неотрицательность, `p.total` — сумму 1. В таблице `s : Finset ι`, `f g : ι → ℝ`, `c : ℝ`.
 
-Последние строки намеренно фиксируют используемый в уроке числовой тип. Это достаточные библиотечные условия, а не утверждение об их математической минимальности. Для произвольной структуры уточняй тип через `#check`.
+| Формула | Имя | Применение и направление |
+|---|---|---|
+| $\sum_{i\in s}(f_i+g_i)=\sum_{i\in s}f_i+\sum_{i\in s}g_i$ | `Finset.sum_add_distrib` | Равенство для двух функций на одном наборе; `rw [Finset.sum_add_distrib]` разделяет сумму |
+| $c\sum_{i\in s}f_i=\sum_{i\in s}cf_i$ | `Finset.mul_sum` | `Finset.mul_sum s f c`; обратное переписывание выносит левый множитель |
+| $(\sum_{i\in s}f_i)c=\sum_{i\in s}f_i c$ | `Finset.sum_mul` | `Finset.sum_mul s f c`; обратное переписывание выносит правый множитель |
+| $0\le ab$ | `mul_nonneg` | При `ha : 0 ≤ a`, `hb : 0 ≤ b` терм `mul_nonneg ha hb` относится к `a b : ℝ` |
+| $0<a^2$ | `sq_pos_of_pos` | При `a : ℝ`, `ha : 0 < a` терм `sq_pos_of_pos ha` доказывает положительность квадрата |
 
-## Целочисленное деление
+Для `sum_add_distrib` достаточно аддитивного коммутативного моноида значений, а для распределения множителя нужен соответствующий полукольцевой интерфейс. Контекст `ℝ` предоставляет всё это. Поле `total` и поле `nonneg` структуры остаются отдельными обязанностями при построении нового объекта.
 
-Здесь `a b : ℤ`, `hb : 0 < b`. Символы `/` и `%` означают целочисленные операции.
+## Целочисленное деление и модуль
 
-| Утверждение | Имя | Условия / направление | Короткое применение |
-|---|---|---|---|
-| $b(a/b)+a\%b=a$ | `Int.mul_ediv_add_emod` | Положительность и ненулевость не нужны | `have h := Int.mul_ediv_add_emod a b` |
-| $0\le a\%b$ | `Int.emod_nonneg` | Нужен `b ≠ 0` | `have h := Int.emod_nonneg a hb.ne'` |
-| $a\%b<b$ | `Int.emod_lt_of_pos` | Нужен `0 < b` | `have h := Int.emod_lt_of_pos a hb` |
-| $\lvert r\rvert\le c\leftrightarrow-c\le r\land r\le c$ | `abs_le` | Для `r c : ℤ`; знак $c$ заранее не нужен для эквивалентности | `rw [abs_le]` |
-| Натуральный модуль неотрицательного целого возвращает то же целое | `Int.natAbs_of_nonneg` | `h : 0≤a` | `exact Int.natAbs_of_nonneg h` |
+Здесь `a b r c : ℤ`. Условия на знак делителя указаны в каждой строке отдельно; `/` и `%` возвращают целые числа.
 
-У `hb.ne'` направление `b ≠ 0`; у `hb.ne` направление `0 ≠ b`. Обращай внимание на ориентацию при передаче аргумента.
+| Утверждение | Имя | Условия и результат |
+|---|---|---|
+| $b(a/b)+a\bmod b=a$ | `Int.mul_ediv_add_emod` | `Int.mul_ediv_add_emod a b`; условий на `b` нет |
+| $0\le a\bmod b$ | `Int.emod_nonneg` | При `hb : b ≠ 0` вызов `Int.emod_nonneg a hb` |
+| $a\bmod b<b$ | `Int.emod_lt_of_pos` | При `hb : 0 < b` вызов `Int.emod_lt_of_pos a hb` |
+| $\lvert r\rvert\le c\leftrightarrow -c\le r\land r\le c$ | `abs_le` | Эквивалентность не требует заранее знать знак `c`; её стороны одинаково описывают ограничение |
+| $(a.\mathrm{natAbs}:\mathbb Z)=a$ | `Int.natAbs_of_nonneg` | При `ha : 0 ≤ a` терм `Int.natAbs_of_nonneg ha` возвращает равенство после приведения натурального модуля к `ℤ` |
 
-## Гауссова норма и евклидова структура
+Если `hb : 0 < b`, то `hb.ne' : b ≠ 0`, а `hb.ne : 0 ≠ b`. Порядок сторон важен при передаче в `Int.emod_nonneg`.
 
-Здесь `x y p a b : GaussianInt`. Учебный `GI` из 89 — отдельный тип; для него эти библиотечные имена неприменимы.
+## Гауссова норма и евклидово убывание
 
-| Утверждение | Точное имя | Условия | Применение |
-|---|---|---|---|
-| $N(xy)=N(x)N(y)$ | `Zsqrtd.norm_mul` | Доступно для `GaussianInt`, являющегося `Zsqrtd (-1)` | `exact Zsqrtd.norm_mul x y` |
-| $0\le N(x)$ | `GaussianInt.norm_nonneg` | Без условий на $x$ | `exact GaussianInt.norm_nonneg x` |
-| $N(x)=0\leftrightarrow x=0$ | `GaussianInt.norm_eq_zero` | Без условий | `exact GaussianInt.norm_eq_zero` |
-| $0<N(x)\leftrightarrow x\ne0$ | `GaussianInt.norm_pos` | Без условий; направление существенно | `exact GaussianInt.norm_pos.mpr hx` |
-| $(N(x).\mathrm{natAbs}:\mathbb Z)=N(x)$ | `GaussianInt.abs_natCast_norm` | Без условий | `exact GaussianInt.abs_natCast_norm x` |
-| $x\%y=x-y(x/y)$ | `GaussianInt.mod_def` | Включая $y=0$ | `rw [GaussianInt.mod_def]` |
-| $N(x\%y)<N(y)$ | `GaussianInt.norm_mod_lt` | `hy : y ≠ 0`; $y$ неявный | `exact GaussianInt.norm_mod_lt x hy` |
-| Та же оценка для натуральной меры | `GaussianInt.natAbs_norm_mod_lt` | `hy : y ≠ 0` | `exact GaussianInt.natAbs_norm_mod_lt x hy` |
-| $(N(x)).\mathrm{natAbs}\le(N(xy)).\mathrm{natAbs}$ | `GaussianInt.norm_le_norm_mul_left` | `hy : y ≠ 0` | `exact GaussianInt.norm_le_norm_mul_left x hy` |
-| Неразложимость равносильна простоте | `irreducible_iff_prime` | Для `GaussianInt` нужные экземпляры получены из EuclideanDomain | `have hp' : Prime p := irreducible_iff_prime.mp hp` |
-| Простой делитель произведения делит множитель | `Prime.dvd_or_dvd` | `hp' : Prime p`, `h : p ∣ a*b` | `exact hp'.dvd_or_dvd h` |
+Здесь `x y p a b : GaussianInt`, а `N(x)` обозначает `x.norm : ℤ`. Это библиотечный тип `Zsqrtd (-1)`, не учебный `GI`; для `GI` используется локальная `energy` и собственные доказательства.
 
-У `irreducible_iff_prime` евклидовость — достаточный контекст этого урока, не минимальное математическое условие: результат работает в более широких факториальных структурах. Не переносить его в произвольный `CommRing` без проверки предпосылок.
+| Утверждение | Имя | Данные и применение |
+|---|---|---|
+| $N(xy)=N(x)N(y)$ | `Zsqrtd.norm_mul` | `Zsqrtd.norm_mul x y`; общая теорема Zsqrtd применима при параметре `-1` |
+| $0\le N(x)$ | `GaussianInt.norm_nonneg` | `GaussianInt.norm_nonneg x`; дополнительных условий нет |
+| $N(x)=0\leftrightarrow x=0$ | `GaussianInt.norm_eq_zero` | Эквивалентность для данного `x`; направление выбирается по имеющемуся доказательству |
+| $0<N(x)\leftrightarrow x\ne0$ | `GaussianInt.norm_pos` | При `hx : x ≠ 0` терм `GaussianInt.norm_pos.mpr hx` даёт положительность нормы |
+| $(N(x).\mathrm{natAbs}:\mathbb Z)=N(x)$ | `GaussianInt.abs_natCast_norm` | `GaussianInt.abs_natCast_norm x`; использует неотрицательность гауссовой нормы |
+| $x\bmod y=x-y(x/y)$ | `GaussianInt.mod_def` | `GaussianInt.mod_def x y`; допустимо и при `y=0` |
+| $N(x\bmod y)<N(y)$ | `GaussianInt.norm_mod_lt` | При `hy : y ≠ 0` вызов `GaussianInt.norm_mod_lt x hy`; `y` восстанавливается из `hy` |
+| Та же оценка в `ℕ` | `GaussianInt.natAbs_norm_mod_lt` | `GaussianInt.natAbs_norm_mod_lt x hy` сравнивает `natAbs` двух норм |
+| $N(x).\mathrm{natAbs}\le N(xy).\mathrm{natAbs}$ | `GaussianInt.norm_le_norm_mul_left` | При `hy : y ≠ 0` вызов `GaussianInt.norm_le_norm_mul_left x hy` |
+| Неразложимость и простота | `irreducible_iff_prime` | Для GaussianInt: `Irreducible p ↔ Prime p`; `.mp` переводит неразложимость в простоту, `.mpr` — обратно |
+| Простой делитель произведения | `Prime.dvd_or_dvd` | При `hp : Prime p`, `h : p ∣ a*b` терм `hp.dvd_or_dvd h` доказывает `p ∣ a ∨ p ∣ b` |
+
+Для эквивалентности неразложимости и простоты евклидова структура является достаточным контекстом серии, но не минимальным условием библиотеки. Произвольного `CommRing` недостаточно. Само имя `Prime` также не следует смешивать с `Nat.Prime`: здесь речь об элементе GaussianInt, а не о натуральном числе.

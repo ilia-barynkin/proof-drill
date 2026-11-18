@@ -1,56 +1,65 @@
-# Теория чисел: утверждение → лемма → применение
+# Теория чисел: утверждение, условия и применение
 
-Контекст: `import Mathlib`, `open BigOperators Finset`; натуральные числа, если не указано иначе. Короткие вызовы предполагают параметры из столбца «условия». Имена проверяются на mathlib v4.34.0.
+Контекст: `import Mathlib`, `open BigOperators Finset`; числа в таблицах имеют тип `ℕ`, если не сказано иначе. `h : A` означает данное доказательство утверждения `A`. Если `e : A ↔ B`, то `e.mp` принимает доказательство `A` и возвращает доказательство `B`, а `e.mpr` действует обратно. Короткий вызов имеет смысл только вместе с указанными условиями.
 
-## Простые, делимость, взаимная простота
+## Простота, делимость и взаимная простота
 
-| Математическое утверждение | Имя | Условия и вызов |
+`Nat.Prime : ℕ → Prop` задаёт свойство простоты. Ниже `hp : p.Prime` — его доказательство. `p ∣ m` формулирует существование множителя, а `Nat.Coprime m n` по определению утверждает `Nat.gcd m n = 1`.
+
+| Утверждение | Имя | Данные и результат применения |
 |---|---|---|
-| $p\mid ab\leftrightarrow p\mid a\lor p\mid b$ | `Nat.Prime.dvd_mul` | `hp : p.Prime`; `hp.dvd_mul.mp h` разбирает делимость, `.mpr` собирает |
-| $p\mid m^k\Rightarrow p\mid m$ | `Nat.Prime.dvd_of_dvd_pow` | `hp.dvd_of_dvd_pow h`; простота существенна |
-| $p\mid m, p\mid n\Rightarrow p\mid\gcd(m,n)$ | `Nat.dvd_gcd` | `Nat.dvd_gcd hm hn` |
-| $\gcd(m,n)=1$ | `Nat.Coprime.gcd_eq_one` | `hc : m.Coprime n`; `hc.gcd_eq_one` |
-| $p\ge2$ | `Nat.Prime.two_le` | `hp.two_le` |
-| $0<p$ | `Nat.Prime.pos` | `hp.pos` |
-| $0<i\le n\Rightarrow i\mid n!$ | `Nat.dvd_factorial` | `Nat.dvd_factorial hi hin`; оба условия существенны |
-| $d\mid a,d\mid b\Rightarrow d\mid a-b$ | `Nat.dvd_sub` | `Nat.dvd_sub ha hb`; вычитание в ℕ усечённое |
-| $d\mid n,0<n\Rightarrow d\le n$ | `Nat.le_of_dvd` | `Nat.le_of_dvd hn hd` |
-| $d\mid n\Rightarrow n/d\mid n$ | `Nat.div_dvd_of_dvd` | `Nat.div_dvd_of_dvd hd` |
+| $p\mid ab\leftrightarrow p\mid a\lor p\mid b$ | `Nat.Prime.dvd_mul` | `hp.dvd_mul` — эквивалентность; при `h : p ∣ a*b` терм `hp.dvd_mul.mp h` доказывает `p ∣ a ∨ p ∣ b` |
+| $p\mid m^k\Rightarrow p\mid m$ | `Nat.Prime.dvd_of_dvd_pow` | При `h : p ∣ m^k` терм `hp.dvd_of_dvd_pow h` доказывает `p ∣ m`; простота обязательна |
+| Общий делитель делит gcd | `Nat.dvd_gcd` | При `hm : d ∣ m`, `hn : d ∣ n` получаем `Nat.dvd_gcd hm hn : d ∣ Nat.gcd m n` |
+| gcd взаимно простых чисел равен 1 | `Nat.Coprime.gcd_eq_one` | При `hc : m.Coprime n` получаем `hc.gcd_eq_one : Nat.gcd m n = 1` |
+| $2\le p$ | `Nat.Prime.two_le` | `hp.two_le` даёт нижнюю границу простого |
+| $0<p$ | `Nat.Prime.pos` | `hp.pos` даёт его положительность |
+| $i\mid n!$ | `Nat.dvd_factorial` | При `hi : 0 < i`, `hin : i ≤ n` вызов `Nat.dvd_factorial hi hin` доказывает делимость |
+| $d\mid a-b$ | `Nat.dvd_sub` | `ha : d ∣ a`, `hb : d ∣ b`; `Nat.dvd_sub ha hb`. Разность в `ℕ` обрезается до нуля |
+| $d\le n$ | `Nat.le_of_dvd` | `hn : 0 < n`, `hd : d ∣ n`; аргументы идут как `Nat.le_of_dvd hn hd` |
+| $n/d\mid n$ | `Nat.div_dvd_of_dvd` | При `hd : d ∣ n` терм `Nat.div_dvd_of_dvd hd` относится к точному частному |
 
-## Факторизация
+## Функция показателей
 
-| Утверждение | Имя | Условия и вызов |
+`n.factorization : ℕ →₀ ℕ` — функция с конечной поддержкой, `n.factorization p : ℕ` — её значение. Равенства ниже сначала относятся ко всей функции; применение к `p` даёт равенство показателей. Для нуля библиотека использует нулевую функцию.
+
+| Утверждение | Имя | Точный смысл и условия |
 |---|---|---|
-| $v_p(ab)=v_p(a)+v_p(b)$ | `Nat.factorization_mul` | `ha:a≠0`, `hb:b≠0`; `rw [Nat.factorization_mul ha hb]`; затем `rfl` для точки |
-| $v_p(n^k)=k v_p(n)$ | `Nat.factorization_pow` | `rw [Nat.factorization_pow]`; `rfl` раскрывает точечное действие |
-| $v_p(p)=1$ | `Nat.Prime.factorization` | `rw [hp.factorization]; simp` |
-| Список простых множителей даёт исходное ненулевое число | `Nat.prod_primeFactorsList` | `hn:n≠0`; `Nat.prod_primeFactorsList hn : n.primeFactorsList.prod = n` |
-| Единственность списка простых с кратностями | `Nat.primeFactorsList_unique` | `hprod:l.prod=n`, `hp:∀ p∈l, p.Prime`; `Nat.primeFactorsList_unique hprod hp : l.Perm n.primeFactorsList` |
+| Разложение произведения | `Nat.factorization_mul` | `ha : a ≠ 0`, `hb : b ≠ 0`; результат `(a*b).factorization = a.factorization + b.factorization`. Взаимная простота не требуется |
+| Разложение степени | `Nat.factorization_pow` | `Nat.factorization_pow n k : (n^k).factorization = k • n.factorization`; действие `•` умножает каждый показатель на `k` |
+| Разложение простого | `Nat.Prime.factorization` | `hp.factorization` равняет `p.factorization` функции со значением 1 в `p` и 0 в остальных точках |
+| Произведение списка множителей | `Nat.prod_primeFactorsList` | При `hn : n ≠ 0` терм `Nat.prod_primeFactorsList hn` доказывает `n.primeFactorsList.prod = n` |
+| Единственность списка с кратностями | `Nat.primeFactorsList_unique` | При `hprod : l.prod = n` и `hl : ∀ p ∈ l, p.Prime` терм `Nat.primeFactorsList_unique hprod hl` имеет тип `l.Perm n.primeFactorsList` |
 
-`factorization` определена и для нуля. Условия ненулевости в правиле произведения — условие корректности именно этого библиотечного определения, а не требование добавлять взаимную простоту. Для более общих структур существует `multiplicity`.
+`l.Perm k` означает, что списки отличаются лишь перестановкой; число повторений сохраняется. Для дальнейшего обобщения показателей за пределы натуральных чисел существует `multiplicity`.
 
-## Индукция, суммы, конечные границы
+## Индукция, конечные суммы и границы
 
-| Утверждение | Имя | Вызов |
+Для строк о конечных наборах используем `s : Finset ℕ`. Функция `id` возвращает аргумент без изменения. Запись `s.sup id` даёт верхнюю границу элементов `s`, а для пустого набора возвращает 0.
+
+| Смысл | Имя | Контекст и результат |
 |---|---|---|
-| Индукция по всем меньшим натуральным | `Nat.strong_induction_on` | `induction n using Nat.strong_induction_on with ...`; гипотеза принимает `m<n` |
-| Сумма до $n+1$ = сумма до $n$ + член $n$ | `Finset.sum_range_succ` | `rw [Finset.sum_range_succ]` |
-| Произведение до $n+1$ | `Finset.prod_range_succ` | `rw [Finset.prod_range_succ]` |
-| Положительность факториала | `Nat.factorial_pos` | `Nat.factorial_pos n` |
-| Элемент делит произведение натуральных | `Finset.dvd_prod_of_mem` | `Finset.dvd_prod_of_mem _ hx` |
-| Значение не превосходит конечный sup | `Finset.le_sup` | `have : x ≤ s.sup id := Finset.le_sup (f := id) hx` |
-| Принадлежность удалению | `Finset.mem_erase` | `simp only [Finset.mem_erase] at h`: `x≠a ∧ x∈s` |
+| Сильная индукция | `Nat.strong_induction_on` | Для шага в `n` доступно `ih : ∀ m < n, P m`; применение `ih m hmn` требует `hmn : m < n` и даёт `P m` |
+| Отделить последний член суммы | `Finset.sum_range_succ` | Для `f : ℕ → M` в аддитивном коммутативном моноиде: сумма по `range (n+1)` равна сумме по `range n` плюс `f n` |
+| Отделить последний множитель | `Finset.prod_range_succ` | Для `f : ℕ → M` в коммутативном моноиде: произведение по `range (n+1)` равно произведению по `range n`, умноженному на `f n` |
+| Положительность стандартного факториала | `Nat.factorial_pos` | `Nat.factorial_pos n : 0 < n.factorial`; это библиотечный факториал, а не учебное имя `fac` |
+| Множитель из произведения | `Finset.dvd_prod_of_mem` | При `f : ℕ → ℕ` и `hx : x ∈ s` терм `Finset.dvd_prod_of_mem f hx` доказывает `f x ∣ ∏ i ∈ s, f i` |
+| Верхняя граница элемента | `Finset.le_sup` | При `hx : x ∈ s` терм `Finset.le_sup (f := id) hx` имеет тип `x ≤ s.sup id` |
+| Принадлежность удалению | `Finset.mem_erase` | `x ∈ s.erase a ↔ x ≠ a ∧ x ∈ s`; `.mp` извлекает обе части, `.mpr` требует обе |
 
-## Фибоначчи: местные имена и усиление
+В тактической индукции фактическая `ih` может содержать дополнительные параметры утверждения. Проверяй её выведенный тип: шаблон `∀ m < n, P m` описывает принцип, а не обещает одинаковую сигнатуру во всех задачах.
 
-В `DrillLean.NumberTheory.Lesson78`:
+## Локальные определения Фибоначчи
 
-| Объект | Утверждение или назначение | Применение |
+Имена этой таблицы, кроме явно указанного `Nat.…`, находятся в `DrillLean.NumberTheory.Lesson78`; контекст дают определения перед заданиями урока 78.
+
+| Объект | Роль | Утверждение или значение |
 |---|---|---|
-| `fib_add_two` | $F_{n+2}=F_n+F_{n+1}$ | `rw [fib_add_two]` |
-| `fib_add` | $F_{m+n+1}=F_mF_n+F_{m+1}F_{n+1}$ | `have h := fib_add m n` |
-| `fib_eq` | Формула Бине в ℝ | Подготовленное чтение, преобразование типов встроено в формулировку |
-| `fast.aux` | Осталось шагов + два аккумулятора | Раскрыть `rw [fast.aux]` |
-| `Nat.coprime_add_self_right` | Удаление слагаемого из gcd | `simp only [Nat.coprime_add_self_right]` |
+| `fib` | Функция `ℕ → ℕ` | Начальные значения 0,1 и сумма двух предыдущих |
+| `fib_add_two` | Теорема | `fib_add_two n : fib (n+2) = fib n + fib (n+1)` |
+| `fib_add` | Теорема | `fib_add m n : fib (m+n+1) = fib m*fib n + fib (m+1)*fib (n+1)` |
+| `fib_eq` | Теорема | Формула Бине; слева натуральное значение приведено к `ℝ` |
+| `fast.aux` | Функция трёх натуральных аргументов | Число оставшихся шагов и два текущих значения; результат — `ℕ` |
+| `Nat.coprime_add_self_right` | Эквивалентность | `m.Coprime (n+m) ↔ m.Coprime n`; удаляется слагаемое `m` из второго аргумента |
 
-`induction n generalizing m` делает индуктивную гипотезу универсальной по `m`. Ни `simp`, ни перестановка аргументов после начала индукции сами не усиливают уже зафиксированную гипотезу.
+В готовом `fib_add` команда `induction n generalizing m` оставляет `m` аргументом индукционной гипотезы. Это позволяет применить её к другому значению `m`; перестановка уже написанных аргументов не меняет тип ранее фиксированной гипотезы.
