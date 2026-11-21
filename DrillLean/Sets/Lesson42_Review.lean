@@ -103,8 +103,21 @@ example (s t : Set α) (h : ∀ x, x ∈ s ↔ x ∈ t) : s = t := by
   s = (s ∩ t) ∪ (s \ t)
 
 -/
--- Моё прочтение:
+-- Моё прочтение: пересечение объединения множества I с II и дополнения I к II равно исходному множеству I.
 -- Здесь напиши theorem partition_by_membership с собственными параметрами и доказательством.
+
+#check Set.inter_union_distrib_left
+
+theorem partition_by_membership
+  (s t : Set α) :
+  s = (s ∩ t) ∪ (s \ t) := by
+  simp only [sdiff_eq]
+  rw [<-inter_union_distrib_left]
+  conv =>
+    pattern (_ ∪ _ᶜ)
+    rw [union_comm]
+    apply compl_union_self
+  simp only [inter_univ]
 
 /- 2. diff_is_whole_iff
 
@@ -114,8 +127,43 @@ example (s t : Set α) (h : ∀ x, x ∈ s ↔ x ∈ t) : s = t := by
   s \ t = s ↔ s ∩ t = ∅
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Дополнение множества I до множества II равно множеству I титт, когда пересечение этих множеств равно пустому множеству.
+-- По-человечески: если множества не пересекаются, то их разница равна исходному множеству (тому, из которого вычитают).
 -- Здесь напиши theorem diff_is_whole_iff с собственными параметрами и доказательством.
+
+#check' subset_empty_iff
+
+theorem diff_is_whole_iff
+  (s t : Set α) :
+  s \ t = s <-> s ∩ t = ∅ := by
+  simp only [sdiff_eq]
+  simp only [inter_eq_left]
+  constructor
+  intro h
+  replace h := inter_subset_inter_right t h
+  conv at h =>
+    pattern _ ∩ _ᶜ
+    rw [inter_comm]
+    rw [compl_inter_self]
+  simp only [subset_iff_ssubset_or_eq, or_comm] at h
+  obtain (l | r) := h
+  simp only [inter_comm] at l
+  exact l
+  rw [ssubset_iff_subset_ne] at r -- odot
+  exact absurd (subset_empty_iff.mp r.1) r.2
+  intro h
+
+
+
+
+
+
+
+
+
+
+
+
 
 /- 3. union_cover_iff
 
@@ -128,16 +176,11 @@ example (s t : Set α) (h : ∀ x, x ∈ s ↔ x ∈ t) : s = t := by
 -- Моё прочтение:
 -- Здесь напиши theorem union_cover_iff с собственными параметрами и доказательством.
 
-/- 4. finite_prefixes_cover_naturals
-
-Дано:
-  Дополнительных параметров нет.
-Докажи:
-  (⋃ n : ℕ, {k : ℕ | k ≤ n}) = univ
-
--/
--- Моё прочтение:
--- Здесь напиши theorem finite_prefixes_cover_naturals с собственными параметрами и доказательством.
+theorem finite_prefixes_cover_naturals :
+  (⋃ n : ℕ, {k : ℕ | k ≤ n}) = univ := by
+  apply Set.eq_univ_of_forall
+  intro k
+  exact Set.mem_iUnion.mpr ⟨k, le_rfl⟩
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Что утверждают принадлежность, включение и равенство множеств?

@@ -10,6 +10,7 @@ open Set Function
 -- mem_inter_iff                  (x : α) (a b : Set α) : x ∈ a ∩ b ↔ x ∈ a ∧ x ∈ b
 -- Subset.trans                   (ab : a ⊆ b) (bc : b ⊆ c) : a ⊆ c
 -- inter_subset_left              :s ∩ t ⊆ s
+-- inter_eq_left                  : s ∩ t = s ↔ s ⊆ t
 -- mem_of_eq_of_mem               (hx : x = y) (h : y ∈ s) : x ∈ s
 -- mem_of_subset_of_mem           (h : s₁ ⊆ s₂) : a ∈ s₁ → a ∈ s₂
 --
@@ -45,3 +46,9 @@ open Set Function
 -- mem_iUnion₂                    : x ∈ ⋃ i, ⋃ j, s i j ↔ ∃ i j, x ∈ s i j
 -- mem_iInter₂                    : x ∈ ⋂ i, ⋂ j, s i j ↔ ∀ (i : ι) (j : κ i), x ∈ s i j
 -- exists_prop                    : (∃ (_ : a), b) ↔ a ∧ b
+--
+-- collections
+-- mem_sUnion                     : x ∈ ⋃₀ S ↔ ∃ t ∈ S, x ∈ t
+-- mem_sInter                     : x ∈ ⋂₀ S ↔ ∀ t ∈ S, x ∈ t
+-- sUnion_eq_biUnion              : ⋃₀ s = ⋃ i ∈ s, i
+-- sInter_eq_biInter              : ⋂₀ s = ⋂ i ∈ s, i

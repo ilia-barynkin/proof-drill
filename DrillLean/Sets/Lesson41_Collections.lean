@@ -87,21 +87,21 @@ e.mp имеет тип A → B, а e.mpr — B → A. Это способы ис
 -- Set.mem_sUnion связывает x ∈ ⋃₀ C с ∃ s ∈ C, x ∈ s.
 -- Направление .mp извлекает условие существования из принадлежности;
 -- .mpr превращает доказательство такого существования в принадлежность.
-#check Set.mem_sUnion
+#check' Set.mem_sUnion
 
 -- Set.mem_sInter связывает x ∈ ⋂₀ C с ∀ s ∈ C, x ∈ s.
 -- Направление .mp даёт универсальное утверждение о множествах коллекции;
 -- .mpr принимает доказательство этого утверждения и даёт принадлежность.
-#check Set.mem_sInter
+#check' Set.mem_sInter
 
 -- Set.sUnion_eq_biUnion — теорема о равенстве двух способов записи
 -- объединения коллекции: через ⋃₀ и через ограниченное ⋃.
 -- В ограниченной записи индексом служит само множество из C.
-#check Set.sUnion_eq_biUnion
+#check' Set.sUnion_eq_biUnion
 
 -- Set.sInter_eq_biInter выражает соответствующее равенство для пересечения:
 -- запись через ⋂₀ и ограниченное ⋂ задаёт одно и то же множество элементов α.
-#check Set.sInter_eq_biInter
+#check' Set.sInter_eq_biInter
 
 /- Пример 1. Элементы выбранного множества входят в объединение коллекции
 
@@ -146,8 +146,22 @@ example (C : Set (Set α)) (s : Set α) (hs : s ∈ C) : ⋂₀ C ⊆ s := by
   ⋃₀ C ⊆ ⋃₀ D
 Повторение переноса свидетеля.
 -/
--- Моё прочтение:
+-- Моё прочтение: Если одна коллекция I является подмножеством другой II, то объединение коллекции I является подмножеством объединения коллекции II.
 -- Здесь напиши theorem union_collection_mono с собственными параметрами и доказательством.
+
+#check' @subset_def (α := Set α)
+
+theorem union_collection_mono
+  (C D : Set (Set α))
+  (h : C ⊆ D):
+  ⋃₀ C ⊆ ⋃₀ D := by
+  intro x hx
+  simp only [mem_sUnion] at *
+  have hcsd := (@subset_def (α := Set α) C D).mp
+  obtain ⟨t, ⟨l, r⟩⟩ := hx
+  replace hcsd := hcsd h t l
+  apply Exists.intro t
+  exact ⟨hcsd, r⟩
 
 /- 2. inter_collection_antitone
 
@@ -157,8 +171,17 @@ example (C : Set (Set α)) (s : Set α) (hs : s ∈ C) : ⋂₀ C ⊆ s := by
   ⋂₀ D ⊆ ⋂₀ C
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если одна коллекция I является подмножеством другой II, то пересечение коллекции II является подмножеством пересечения коллекции I.
 -- Здесь напиши theorem inter_collection_antitone с собственными параметрами и доказательством.
+
+theorem inter_collection_antitone
+  (C D : Set (Set α))
+  (h : C ⊆ D):
+  ⋂₀ D ⊆ ⋂₀ C := by
+  intro x hx X hX
+  simp only [mem_sInter] at hx
+  have hcsd := (@subset_def (α := Set α) C D).mp h X hX
+  exact hx X hcsd
 
 /- 3. union_as_bounded
 
@@ -168,8 +191,24 @@ example (C : Set (Set α)) (s : Set α) (hs : s ∈ C) : ⋂₀ C ⊆ s := by
   ⋃₀ C = ⋃ s ∈ C, s
 Докажи по принадлежности, затем воспроизведи через библиотечную лемму.
 -/
--- Моё прочтение:
+-- Моё прочтение: Объединение коллекции I равно объединению семейства, каждый элемент которого является подмножеством I.
 -- Здесь напиши theorem union_as_bounded с собственными параметрами и доказательством.
+
+theorem union_as_bounded
+  (C : Set (Set α)) :
+  ⋃₀ C = ⋃ s ∈ C, s := by
+  ext x
+  simp only [mem_sUnion, mem_iUnion₂]
+  constructor
+  rintro ⟨i, ⟨hiC, hxi⟩⟩
+  use i
+  rintro ⟨t, ⟨htC, hxt⟩⟩
+  use t
+
+theorem union_as_bounded_short
+  (C : Set (Set α)) :
+  ⋃₀ C = ⋃ s ∈ C, s := by
+  exact sUnion_eq_biUnion
 
 /- 4. union_insert_collection
 
@@ -181,6 +220,38 @@ example (C : Set (Set α)) (s : Set α) (hs : s ∈ C) : ⋂₀ C ⊆ s := by
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem union_insert_collection с собственными параметрами и доказательством.
+
+theorem union_insert_collection
+  (C : Set (Set α)) (s : Set α) :
+  ⋃₀ (insert s C) = s ∪ ⋃₀ C := by
+  ext x
+  constructor
+  rintro ⟨t, ⟨hisC, hxi⟩⟩
+  simp only [mem_insert_iff] at hisC
+  obtain (his | hiC) := hisC
+  simp only [sUnion_eq_biUnion]
+  constructor
+  rw [his] at hxi
+  exact hxi
+  simp [mem_sUnion]
+  apply or_comm.mpr
+  constructor
+  use t
+  intro h
+  simp [mem_sUnion] at h
+  simp only [sUnion_eq_biUnion, mem_insert_iff, mem_iUnion]
+  obtain (r|l) := h
+  use s
+  simp only [true_or]
+  simpa
+  obtain ⟨ll,lr⟩ := l
+  use ll
+  obtain ⟨lll, llr⟩ := lr
+  simp only [exists_prop]
+  constructor
+  apply or_comm.mpr
+  simp only [lll, true_or]
+  exact llr
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Каковы типы C, s и x? Что отдельно подтверждают hs : s ∈ C и hx : x ∈ s?
