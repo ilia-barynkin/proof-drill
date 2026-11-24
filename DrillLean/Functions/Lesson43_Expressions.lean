@@ -194,4 +194,6 @@ example
   (h: x = y) : f x = f y := by
   exact @congrArg α β x y f h
 
+-- 2.
+
 end DrillLean.Functions.Lesson43

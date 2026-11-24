@@ -46,12 +46,12 @@ Injective.comp первым передаётся доказательство и
 
 -- Для hf : Injective f и hg : Injective g применение hg.comp hf
 -- даёт Injective (g ∘ f). Явные аргументы — два доказательства свойств.
-#check Function.Injective.comp
+#check' Function.Injective.comp
 
 -- Function.Injective.of_comp принимает инъективность композиции
 -- и даёт инъективность её внутренней функции. Инъективность внешней
 -- на всей области определения из этой предпосылки не утверждается.
-#check Function.Injective.of_comp
+#check' Function.Injective.of_comp
 
 -- Нужно доказать инъективность конкретной функции на целых числах.
 example : Injective (fun n : ℤ => n + 9) := by
@@ -84,8 +84,22 @@ example (f : α → β) (g : β → γ) (hf : Injective f) (hg : Injective g) :
   g = h
 Повторение №43.
 -/
--- Моё прочтение:
+-- Моё прочтение: При равенстве композиций инъективной функции I с функциями II и III соответственно, функции II и III равны между собой.
 -- Здесь напиши theorem equal_outputs с собственными параметрами и доказательством.
+
+theorem equal_outputs
+  (f : α -> β)
+  (g h : γ -> α)
+  (hf : Injective f)
+  (heq : f ∘ g = f ∘ h):
+  g = h := by
+  unfold Injective at hf
+  ext x
+  apply hf
+  replace heq := congrFun heq
+  specialize heq x
+  simp only [comp_apply] at heq
+  exact heq
 
 /- 2. scale_injective
 
@@ -95,8 +109,14 @@ example (f : α → β) (g : β → γ) (hf : Injective f) (hg : Injective g) :
   Injective (fun n : ℤ => 3 * n)
 
 -/
--- Моё прочтение:
+-- Моё прочтение: функция f(x) = 3 * x, где x ∈ множеству целых чисел, инъективна.
 -- Здесь напиши theorem scale_injective с собственными параметрами и доказательством.
+
+theorem scale_injective:
+  Injective (fun n : ℤ => 3 * n) := by
+  unfold Injective
+  intro a b h
+  linarith
 
 /- 3. composite_forces_inner
 
@@ -106,8 +126,28 @@ example (f : α → β) (g : β → γ) (hf : Injective f) (hg : Injective g) :
   Injective f
 Сначала по определению, затем найди короткую запись через опорную лемму.
 -/
--- Моё прочтение:
+-- Моё прочтение: Если композиция функций I и II инъективна и область значений II - это область определения I, то II инъективна.
 -- Здесь напиши theorem composite_forces_inner с собственными параметрами и доказательством.
+
+theorem composite_forces_inner
+  (f : α -> β)
+  (g : β -> γ)
+  (h : Injective (g ∘ f)) :
+  Injective f := by
+  unfold Injective
+  intro a b hfab
+  have hc := Injective.of_comp h
+  unfold Injective at hc
+  replace hc := hc hfab
+  exact hc
+
+theorem composite_forces_inner_short
+  (f : α -> β)
+  (g : β -> γ)
+  (h : Injective (g ∘ f)) :
+  Injective f := by
+
+
 
 /- 4. constant_not_injective
 
@@ -117,8 +157,21 @@ example (f : α → β) (g : β → γ) (hf : Injective f) (hg : Injective g) :
   ¬ Injective (fun _n : ℕ => (0 : ℕ))
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если значение функции от любого аргумента равно 0, она не инъективна.
 -- Здесь напиши theorem constant_not_injective с собственными параметрами и доказательством.
+
+theorem constant_not_injective:
+  (¬ Injective (fun _n : ℕ => (0 : ℕ))) := by
+  unfold Injective
+  intro h
+  dsimp at h
+  set hz : 0 = 0 := by ring_nf
+  set a := 1
+  set b := 2
+  replace h := @h a b hz
+  simp only [a, b] at h
+  linarith
+
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Что неявно в аргументах hf : Injective f?
