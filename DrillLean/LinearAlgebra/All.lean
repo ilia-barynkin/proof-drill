@@ -6,3 +6,4 @@ import DrillLean.LinearAlgebra.Lesson109_Endomorphisms
 import DrillLean.LinearAlgebra.Lesson110_Matrices
 import DrillLean.LinearAlgebra.Lesson111_Bases
 import DrillLean.LinearAlgebra.Lesson112_Dimension
+import DrillLean.LinearAlgebra.Additional

@@ -6,5 +6,6 @@ import DrillLean.Sets.Lesson39_Indexed
 import DrillLean.Sets.Lesson40_BoundedFamilies
 import DrillLean.Sets.Lesson41_Collections
 import DrillLean.Sets.Lesson42_Review
+import DrillLean.Sets.Additional
 
-/- Все уроки серии «Множества». Упражнения находятся в файлах Lesson*.lean. -/
+/- Все уроки серии «Множества». Дополнительные задачи для повторения собраны в Additional.lean. -/

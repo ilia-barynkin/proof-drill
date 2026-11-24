@@ -153,18 +153,6 @@ theorem diff_is_whole_iff
   exact absurd (subset_empty_iff.mp r.1) r.2
   intro h
 
-
-
-
-
-
-
-
-
-
-
-
-
 /- 3. union_cover_iff
 
 Дано:

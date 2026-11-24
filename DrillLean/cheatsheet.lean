@@ -52,3 +52,11 @@ open Set Function
 -- mem_sInter                     : x ∈ ⋂₀ S ↔ ∀ t ∈ S, x ∈ t
 -- sUnion_eq_biUnion              : ⋃₀ s = ⋃ i ∈ s, i
 -- sInter_eq_biInter              : ⋂₀ s = ⋂ i ∈ s, i
+--
+-- functions
+--
+-- expressions
+-- comp_apply                     : (f ∘ g) x = f (g x)
+-- funext                         (h : ∀ (x : α), f x = g x) : f = g
+-- congrFun                       (h : f = g) (a : α) : f a = g a
+-- congrArg                       (f : α → β) (h : a₁ = a₂) : f a₁ = f a₂

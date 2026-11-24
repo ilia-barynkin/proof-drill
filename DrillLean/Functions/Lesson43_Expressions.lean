@@ -47,18 +47,18 @@ let вводит локальное определение с конкретны
 -- #check показывает тип объявления; эта команда не доказывает цель.
 -- Function.comp_apply выражает (g ∘ f) x = g (f x).
 -- Параметры функций и аргумента неявны и могут определяться ожидаемым типом.
-#check Function.comp_apply
+#check' Function.comp_apply
 
 -- Теорема funext принимает доказательство ∀ x, f x = g x
 -- и возвращает f = g. Одноимённая тактика использует этот переход в цели.
-#check funext
+#check' funext
 
 -- congrFun принимает h : f = g и аргумент x, возвращая f x = g x.
-#check congrFun
+#check' congrFun
 
 -- congrArg принимает функцию k и доказательство h : a = b,
 -- возвращая k a = k b. Здесь меняется аргумент, а функция остаётся одной.
-#check congrArg
+#check' congrArg
 
 -- Нужно сравнить две функции: записанную через fun и данную f.
 example (f : α → β) : (fun x => f x) = f := by
@@ -104,8 +104,14 @@ example (f : α → β) (g : β → γ) (x : α) : (g ∘ f) x = g (f x) := by
   f = g
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если для любого значения аргумента значения двух функций от этого аргумента равны между собой, то функции равны.
 -- Здесь напиши theorem function_from_values с собственными параметрами и доказательством.
+
+theorem function_from_values
+  (f g : α -> β)
+  (h : ∀ x, f x = g x) :
+  f = g := by
+  exact funext h
 
 /- 2. compose_identity
 
@@ -115,8 +121,16 @@ example (f : α → β) (g : β → γ) (x : α) : (g ∘ f) x = g (f x) := by
   f ∘ (id : α → α) = f
 
 -/
--- Моё прочтение:
+
+-- Моё прочтение: Если дана функция I, отображающая аргумент сам в себя, то композиция функции II, область определений которой равна области определений/области значений функции I с функцией I равна этой же функции II.
 -- Здесь напиши theorem compose_identity с собственными параметрами и доказательством.
+
+theorem compose_identity
+  (f : α -> β) :
+  f ∘ (id : α -> α) = f := by
+  funext x
+  exact comp_apply
+
 
 /- 3. compose_congruence
 
@@ -126,8 +140,16 @@ example (f : α → β) (g : β → γ) (x : α) : (g ∘ f) x = g (f x) := by
   k ∘ f = k ∘ g
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если для любого значения аргумента значения функций I и II равны, то композиция функции III с областью определений, равной области значений I и II, с функцией I равна ее же компизиции с функцией II.
 -- Здесь напиши theorem compose_congruence с собственными параметрами и доказательством.
+
+theorem compose_congruence
+  (f g : α -> β)
+  (k : β -> γ)
+  (h: ∀ x, f x = g x) :
+  k ∘ f = k ∘ g := by
+  apply congrArg
+  exact funext h
 
 /- 4. shift_cancel
 
@@ -137,6 +159,13 @@ example (f : α → β) (g : β → γ) (x : α) : (g ∘ f) x = g (f x) := by
   (fun n : ℤ => n - 7) ∘ (fun n : ℤ => n + 7) = id
 
 -/
+theorem shift_cancel :
+  (fun n : ℤ => n - 7) ∘ (fun n: ℤ => n + 7) = id := by
+  funext x
+  simp only [comp_apply]
+  ring_nf
+  rfl
+
 -- Моё прочтение:
 -- Здесь напиши theorem shift_cancel с собственными параметрами и доказательством.
 
