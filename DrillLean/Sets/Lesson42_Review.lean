@@ -131,8 +131,6 @@ theorem partition_by_membership
 -- По-человечески: если множества не пересекаются, то их разница равна исходному множеству (тому, из которого вычитают).
 -- Здесь напиши theorem diff_is_whole_iff с собственными параметрами и доказательством.
 
-#check' subset_empty_iff
-
 theorem diff_is_whole_iff
   (s t : Set α) :
   s \ t = s <-> s ∩ t = ∅ := by
@@ -151,7 +149,18 @@ theorem diff_is_whole_iff
   exact l
   rw [ssubset_iff_subset_ne] at r -- odot
   exact absurd (subset_empty_iff.mp r.1) r.2
-  intro h
+  intro h x hx
+  simp only [inter_def] at h
+  by_contra! hc
+  replace hc := Set.mem_compl hc
+  simp at hc
+  have := (Set.mem_empty_iff_false x).mp
+  have h1 : x ∈ {a | a ∈ s ∧ a ∈ t} := ⟨hx, hc⟩
+  rw [h] at h1
+  exact this h1
+
+
+
 
 /- 3. union_cover_iff
 

@@ -174,5 +174,24 @@ theorem shift_cancel :
 2. Какой тип у g ∘ f?
 3. Как локально задать функцию через let?
 -/
+-- 1.
+example
+  (f g: α -> β)
+  (h : ∀ (x : α), f x = g x) :
+  f = g := by
+  exact funext h
+
+example
+  (x : α)
+  (f g: α -> β)
+  (h: f = g) :
+  f x = g x := by
+  exact congrFun h x
+
+example
+  (x y : α)
+  (f: α -> β)
+  (h: x = y) : f x = f y := by
+  exact @congrArg α β x y f h
 
 end DrillLean.Functions.Lesson43
