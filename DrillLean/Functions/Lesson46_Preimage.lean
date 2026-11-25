@@ -44,19 +44,19 @@ ext x переводит равенство множеств в эквивале
 -- #check показывает тип объявления; эта команда не доказывает цель.
 -- Set.mem_preimage даёт x ∈ f ⁻¹' u ↔ f x ∈ u.
 -- Обе стороны также совпадают по определению прообраза.
-#check Set.mem_preimage
+#check' Set.mem_preimage
 
 -- Set.preimage_inter : f ⁻¹' (u ∩ v) = (f ⁻¹' u) ∩ (f ⁻¹' v).
 -- Это равенство множеств аргументов; все параметры здесь неявны.
-#check Set.preimage_inter
+#check' Set.preimage_inter
 
 -- Set.preimage_union выражает тот же закон для объединения:
 -- f ⁻¹' (u ∪ v) = (f ⁻¹' u) ∪ (f ⁻¹' v).
-#check Set.preimage_union
+#check' Set.preimage_union
 
 -- Для f : α → β, g : β → γ и u : Set γ теорема даёт
 -- (g ∘ f) ⁻¹' u = f ⁻¹' (g ⁻¹' u). Сначала берётся прообраз по g, затем по f.
-#check Set.preimage_comp
+#check' Set.preimage_comp
 
 -- Дано hx — доказательство принадлежности x прообразу u.
 example (f : α → β) (u : Set β) (x : α) (hx : x ∈ f ⁻¹' u) : f x ∈ u := by
@@ -94,8 +94,21 @@ example (f : α → β) (u v : Set β) :
   f ⁻¹' u ⊆ f ⁻¹' v
 Повторение №35.
 -/
--- Моё прочтение:
+-- Моё прочтение: если множество u включено в v то прообраз множества u при f включен в прообраз множества v при f.
 -- Здесь напиши theorem preimage_preserves_subset с собственными параметрами и доказательством.
+
+theorem preimage_preserves_subset
+  (f : α -> β)
+  (u v : Set β)
+  (h : u ⊆ v) :
+  f⁻¹' u ⊆ f ⁻¹' v := by
+  simp only [subset_def]
+  intro x hx
+  simp only [subset_def] at h
+  simp only [mem_preimage] at *
+  specialize h
+  replace h := h (f x) hx
+  exact h
 
 /- 2. preimage_difference
 
@@ -107,6 +120,14 @@ example (f : α → β) (u v : Set β) :
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem preimage_difference с собственными параметрами и доказательством.
+
+theorem preimage_difference
+  (f : α -> β)
+  (u v : Set β):
+  f ⁻¹' (u \ v) = (f ⁻¹' u) \ (f ⁻¹' v) := by
+  ext x
+  
+
 
 /- 3. preimage_composite
 

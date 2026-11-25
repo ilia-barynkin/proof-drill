@@ -73,3 +73,10 @@ open Set Function
 -- Function.Bijective            Bijective (f : α → β) : Prop
 -- Surjective.comp               (hg : Surjective g) (hf : Surjective f) : Surjective (g ∘ f)
 -- Surjective.of_comp            (S : Surjective (f ∘ g)) : Surjective f
+--
+-- preimage
+--
+-- mem_preimage                  : a ∈ f ⁻¹' s ↔ f a ∈ s
+-- preimage_inter                : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f ⁻¹' t
+-- preimage_union                : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t
+-- preimage_comp                 : g ∘ f ⁻¹' s = f ⁻¹' g ⁻¹' s
