@@ -91,8 +91,24 @@ example (f : α → β) (g : β → γ) (hf : Surjective f) (hg : Surjective g) 
   Bijective (fun n : ℤ => n + 4)
 Повторение №44 и новый свидетель.
 -/
--- Моё прочтение:
+-- Моё прочтение: Функция f(x) = x + 4 взаимно-однозначна.
 -- Здесь напиши theorem shift_bijection с собственными параметрами и доказательством.
+
+theorem shift_bijective : Bijective (fun n : ℤ => n + 4) := by
+  set f := fun n : ℤ => n + 4
+  unfold Bijective
+  unfold Surjective
+  unfold Injective
+  constructor
+  intro x y h
+  unfold f at h
+  linarith
+  intro b
+  set x : ℤ := b - 4
+  apply Exists.intro x
+  simp only [x]
+  unfold f
+  ring_nf
 
 /- 2. compose_surjections
 
@@ -102,8 +118,33 @@ example (f : α → β) (g : β → γ) (hf : Surjective f) (hg : Surjective g) 
   Surjective (g ∘ f)
 В этом задании раскрой определения и выбери оба свидетеля; затем сравни с .comp.
 -/
--- Моё прочтение:
+-- Моё прочтение: Композиция сюръективных функций является сюръективной функцией.
 -- Здесь напиши theorem compose_surjections с собственными параметрами и доказательством.
+
+theorem compose_surjection_def
+  (f : α -> β)
+  (g : β -> γ)
+  (hf : Surjective f)
+  (hg : Surjective g) :
+  Surjective (g ∘ f) := by
+  unfold Surjective at *
+  intro x
+  specialize hg x
+  obtain ⟨b, hga⟩ := hg
+  specialize hf b
+  obtain ⟨a, hfa⟩ := hf
+  apply Exists.intro a
+  simp only [comp]
+  simp only [hfa]
+  exact hga
+
+theorem compose_surjection
+  (f : α -> β)
+  (g : β -> γ)
+  (hf : Surjective f)
+  (hg : Surjective g) :
+  Surjective (g ∘ f) := by
+  exact Surjective.comp hg hf
 
 /- 3. composite_forces_outer
 
@@ -113,8 +154,29 @@ example (f : α → β) (g : β → γ) (hf : Surjective f) (hg : Surjective g) 
   Surjective g
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если композиция функций I и II сюръективна, то функция I является сюръективной.
 -- Здесь напиши theorem composite_forces_outer с собственными параметрами и доказательством.
+
+theorem composite_forces_outer_def
+  (f : α -> β)
+  (g : β -> γ)
+  (h : Surjective (g ∘ f)) :
+  Surjective g := by
+  unfold Surjective at *
+  intro b
+  specialize h b
+  obtain ⟨a, h⟩ := h
+  simp [comp] at h
+  set w := f a
+  apply Exists.intro w
+  exact h
+
+theorem composite_forces_outer
+  (f : α -> β)
+  (g : β -> γ)
+  (h : Surjective (g ∘ f)) :
+  Surjective g := by
+  exact Surjective.of_comp h
 
 /- 4. natural_shift_misses_zero
 
@@ -127,9 +189,24 @@ example (f : α → β) (g : β → γ) (hf : Surjective f) (hg : Surjective g) 
 -- Моё прочтение:
 -- Здесь напиши theorem natural_shift_misses_zero с собственными параметрами и доказательством.
 
+theorem natural_shift_misses_zero : ¬ Surjective (fun n : ℕ => n + 4) := by
+  intro h
+  unfold Surjective at h
+  dsimp at h
+  specialize h 1
+  obtain ⟨a, h⟩ := h
+  linarith
+
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Что меняется между сдвигом на ℤ и на ℕ?
+На ℤ операция сюръективна, на ℕ нет.
 2. Восстанови определения трёх свойств функции.
+Инъективность - одинаковые аргументы дают одинаковые значения функции
+∀ a b, a = b -> f a = f b
+Сюръективность - для каждого значения f x есть отвечающее ему значение аргумента x
+∀ y, ∃ x, f x = y
+Биективность - каждому элементу из прообраза при отображении соответствует ровно один элемент образа.
+∀ a b, a = b -> f a = f b ^ ∀ y, ∃ x, f x = y
 3. Сравни выводы №44.3 и №45.3.
 -/
 

@@ -129,25 +129,25 @@ theorem scale_injective:
 -- Моё прочтение: Если композиция функций I и II инъективна и область значений II - это область определения I, то II инъективна.
 -- Здесь напиши theorem composite_forces_inner с собственными параметрами и доказательством.
 
+theorem composite_forces_inner_by_def
+  (f : α -> β)
+  (g : β -> γ)
+  (h : Injective (g ∘ f)) :
+  Injective f := by
+  unfold Injective at *
+  intro a₁ a₂ ha
+  replace h := @h a₁ a₂
+  simp only [comp_def] at h
+  rw [ha] at h
+  exact h rfl
+
+
 theorem composite_forces_inner
   (f : α -> β)
   (g : β -> γ)
   (h : Injective (g ∘ f)) :
   Injective f := by
-  unfold Injective
-  intro a b hfab
-  have hc := Injective.of_comp h
-  unfold Injective at hc
-  replace hc := hc hfab
-  exact hc
-
-theorem composite_forces_inner_short
-  (f : α -> β)
-  (g : β -> γ)
-  (h : Injective (g ∘ f)) :
-  Injective f := by
-
-
+  exact Injective.of_comp h
 
 /- 4. constant_not_injective
 
@@ -176,7 +176,7 @@ theorem constant_not_injective:
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Что неявно в аргументах hf : Injective f?
 2. В каком порядке написать .comp?
-3. Можно ли в №3 заменить вывод на Injective g без новых условий?
+*-3. Можно ли в №3 заменить вывод на Injective g без новых условий?
 -/
 
 end DrillLean.Functions.Lesson44

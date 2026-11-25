@@ -6,3 +6,4 @@ import DrillLean.GroupsRings.Lesson102_RingsAndIdeals
 import DrillLean.GroupsRings.Lesson103_ChineseRemainder
 import DrillLean.GroupsRings.Lesson104_Polynomials
 import DrillLean.GroupsRings.Additional
+import DrillLean.GroupsRings.AdditionalInv

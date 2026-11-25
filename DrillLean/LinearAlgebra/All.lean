@@ -7,3 +7,4 @@ import DrillLean.LinearAlgebra.Lesson110_Matrices
 import DrillLean.LinearAlgebra.Lesson111_Bases
 import DrillLean.LinearAlgebra.Lesson112_Dimension
 import DrillLean.LinearAlgebra.Additional
+import DrillLean.LinearAlgebra.AdditionalInv

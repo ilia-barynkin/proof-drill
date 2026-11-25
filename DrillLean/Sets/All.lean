@@ -7,5 +7,6 @@ import DrillLean.Sets.Lesson40_BoundedFamilies
 import DrillLean.Sets.Lesson41_Collections
 import DrillLean.Sets.Lesson42_Review
 import DrillLean.Sets.Additional
+import DrillLean.Sets.AdditionalInv
 
-/- Все уроки серии «Множества». Дополнительные задачи для повторения собраны в Additional.lean. -/
+/- Все уроки серии «Множества». Дополнительные задачи собраны в Additional.lean и AdditionalInv.lean. -/

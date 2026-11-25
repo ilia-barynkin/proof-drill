@@ -8,3 +8,4 @@ import DrillLean.Topology.Lesson119_DenseExtension
 import DrillLean.Topology.Lesson120_CompactFilters
 import DrillLean.Topology.Lesson121_Synthesis
 import DrillLean.Topology.Additional
+import DrillLean.Topology.AdditionalInv

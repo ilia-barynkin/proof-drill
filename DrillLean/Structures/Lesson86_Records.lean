@@ -81,6 +81,13 @@ example (p : Point) : Point.mk p.x p.y = p := by
 -- Моё прочтение:
 -- Здесь напиши theorem add_assoc_coordinates с собственной сигнатурой.
 
+theorem add_assoc_coordinates
+  (p q r : Point):
+  (p.add q).add r = p.add (q.add r) := by
+  unfold Point.add
+
+
+
 /- 2. scale_distributes
 Дано: (a : ℤ) (p q : Point)
 Докажи: Point.scale a (p.add q) = (Point.scale a p).add (Point.scale a q)

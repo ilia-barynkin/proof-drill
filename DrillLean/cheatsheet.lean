@@ -61,17 +61,15 @@ open Set Function
 -- congrFun                       (h : f = g) (a : α) : f a = g a
 -- congrArg                       (f : α → β) (h : a₁ = a₂) : f a₁ = f a₂
 --
--- injections
+-- injective
 --
--- Function.Injective принимает функцию и возвращает Prop.
--- Это определение свойства, а не теорема, что любая функция инъективна.
 -- Injective (f : α → β)         : Prop
---
--- Для hf : Injective f и hg : Injective g применение hg.comp hf
--- даёт Injective (g ∘ f). Явные аргументы — два доказательства свойств.
 -- Injective.comp                (hg : Injective g) (hf : Injective f) : Injective (g ∘ f)
---
--- Function.Injective.of_comp принимает инъективность композиции
--- и даёт инъективность её внутренней функции. Инъективность внешней
--- на всей области определения из этой предпосылки не утверждается.
 -- Injective.of_comp             (I : Injective (f ∘ g)) : Injective g
+--
+-- surjectiive & bijective
+--
+-- Function.Surjective           Surjective (f : α → β) : Prop
+-- Function.Bijective            Bijective (f : α → β) : Prop
+-- Surjective.comp               (hg : Surjective g) (hf : Surjective f) : Surjective (g ∘ f)
+-- Surjective.of_comp            (S : Surjective (f ∘ g)) : Surjective f

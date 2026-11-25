@@ -11,5 +11,6 @@ import DrillLean.Functions.Lesson52_Inverses
 import DrillLean.Functions.Lesson53_Choice
 import DrillLean.Functions.Lesson54_Cantor
 import DrillLean.Functions.Additional
+import DrillLean.Functions.AdditionalInv
 
-/- Все уроки серии «Функции». Дополнительные задачи для повторения собраны в Additional.lean. -/
+/- Все уроки серии «Функции». Дополнительные задачи собраны в Additional.lean и AdditionalInv.lean. -/

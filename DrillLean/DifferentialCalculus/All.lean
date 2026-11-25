@@ -7,3 +7,4 @@ import DrillLean.DifferentialCalculus.Lesson127_FrechetRules
 import DrillLean.DifferentialCalculus.Lesson128_SmoothStrict
 import DrillLean.DifferentialCalculus.Lesson129_LocalInverse
 import DrillLean.DifferentialCalculus.Additional
+import DrillLean.DifferentialCalculus.AdditionalInv
