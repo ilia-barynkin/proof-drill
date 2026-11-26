@@ -80,3 +80,19 @@ open Set Function
 -- preimage_inter                : f ⁻¹' (s ∩ t) = f ⁻¹' s ∩ f ⁻¹' t
 -- preimage_union                : f ⁻¹' (s ∪ t) = f ⁻¹' s ∪ f ⁻¹' t
 -- preimage_comp                 : g ∘ f ⁻¹' s = f ⁻¹' g ⁻¹' s
+--
+-- image
+--
+-- mem_image                     (f : α → β) (s : Set α) (y : β) : y ∈ f '' s ↔ ∃ x ∈ s, f x = y
+-- mem_image_of_mem              (f : α → β) (h : x ∈ a) : f x ∈ f '' a
+-- image_mono                    (h : s ⊆ t) : f '' s ⊆ f '' t
+-- image_union                   (f : α → β) (s t : Set α) : f '' (s ∪ t) = f '' s ∪ f '' t
+-- image_comp                    (f : β → γ) (g : α → β) (a : Set α) : f ∘ g '' a = f '' g '' a
+--
+-- image_preimage
+--
+-- image_subset_iff             : f '' s ⊆ t ↔ s ⊆ f ⁻¹' t
+-- subset_preimage_image        (f : α → β) (s : Set α) : s ⊆ f ⁻¹' f '' s
+-- image_preimage_subset        (f : α → β) (s : Set β) : f '' f ⁻¹' s ⊆ s
+-- preimage_image_eq            (s : Set α) (h : Injective f) : f ⁻¹' f '' s = s
+-- image_preimage_eq            (s : Set β) (h : Surjective f) : f '' f ⁻¹' s = s

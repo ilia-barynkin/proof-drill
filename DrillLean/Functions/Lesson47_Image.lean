@@ -44,22 +44,22 @@ rfl: тогда y подставляется как f x в оставшуюся 
 -- #check показывает тип объявления; эта команда не доказывает цель.
 -- Set.mem_image f s y : y ∈ f '' s ↔ ∃ x ∈ s, f x = y.
 -- Функция, множество и проверяемое значение — явные аргументы теоремы.
-#check Set.mem_image
+#check' Set.mem_image
 
 -- Set.mem_image_of_mem принимает функцию f и hx : x ∈ s,
 -- после чего даёт f x ∈ f '' s. Равенство f x = f x обеспечено выбранным значением.
-#check Set.mem_image_of_mem
+#check' Set.mem_image_of_mem
 
 -- Set.image_mono принимает h : s ⊆ t и даёт f '' s ⊆ f '' t.
 -- Включение переносится на образы при одной и той же функции.
-#check Set.image_mono
+#check' Set.image_mono
 
 -- Set.image_union f s t доказывает f '' (s ∪ t) = (f '' s) ∪ (f '' t).
-#check Set.image_union
+#check' Set.image_union
 
 -- Set.image_comp g f s для f : α → β и g : β → γ
 -- доказывает (g ∘ f) '' s = g '' (f '' s). Порядок явных функций — g, затем f.
-#check Set.image_comp
+#check' Set.image_comp
 
 -- Даны x и hx : x ∈ s. Цель требует существование аргумента
 -- из s, значение которого равно f x.
@@ -97,8 +97,26 @@ example (f : α → β) (s t : Set α) (h : s ⊆ t) : f '' s ⊆ f '' t := by
   f '' {a} = {f a}
 Повторение singleton и равенства множеств.
 -/
--- Моё прочтение:
+-- Моё прочтение: образ множества из одного элемента равен множеству, где валяется f a
 -- Здесь напиши theorem image_of_singleton с собственными параметрами и доказательством.
+
+theorem image_of_singleton
+  (f : α -> β)
+  (a : α) :
+  f '' {a} = {f a} := by
+  simp only [image]
+  ext x
+  simp only [mem_ofPred]
+  constructor
+  rintro ⟨a_1, ⟨hl, hr⟩⟩
+  simp only [mem_singleton_iff] at hl
+  rw [hl] at hr
+  simp [mem_singleton_iff]
+  rw [hr]
+  intro h
+  apply Exists.intro a
+  simp [mem_singleton_iff] at *
+  rw [h]
 
 /- 2. image_of_union
 
@@ -108,8 +126,50 @@ example (f : α → β) (s t : Set α) (h : s ⊆ t) : f '' s ⊆ f '' t := by
   f '' (s ∪ t) = (f '' s) ∪ (f '' t)
 Сначала через свидетелей и ext, затем через одну лемму.
 -/
--- Моё прочтение:
+-- Моё прочтение: образ объединения множества равен объединению прообразов
 -- Здесь напиши theorem image_of_union с собственными параметрами и доказательством.
+
+theorem image_of_union
+  (f : α -> β)
+  (s t : Set α) :
+  f '' (s ∪ t) = (f '' s) ∪ (f '' t) := by
+  simp only [image]
+  ext x
+  constructor
+  intro h
+  simp only [mem_ofPred_eq] at *
+  simp only [mem_union, mem_ofPred_eq]
+  obtain ⟨a, ⟨hl, hr⟩⟩ := h
+  simp only [mem_union] at hl
+  obtain (hll | hlr) := hl
+  have : ∃ a ∈ s, f a = x := by
+    apply Exists.intro a
+    simp only [hll, hr]
+    trivial
+  simp only [this]
+  simp only [true_or]
+  have : ∃ a ∈ t, f a = x := by
+    apply Exists.intro a
+    simp only [hlr, hr]
+    trivial
+  simp only [this]
+  simp only [or_true]
+  simp only [mem_union, mem_ofPred_eq]
+  rintro (⟨a, ⟨hll, hrr⟩⟩ | _)
+  apply Exists.intro a
+  simp only [hll, true_or, hrr]
+  trivial
+  rename_i h
+  obtain ⟨a, ⟨hl, hr⟩⟩ := h
+  use a
+  simp only [hl, or_true, hr]
+  trivial
+
+theorem image_of_union_short
+  (f : α -> β)
+  (s t : Set α) :
+  f '' (s ∪ t) = (f '' s) ∪ (f '' t) := by
+  simp only [image_union]
 
 /- 3. image_composite
 
@@ -119,8 +179,15 @@ example (f : α → β) (s t : Set α) (h : s ⊆ t) : f '' s ⊆ f '' t := by
   (g ∘ f) '' s = g '' (f '' s)
 Сравни порядок с прообразом композиции из №46.
 -/
--- Моё прочтение:
+-- Моё прочтение: образ композиции равен композиции образов
 -- Здесь напиши theorem image_composite с собственными параметрами и доказательством.
+
+theorem image_composite
+  (f : α -> β)
+  (g : β -> γ)
+  (s : Set α) :
+  (g ∘ f) '' s = g '' (f '' s) := by
+  simp only [image_comp]
 
 /- 4. image_nonempty_iff
 
@@ -130,8 +197,24 @@ example (f : α → β) (s t : Set α) (h : s ⊆ t) : f '' s ⊆ f '' t := by
   (f '' s).Nonempty ↔ s.Nonempty
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Образ множества не пустой титт, когда это множество не пустое.
 -- Здесь напиши theorem image_nonempty_iff с собственными параметрами и доказательством.
+
+theorem image_nonempty_iff
+  (f : α -> β)
+  (s : Set α) :
+  (f '' s).Nonempty <-> s.Nonempty := by
+  unfold Set.Nonempty at *
+  constructor
+  rintro ⟨x, h⟩
+  simp only [image] at h
+  simp only [mem_ofPred] at h
+  obtain ⟨a, has, h⟩ := h
+  use a
+  rintro ⟨x, hx⟩
+  simp only [mem_image]
+  simp only [↓existsAndEq]
+  use x
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. В какую сторону направлено равенство в mem_image?

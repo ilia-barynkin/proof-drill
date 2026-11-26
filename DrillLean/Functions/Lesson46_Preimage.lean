@@ -118,16 +118,15 @@ theorem preimage_preserves_subset
   f ⁻¹' (u \ v) = (f ⁻¹' u) \ (f ⁻¹' v)
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Прообраз разности u и v при f равен разности их прообразов при f.
 -- Здесь напиши theorem preimage_difference с собственными параметрами и доказательством.
 
 theorem preimage_difference
   (f : α -> β)
   (u v : Set β):
   f ⁻¹' (u \ v) = (f ⁻¹' u) \ (f ⁻¹' v) := by
-  ext x
-  
-
+  simp only [sdiff_eq, preimage_inter]
+  dsimp
 
 /- 3. preimage_composite
 
@@ -137,8 +136,32 @@ theorem preimage_difference
   (g ∘ f) ⁻¹' w = f ⁻¹' (g ⁻¹' w)
 Повтори через опорную лемму. Перед доказательством подпиши тип каждого множества.
 -/
--- Моё прочтение:
+-- Моё прочтение: прообраз множества при композиции функций I и II равен прообразу при II прообраза множества при I
 -- Здесь напиши theorem preimage_composite с собственными параметрами и доказательством.
+
+theorem preimage_composite
+  (f : α -> β)
+  (g : β -> γ)
+  (w : Set γ) :
+  (g ∘ f) ⁻¹' w = f ⁻¹' (g⁻¹' w) := by
+  ext x
+  constructor
+  simp only [preimage]
+  simp only [comp]
+  simp only [mem_ofPred]
+  intro h
+  exact h
+  simp only [preimage, comp, mem_ofPred]
+  intro h
+  exact h
+
+theorem preimage_composite_short
+  (f : α -> β)
+  (g : β -> γ)
+  (w : Set γ) :
+  (g ∘ f) ⁻¹' w = f ⁻¹' (g⁻¹' w) := by
+  simp only [preimage_comp]
+
 
 /- 4. preimage_singleton_fiber
 
@@ -148,13 +171,21 @@ theorem preimage_difference
   f ⁻¹' {y} = {x | f x = y}
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Прообраз множества из одного элемента равен множеству аргументов, для которых значение при f равно этому элементу.
 -- Здесь напиши theorem preimage_singleton_fiber с собственными параметрами и доказательством.
+
+theorem preimage_singleton_fiber
+  (f : α -> β)
+  (y : β) :
+  f ⁻¹' {y} = {x | f x = y}  := by
+  simp only [preimage, mem_singleton_iff]
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Требует ли f ⁻¹' u существования обратной функции?
 2. Восстанови preimage_comp.
 3. Какая часть синтаксиса отличает прообраз множества от степени −1?
+Ответы
+1.
 -/
 
 end DrillLean.Functions.Lesson46
