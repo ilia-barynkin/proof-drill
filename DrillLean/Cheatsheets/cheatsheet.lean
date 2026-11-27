@@ -2,6 +2,10 @@ import Mathlib
 
 open Set Function
 
+-- !!!
+-- subst
+-- assume
+
 -- sets
 --
 -- membership

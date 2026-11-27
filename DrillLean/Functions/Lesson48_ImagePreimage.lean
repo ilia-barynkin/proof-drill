@@ -152,8 +152,7 @@ theorem recover_source
   (hf : Injective f)
   (s : Set α) :
   f ⁻¹' (f '' s) = s := by
-  simp only [Subset.antisymm_iff, subset_preimage_image, and_true]
-  unfold Injective at hf
+
 
 
 
