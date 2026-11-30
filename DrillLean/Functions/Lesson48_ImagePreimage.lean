@@ -152,10 +152,17 @@ theorem recover_source
   (hf : Injective f)
   (s : Set α) :
   f ⁻¹' (f '' s) = s := by
-
-
-
-
+  --set sl := f ⁻¹' f '' s with hsl
+  simp only [Subset.antisymm_iff] at *
+  simp only [subset_preimage_image, and_true]
+  unfold Injective at *
+  simp only [preimage, image, mem_ofPred]
+  intro a ha
+  simp only [mem_ofPred] at ha
+  obtain ⟨a_1, ⟨hal, har⟩⟩ := ha
+  replace hf := @hf a a_1 har.symm
+  rw [hf.symm] at hal
+  exact hal
 
 /- 3. recover_target
 
@@ -165,8 +172,23 @@ theorem recover_source
   f '' (f ⁻¹' u) = u
 
 -/
--- Моё прочтение:
+-- Моё прочтение: образ прообраза множества при переходе f равен самому себе.
 -- Здесь напиши theorem recover_target с собственными параметрами и доказательством.
+
+theorem recover_target
+  (f : α -> β)
+  (hf : Surjective f)
+  (u : Set β) :
+  f '' (f ⁻¹' u) = u := by
+  simp only [Subset.antisymm_iff]
+  simp only [image_preimage_subset, true_and]
+  intro x hx
+  simp only [image, preimage, mem_ofPred]
+  unfold Surjective at hf
+  specialize hf x
+  obtain ⟨a, hf⟩ := hf
+  apply Exists.intro a
+  simp only [hf, and_true, hx]
 
 /- 4. pull_bound_back
 
@@ -176,8 +198,20 @@ theorem recover_source
   s ⊆ t
 Применение: используй уже доказанные результаты или их библиотечные аналоги.
 -/
--- Моё прочтение:
+-- Моё прочтение: если проорбаз множества s при f включен в прообраз множества t при f, и f для одинаковых значений аргумента возвращает одинаковые значения, то множество s является подмножеством множества t.
 -- Здесь напиши theorem pull_bound_back с собственными параметрами и доказательством.
+
+theorem pull_bound_back
+  (f : α -> β)
+  (s t : Set α)
+  (hf : Injective f)
+  (h : f '' s ⊆ f '' t):
+  s ⊆ t := by
+  simp only [image_bound_equivalence_short] at h
+  have hft := recover_source f hf t
+  rw [hft.symm]
+  exact h
+
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. По памяти допиши условия двух равенств.
