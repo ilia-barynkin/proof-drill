@@ -107,3 +107,10 @@ open Set Function
 -- image_inter                  (H : Injective f) : f '' (s ∩ t) = f '' s ∩ f '' t
 -- image_sdiff                  (H : Injective f) : f '' (s \ t) = f '' s \ f '' t
 -- image_inter_preimage         (f : α → β) (s : Set α) (t : Set β) : f '' (s ∩ f ⁻¹' t) = f '' s ∩ t
+---
+----
+-----
+--
+-- hf : True → a = a'
+-- simp only [forall_const] at hf
+-- hf : a = a'

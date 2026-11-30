@@ -110,8 +110,17 @@ theorem injective_image_intersection
     apply Exists.intro a
     simp only [hlr, true_and]
     exact hr
-  simp only [_1, _2]
-  trivial
+  simp only [_1, _2, true_and]
+  intro ⟨hl, hr⟩
+  obtain ⟨a, ⟨hll, hlr⟩⟩ := hl
+  obtain ⟨a', ⟨hrl, hrr⟩⟩ := hr
+  specialize @hf a a'
+  simp only [hlr, hrr] at hf
+  simp only [forall_const] at hf
+  simp only [hf] at *
+  apply Exists.intro a'
+  simp only [hll, hrl, true_and]
+  exact hlr
 
 theorem injective_image_intersection_short
   (f : α -> β)
