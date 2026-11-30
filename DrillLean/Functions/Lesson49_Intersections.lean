@@ -42,17 +42,17 @@ fun _b : Bool => () игнорирует аргумент: её значения
 -- #check показывает тип объявления; эта команда не доказывает цель.
 -- Set.image_inter_subset f s t даёт
 -- f '' (s ∩ t) ⊆ (f '' s) ∩ (f '' t) для любой функции f.
-#check Set.image_inter_subset
+#check' Set.image_inter_subset
 -- Set.image_inter принимает hf : Injective f и доказывает
 -- f '' (s ∩ t) = (f '' s) ∩ (f '' t). Условие относится ко всей функции.
-#check Set.image_inter
+#check' Set.image_inter
 -- Set.image_sdiff принимает hf : Injective f, затем s и t,
 -- и даёт f '' (s \ t) = (f '' s) \ (f '' t). sdiff в имени относится к разности множеств.
-#check Set.image_sdiff
+#check' Set.image_sdiff
 -- Set.image_inter_preimage f s u, где u : Set β, доказывает
 -- f '' (s ∩ f ⁻¹' u) = (f '' s) ∩ u. Здесь второе условие уже задано
 -- через значение f, поэтому предположение инъективности не требуется.
-#check Set.image_inter_preimage
+#check' Set.image_inter_preimage
 
 -- Нужно перенести принадлежность образу пересечения в две принадлежности образам.
 example (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t := by
@@ -88,8 +88,37 @@ example : (fun _b : Bool => ()) false = (fun _b : Bool => ()) true := by
   f '' (s ∩ t) = (f '' s) ∩ (f '' t)
 Сначала через свидетелей; затем вызови лемму.
 -/
--- Моё прочтение:
+-- Моё прочтение: отображение инъективной функции сохраняет пересечение
 -- Здесь напиши theorem injective_image_intersection с собственными параметрами и доказательством.
+
+theorem injective_image_intersection
+  (f : α -> β)
+  (hf : Injective f)
+  (s t : Set α) :
+  f '' (s ∩ t) = (f '' s) ∩ (f '' t) := by
+  simp only [image, inter_def]
+  unfold Injective at *
+  ext x
+  simp only [mem_ofPred]
+  constructor
+  rintro ⟨a, ⟨⟨hll, hlr⟩, hr⟩⟩
+  have _1 : (∃ a ∈ s, f a = x) := by
+    apply Exists.intro a
+    simp only [hll, true_and]
+    exact hr
+  have _2 : ∃ a ∈ t, f a = x := by
+    apply Exists.intro a
+    simp only [hlr, true_and]
+    exact hr
+  simp only [_1, _2]
+  trivial
+
+theorem injective_image_intersection_short
+  (f : α -> β)
+  (hf : Injective f)
+  (s t : Set α) :
+  f '' (s ∩ t) = (f '' s) ∩ (f '' t) := by
+    exact image_inter hf
 
 /- 2. intersection_counterexample
 
@@ -103,6 +132,32 @@ example : (fun _b : Bool => ()) false = (fun _b : Bool => ()) true := by
 -- Моё прочтение:
 -- Здесь напиши theorem intersection_counterexample с собственными параметрами и доказательством.
 
+#check' Bool.compl_singleton
+
+theorem intersection_conterexample :
+  let f : Bool → Unit := fun _ => ();
+  f '' (({false} : Set Bool) ∩ {true}) ≠ (f '' {false}) ∩ (f '' {true}) := by
+  intro f
+  set b_0 : Set Bool := {true} with hb0
+  set b_1 : Set Bool  := {false} with hb1
+
+  have : b_0 ∩ b_1 = ∅ := by
+    have : b_0 = b_1ᶜ := by
+      grind
+    grind
+  by_contra! h
+  have : f '' (b_1 ∩ b_0) = ∅ := by
+    grind
+  simp [this] at h
+  clear this
+  set un := () with hun
+  have hia : f '' {false} = f '' {true} := by
+    simp only [image]
+    ext x
+    simp only [mem_singleton_iff, and_true, exists_eq, ofPred_true, mem_univ]
+  rw [hia] at h
+  simp [b_0] at h
+
 /- 3. injective_image_difference
 
 Дано:
@@ -111,8 +166,15 @@ example : (fun _b : Bool => ()) false = (fun _b : Bool => ()) true := by
   f '' (s \ t) = (f '' s) \ (f '' t)
 Применение библиотечной леммы: новое имя уже приведено выше.
 -/
--- Моё прочтение:
+-- Моё прочтение: образ инъективной функции сохраняет разность множеств
 -- Здесь напиши theorem injective_image_difference с собственными параметрами и доказательством.
+
+theorem injective_image_difference
+  (f : α -> β)
+  (hf : Injective f)
+  (s t : Set α) :
+  (f '' (s \ t) = (f '' s) \ (f '' t)) := by
+  simp only [image_sdiff hf]
 
 /- 4. filter_before_or_after
 
@@ -122,13 +184,20 @@ example : (fun _b : Bool => ()) false = (fun _b : Bool => ()) true := by
   f '' (s ∩ f ⁻¹' u) = (f '' s) ∩ u
 Здесь инъективности нет. Объясни в своём комментарии, почему условие отличается от №1.
 -/
--- Моё прочтение:
+
+-- Моё прочтение: образ f пересечения множества s и прообраза u при f в общем случае равен пересечению u и образа s при f. В случае неинъективной функции нельзя гарантировать, что образ пересечения двух множеств равен пересечению их образов, поэтому для того, чтобы равенство выполнялось, надо заменить любое из двух множеств его прообразом при f, т.о. одно множество всегда отображается в множество значений f, а образ прообраза отображается в исходное множество, т.о. на пересечение множеств не накладывается необходимость инъективности f, т.к. слева и справа одинаковые операции над множествами.
 -- Здесь напиши theorem filter_before_or_after с собственными параметрами и доказательством.
+theorem filter_before_or_after
+  (f : α -> β)
+  (s : Set α)
+  (u : Set β):
+  f '' (s ∩ f ⁻¹' u) = (f '' s) ∩ u := by
+  simp only [image_inter_preimage]
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Выпиши по памяти законы для образа ∪, ∩ и разности вместе с условиями.
-2. Что именно ломается в №2?
-3. Почему две принадлежности образам ещё не дают общего свидетеля?
+2. Что именно ломается в №2? функция не инъективная
+3. Почему две принадлежности образам ещё не дают общего свидетеля? если функция неинъективная, то два элемента, образы которых одинаковы, могут валяться в непересекающихся множествах.
 -/
 
 end DrillLean.Functions.Lesson49

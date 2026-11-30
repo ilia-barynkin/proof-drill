@@ -100,3 +100,10 @@ open Set Function
 -- image_preimage_subset        (f : α → β) (s : Set β) : f '' f ⁻¹' s ⊆ s
 -- preimage_image_eq            (s : Set α) (h : Injective f) : f ⁻¹' f '' s = s
 -- image_preimage_eq            (s : Set β) (h : Surjective f) : f '' f ⁻¹' s = s
+--
+-- intersection
+--
+-- image_inter_subset           (f : α → β) (s t : Set α) : f '' (s ∩ t) ⊆ f '' s ∩ f '' t
+-- image_inter                  (H : Injective f) : f '' (s ∩ t) = f '' s ∩ f '' t
+-- image_sdiff                  (H : Injective f) : f '' (s \ t) = f '' s \ f '' t
+-- image_inter_preimage         (f : α → β) (s : Set α) (t : Set β) : f '' (s ∩ f ⁻¹' t) = f '' s ∩ t
