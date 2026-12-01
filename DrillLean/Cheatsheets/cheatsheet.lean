@@ -107,6 +107,13 @@ open Set Function
 -- image_inter                  (H : Injective f) : f '' (s ∩ t) = f '' s ∩ f '' t
 -- image_sdiff                  (H : Injective f) : f '' (s \ t) = f '' s \ f '' t
 -- image_inter_preimage         (f : α → β) (s : Set α) (t : Set β) : f '' (s ∩ f ⁻¹' t) = f '' s ∩ t
+--
+-- range restrictions
+-- mem_range                    : x ∈ range f ↔ ∃ y, f y = x
+-- range_eq_univ                : range f = univ ↔ Surjective f
+-- range_comp                   (g : α → β) (f : ι → α) : range (g ∘ f) = g '' range f
+-- Set.InjOn                    InjOn (f : α → β) (s : Set α) : Prop
+--
 ---
 ----
 -----
@@ -114,3 +121,6 @@ open Set Function
 -- hf : True → a = a'
 -- simp only [forall_const] at hf
 -- hf : a = a'
+--
+--eq_iff_iff                    : a = b ↔ (a ↔ b)
+--iff_true                      (p : Prop) : (p ↔ True) = p

@@ -43,20 +43,20 @@ Set.MapsTo f s u означает, что каждый элемент s отоб
 -- #check показывает тип объявления; эта команда не доказывает цель.
 -- Set.mem_range даёт y ∈ range f ↔ ∃ x, f x = y.
 -- Требуются свидетель x и равенство его значения с y.
-#check Set.mem_range
+#check' Set.mem_range
 -- Set.range_eq_univ : range f = univ ↔ Surjective f.
 -- Равенство множества всех значений всему типу равносильно сюръективности.
-#check Set.range_eq_univ
+#check' Set.range_eq_univ
 -- Set.range_comp g f доказывает range (g ∘ f) = g '' range f.
 -- Сначала f выбирает свои значения, затем g применяется к ним.
-#check Set.range_comp
+#check' Set.range_comp
 -- Set.InjOn — определение со смыслом
 -- ∀ ⦃x⦄, x ∈ s → ∀ ⦃y⦄, y ∈ s → f x = f y → x = y.
 -- Неявные x и y восстанавливаются по принадлежностям и равенству.
-#check Set.InjOn
+#check' Set.InjOn
 -- Set.MapsTo принимает f, s и u и возвращает утверждение
 -- ∀ ⦃x⦄, x ∈ s → f x ∈ u. Доказательство переносит принадлежность аргумента.
-#check Set.MapsTo
+#check' Set.MapsTo
 
 -- Нужно показать, что конкретное значение f x входит во множество всех значений.
 example (f : α → β) (x : α) : f x ∈ range f := by
@@ -95,8 +95,31 @@ example (x : ℤ) (hx : 0 ≤ x) : |x| = x := by
   range f = univ ↔ Surjective f
 После доказательства через свидетелей повтори одной леммой.
 -/
--- Моё прочтение:
+-- Моё прочтение: Если область значений функции содержит каждое возможное значение функции, функция сюръективна.
 -- Здесь напиши theorem range_full_iff с собственными параметрами и доказательством.
+
+theorem range_full_iff
+  (f : α -> β) :
+  range f = univ <-> Surjective f := by
+  unfold range
+  unfold univ
+  unfold Surjective
+  simp only [ofPred]
+  constructor
+  intro h
+  intro b
+  apply congrFun at h
+  specialize h b
+  rw [h]
+  simp only
+  intro h
+  simp only [h]
+  rfl
+
+theorem range_full_iff_short
+  (f : α -> β) :
+  range f = univ <-> Surjective f := by
+  exact range_eq_univ
 
 /- 2. range_composite
 
@@ -109,6 +132,12 @@ example (x : ℤ) (hx : 0 ≤ x) : |x| = x := by
 -- Моё прочтение:
 -- Здесь напиши theorem range_composite с собственными параметрами и доказательством.
 
+theorem range_composite
+  (f : α -> β)
+  (g : β -> γ) :
+  range (g ∘ f) = g '' range f := by
+  simp only [range_comp]
+
 /- 3. abs_injective_on_nonnegative
 
 Дано:
@@ -117,8 +146,17 @@ example (x : ℤ) (hx : 0 ≤ x) : |x| = x := by
   InjOn (fun n : ℤ => |n|) {n | 0 ≤ n}
 
 -/
--- Моё прочтение:
+-- Моё прочтение: для целых чисел положительных чисел равенство модулей равно равенству значений под модулем.
 -- Здесь напиши theorem abs_injective_on_nonnegative с собственными параметрами и доказательством.
+
+theorem abs_injective_on_nonnegative :
+  InjOn (fun n : ℤ => |n|) {n | 0 ≤ n} := by
+  simp only [Set.InjOn]
+  intro x1 hx1 x2 hx2 h
+  simp only [mem_ofPred] at *
+  rw [abs_of_nonneg hx1, abs_of_nonneg hx2] at h
+  exact h
+
 
 /- 4. restrict_injectivity
 
@@ -128,13 +166,27 @@ example (x : ℤ) (hx : 0 ≤ x) : |x| = x := by
   InjOn f s
 Повторение направления включения при ограничении универсального свойства.
 -/
--- Моё прочтение:
+-- Моё прочтение: Из инъективности функции на множестве следует ее инъективность на ее подмножествах.
 -- Здесь напиши theorem restrict_injectivity с собственными параметрами и доказательством.
 
+theorem restrict_injectivity
+  (f : α -> β)
+  (s t : Set α)
+  (hst : s ⊆ t)
+  (hf : InjOn f t) :
+  InjOn f s := by
+  unfold InjOn at *
+  intro x1 hx1 x2 hx2 h
+  simp only [subset_def] at hst
+  have hst1 := hst x1 hx1
+  have hst2 := hst x2 hx2
+  exact @hf x1 hst1 x2 hst2 h
+
+
 /- Проверка по памяти (закрой опорные имена и примеры).
-1. Чем различаются mem_image и mem_range?
-2. Можно ли из InjOn f s получить Injective f без условий на s?
-3. Вспомни связь сюръективности и range.
+1. Чем различаются mem_image и mem_range? mem_image разбирает множества, mem_range - просто элементы
+2. Можно ли из InjOn f s получить Injective f без условий на s? если s не включает или не равно образу f, то нет
+3. Вспомни связь сюръективности и range. Сюръективность эквивалентна покрытию области значений всех возможных значений f
 -/
 
 end DrillLean.Functions.Lesson50
