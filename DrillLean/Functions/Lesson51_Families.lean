@@ -229,7 +229,7 @@ theorem injective_image_inter_family
   f '' (⋂ i, A i) ≠ ⋂ i, f '' A i
 Здесь f инъективна. Отдельно запиши, почему это так.
 -/
--- Моё прочтение:
+-- Моё прочтение: идите нахуй
 -- Здесь напиши theorem empty_index_counterexample с собственными параметрами и доказательством.
 
 theorem unit_to_bool_injective
