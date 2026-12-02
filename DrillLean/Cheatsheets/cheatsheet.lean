@@ -139,3 +139,6 @@ open Set Function
 --iff_true                      (p : Prop) : (p ↔ True) = p
 
 --- если остается только True, доказывает это simp only
+
+--
+-- Set.iInter_of_empty iInter_of_empty (s : ι → Set α) : ⋂ i, s i = univ
