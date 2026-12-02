@@ -57,7 +57,7 @@ open Set Function
 -- sUnion_eq_biUnion              : ⋃₀ s = ⋃ i ∈ s, i
 -- sInter_eq_biInter              : ⋂₀ s = ⋂ i ∈ s, i
 --
--- functions
+-- functions ----------------------------------------------------------------------------------
 --
 -- expressions
 -- comp_apply                     : (f ∘ g) x = f (g x)
@@ -114,6 +114,19 @@ open Set Function
 -- range_comp                   (g : α → β) (f : ι → α) : range (g ∘ f) = g '' range f
 -- Set.InjOn                    InjOn (f : α → β) (s : Set α) : Prop
 --
+-- function families
+--
+-- preimage_iUnion              f ⁻¹' ⋃ i, s i = ⋃ i, f ⁻¹' s i
+-- прообраз объединения семейства множеств при f равен объединению семейства прообразов каждого из множеств семейства при f
+--
+-- preimage_iInter              f ⁻¹' ⋂ i, s i = ⋂ i, f ⁻¹' s i
+-- прообраз пересечения семейства множеств при f равен пересечению прообразов при f множеств этого семейства
+--
+-- образ f объединения семейства множеств равен объединению семейства образов f множеств этого семейства
+-- image_iUnion                 f '' (⋃ i, A i) = ⋃ i, f '' A i
+--
+-- образ пересечения семейства множеств по индексам i включен в семейство образов f множеств по индексам i
+-- image_iInter_subset          f '' (⋂ i, A i) ⊆ i, f '' A i
 ---
 ----
 -----
@@ -124,3 +137,5 @@ open Set Function
 --
 --eq_iff_iff                    : a = b ↔ (a ↔ b)
 --iff_true                      (p : Prop) : (p ↔ True) = p
+
+--- если остается только True, доказывает это simp only
