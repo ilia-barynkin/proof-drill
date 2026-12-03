@@ -127,6 +127,12 @@ open Set Function
 --
 -- образ пересечения семейства множеств по индексам i включен в семейство образов f множеств по индексам i
 -- image_iInter_subset          f '' (⋂ i, A i) ⊆ i, f '' A i
+--
+-- inverses
+-- RightInverse                 (g : β → α) (f : α → β) : Prop
+-- LeftInverse.injective        : LeftInverse g f → Injective f
+-- RightInverse.surjective      (h : RightInverse g f) : Surjective f
+-- LeftInverse.comp_eq_id       : f ∘ g = id
 ---
 ----
 -----

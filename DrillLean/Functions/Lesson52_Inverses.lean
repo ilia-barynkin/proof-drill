@@ -42,16 +42,16 @@ Function.RightInverse g f требует ∀ y, f (g y) = y:
 -- #check показывает тип объявления; эта команда не доказывает цель.
 -- LeftInverse — определение свойства пары функций.
 -- При заданных g и f оно возвращает утверждение ∀ x, g (f x) = x.
-#check Function.LeftInverse
+#check' Function.LeftInverse
 -- RightInverse g f раскрывается в ∀ y, f (g y) = y.
 -- Аргумент y имеет тип β, тогда как x в LeftInverse имеет тип α.
-#check Function.RightInverse
+#check' Function.RightInverse
 -- Function.LeftInverse.injective принимает доказательство LeftInverse g f
 -- и возвращает Injective f. В записи hl.injective аргументом служит hl.
-#check Function.LeftInverse.injective
+#check' Function.LeftInverse.injective
 -- Function.RightInverse.surjective принимает RightInverse g f
 -- и возвращает Surjective f; доказательство правой обратимости — явный аргумент.
-#check Function.RightInverse.surjective
+#check' Function.RightInverse.surjective
 -- Если hl : LeftInverse g f, то hl.comp_eq_id доказывает g ∘ f = id.
 -- id — тождественная функция; теорема выражает поточечное свойство
 -- обратимости как равенство целых функций.
@@ -89,8 +89,28 @@ example (f : α → β) (g : β → α) (hr : RightInverse g f) : Surjective f :
   g ∘ f = id
 Повторение funext. Затем повтори через лемму.
 -/
--- Моё прочтение:
+-- Моё прочтение: Композиция левой обратной функции f и самой f дает тождественную функцию.
+-- По точкам: При последовательном применении к аргументу функции f и левой обратной для нее к результату первого применения, итоговый результат тождественно равен изначальному аргументу.
 -- Здесь напиши theorem left_inverse_as_composition с собственными параметрами и доказательством.
+
+theorem left_inverse_as_composition
+  (f : α -> β)
+  (g : β -> α)
+  (fhl : LeftInverse g f) :
+  (g ∘ f) = id := by
+  unfold LeftInverse at fhl;
+  funext x
+  unfold comp
+  specialize fhl x
+  unfold id
+  exact fhl
+
+theorem left_inverse_as_composition_short
+  (f : α -> β)
+  (g : β -> α)
+  (fhl : LeftInverse g f) :
+  (g ∘ f) = id := by
+  exact LeftInverse.comp_eq_id fhl
 
 /- 2. two_sides_bijective
 
@@ -100,8 +120,41 @@ example (f : α → β) (g : β → α) (hr : RightInverse g f) : Surjective f :
   Bijective f
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если функция является одновременно левой обратной и правой обратной от f, f биективна
 -- Здесь напиши theorem two_sides_bijective с собственными параметрами и доказательством.
+
+theorem two_sides_bijective
+  (f : α -> β)
+  (g: β -> α)
+  (hl : LeftInverse g f)
+  (hr : RightInverse g f) :
+  Bijective f := by
+  unfold RightInverse at *
+  unfold LeftInverse at *
+  have hs : Surjective f := by
+    unfold Surjective
+    intro b
+    apply Exists.intro (g b)
+    specialize hr b
+    exact hr
+  have hi : Injective f := by
+    unfold Injective at *
+    intro a₁ a₂ h
+    have hl₁ := hl a₁
+    have hl₂ := hl a₂
+    rw [hl₁.symm, hl₂.symm]
+    rw [h]
+  unfold Bijective
+  simp only [hs, hi]
+  trivial
+
+theorem two_sides_bijective_short
+  (f : α -> β)
+  (g: β -> α)
+  (hl : LeftInverse g f)
+  (hr : RightInverse g f) :
+  Bijective f := by
+  exact ⟨hl.injective, hr.surjective⟩
 
 /- 3. surjective_upgrades_left
 
@@ -111,8 +164,16 @@ example (f : α → β) (g : β → α) (hr : RightInverse g f) : Surjective f :
   RightInverse g f
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Левая обратная функция от сюръективной функции является также правой обратной.
 -- Здесь напиши theorem surjective_upgrades_left с собственными параметрами и доказательством.
+
+theorem surjective_upgrades_left
+  (f : α -> β)
+  (g : β -> α)
+  (hl : LeftInverse g f)
+  (hf : Surjective f) :
+  RightInverse g f := by
+  exact LeftInverse.rightInverse_of_surjective hl hf
 
 /- 4. inverse_unique
 
@@ -122,8 +183,32 @@ example (f : α → β) (g : β → α) (hr : RightInverse g f) : Surjective f :
   g = h
 
 -/
--- Моё прочтение:
+-- Моё прочтение: Если у функции есть левая обратная и правая обратная, то это одна и та же функция.
 -- Здесь напиши theorem inverse_unique с собственными параметрами и доказательством.
+  theorem inverse_unique
+  (f : α → β)
+  (g h : β → α)
+  (hg : LeftInverse g f)
+  (hh : RightInverse h f) :
+  g = h := by
+    funext b
+    have hfbj : Bijective f := ⟨hg.injective, hh.surjective⟩
+    unfold Bijective at hfbj
+    obtain ⟨hfinj, hfsrj⟩ := hfbj
+    unfold Injective at hfinj
+    unfold Surjective at hfsrj
+    unfold RightInverse at *
+    unfold LeftInverse at *
+    specialize hfsrj b
+    obtain ⟨a, hfab⟩ := hfsrj
+    specialize hh b
+    specialize hg a
+    simp only [hfab.symm] at hh
+    specialize @hfinj (h (f a)) a hh
+    simp only [hfab] at hfinj
+    simp only [hfab] at hg
+    rw [hg, hfinj]
+
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Выпиши обе композиции с id без перестановки f и g.
