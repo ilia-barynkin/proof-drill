@@ -81,8 +81,13 @@ example (P Q : Prop) (hpq : P → Q) (hnq : ¬ Q) : ¬ P := by
   Surjective f
 Повторение без просмотра №50.
 -/
--- Моё прочтение:
+-- Моё прочтение: Если область определения функция содержит все возможные значения аргумента, функция сюръективна
 -- Здесь напиши theorem surjection_from_full_range с собственными параметрами и доказательством.
+
+theorem surjection_from_full_range
+(f : α -> β)
+(h : range f = univ) : Surjective f := by
+  exact range_eq_univ.mp h
 
 /- 2. injective_from_recovery
 
@@ -92,8 +97,15 @@ example (P Q : Prop) (hpq : P → Q) (hnq : ¬ Q) : ¬ P := by
   Injective f
 Обратное направление к №48.2. Сигнатуру и доказательство напиши самостоятельно.
 -/
--- Моё прочтение:
+-- Моё прочтение: Если обратная функция f отображает каждый элемент образа f в изначальный элемент, функция инъективна.
 -- Здесь напиши theorem injective_from_recovery с собственными параметрами и доказательством.
+
+theorem injective_from_recovery
+  (f : α → β) (h : ∀ s : Set α, f ⁻¹' (f '' s) = s) : Injective f := by
+  unfold Injective
+
+
+
 
 /- 3. diagonal_differs_at_every_index
 
