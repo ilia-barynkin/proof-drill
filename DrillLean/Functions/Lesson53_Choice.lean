@@ -99,7 +99,48 @@ theorem chosenInverse_spec
 -- Моё прочтение:
 -- Здесь напиши theorem chosen_is_left с собственными параметрами и доказательством.
 
+/-
+-- example : Injective f ↔ LeftInverse (inverse f) f := by
+--   unfold Injective
+--   unfold LeftInverse
+--   unfold inverse
+--   constructor
+--   intro hi
+--   intro x
+--   split
+--   rename_i h_1
+--   have hy := choose_spec h_1
+--   set y := choose h_1 with hy_1
+--   replace hi := @hi y x hy
+--   exact hi
+--   rename_i hne
+--   --let hnene := ∃x_1, f x_1 = f x
+--   rename_i inst
+--   replace hi := @hi x
+--   have inv := inverse f
+--   push_neg at hne
+--   specialize hne x
+--   absurd hne
+--   rfl
+--   intro hi x_1 x_2
+--   intro hfeq
+--   have huy := hi x_1
+--   have pizda := hi x_2
+--   have killmepls : ∃ x, f x = f x_1 := by
+--     apply Exists.intro x_2
+--     exact hfeq.symm
+--   rw [dif_pos killmepls] at huy
+--   have ihatemylife : ∃ x, f x = f x_2 := by
+--     apply Exists.intro x_1
+--     exact hfeq
+--   rw [dif_pos ihatemylife] at pizda
+--   rw [huy.symm, pizda.symm]
+--   congr
+--   funext z
+--   rw [hfeq]
+-/
 
+----
 
 theorem chosen_is_left
   [Inhabited α]
