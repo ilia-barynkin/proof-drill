@@ -40,7 +40,7 @@ namespace DrillLean.Logic.Lesson71
 def Converges (s : ℕ → ℝ) (a : ℝ) : Prop :=
   ∀ ε > 0, ∃ N, ∀ n ≥ N, |s n-a| < ε
 
--- #check показывает тип объявления; эта команда не доказывает цель.
+-/
 -- abs_sub_comm a b доказывает |a - b| = |b - a|:
 -- можно менять ориентацию разности под модулем.
 #check abs_sub_comm

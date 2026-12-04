@@ -133,6 +133,11 @@ open Set Function
 -- LeftInverse.injective        : LeftInverse g f → Injective f
 -- RightInverse.surjective      (h : RightInverse g f) : Surjective f
 -- LeftInverse.comp_eq_id       : f ∘ g = id
+--
+-- choice
+--
+-- Classical.choose             (h : ∃ x, p x) : α
+-- Classical.choose_spec        (h : ∃ x, p x) : p (Classical.choose h)
 ---
 ----
 -----

@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 
-open Set Function
+open Set Function Classical
 
 namespace DrillLean.Functions.Lesson53
 
@@ -37,26 +37,13 @@ noncomputable def позволяет определить объект с пом
 chosenInverse_spec: при доказанном существовании прообраза выбранный аргумент
 действительно отображается в y.
 
-В комментариях знак ⊢ обозначает текущую цель — то, что ещё нужно доказать.
-
-Пояснения и рисунки: README.md. Сводка лемм: Cheatsheet.md.
-
-Сначала пройди примеры по строкам. В заданиях напиши краткий комментарий
-со своим прочтением утверждения, затем сигнатуру theorem и доказательство.
-Имена заданий локальны для этого namespace. Все параметры и условия
-перечислены в задании; α, β, γ, I — произвольные типы, если не сказано иначе.
 -/
--- #check показывает тип объявления; эта команда не доказывает цель.
 -- Classical.choose принимает доказательство h : ∃ x, P x и возвращает x : α.
 -- Выбранный элемент записывается как Classical.choose h.
-#check Classical.choose
+#check' Classical.choose
 -- Classical.choose_spec h доказывает P (Classical.choose h).
 -- Так условие существования связывается с конкретным выбранным элементом.
-#check Classical.choose_spec
--- LeftInverse.injective получает Injective f из доказательства LeftInverse g f.
-#check Function.LeftInverse.injective
--- RightInverse.surjective получает Surjective f из доказательства RightInverse g f.
-#check Function.RightInverse.surjective
+#check' Classical.choose_spec
 
 -- selectWitness — локальное имя для выбора элемента с заданным свойством.
 -- Результат имеет тип α; P и доказательство существования h — его параметры.
@@ -81,12 +68,15 @@ noncomputable def chosenInverse [Inhabited α] (f : α → β) (y : β) : α := 
   -- подходящий x : α. В ветви else возвращается default : α.
   -- Обе ветви имеют требуемый тип α.
   exact if h : ∃ x, f x = y then Classical.choose h else default
-
+#check' chosenInverse
 
 -- Спецификация рассматривает случай, когда существование прообраза
 -- уже подтверждено hy. Требуется проверить значение f на выбранном аргументе.
-theorem chosenInverse_spec [Inhabited α] (f : α → β) (y : β)
-    (hy : ∃ x, f x = y) : f (chosenInverse f y) = y := by
+theorem chosenInverse_spec
+  [Inhabited α]
+  (f : α → β) (y : β)
+  (hy : ∃ x, f x = y) :
+  f (chosenInverse f y) = y := by
   -- Используем ту же классическую проверку условия, что в определении chosenInverse.
   classical
   -- Раскрываем chosenInverse. Доказательство hy подтверждает условие if,
@@ -95,8 +85,8 @@ theorem chosenInverse_spec [Inhabited α] (f : α → β) (y : β)
   simp only [chosenInverse, dite_eq_left hy]
   -- Для свойства fun x => f x = y теорема choose_spec hy
   -- доказывает ровно f (Classical.choose hy) = y. Это завершает спецификацию.
-  exact Classical.choose_spec hy
-
+  have := Classical.choose_spec hy
+  exact this
 
 /- 1. chosen_is_left
 
@@ -108,6 +98,41 @@ theorem chosenInverse_spec [Inhabited α] (f : α → β) (y : β)
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem chosen_is_left с собственными параметрами и доказательством.
+
+
+
+theorem chosen_is_left
+  [Inhabited α]
+  (f : α -> β)
+  (hf : Injective f) :
+  LeftInverse (chosenInverse f) f := by
+  classical
+  unfold chosenInverse
+  unfold LeftInverse
+  intro x
+  unfold Injective at hf
+  dsimp
+  specialize @hf x
+  split
+  rename_i h
+  have hc := choose_spec h
+  set c := choose h
+  replace hc := hc
+  specialize @hf c hc.symm
+  exact hf.symm
+  rename_i h hn
+
+
+
+-- впизду это говно
+
+
+
+
+
+
+
+
 
 /- 2. chosen_is_right
 

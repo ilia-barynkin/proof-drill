@@ -42,7 +42,7 @@ Converges s a требует: для любого ε : ℝ при условии
 def Converges (s : ℕ → ℝ) (a : ℝ) : Prop :=
   ∀ ε > 0, ∃ N, ∀ n ≥ N, |s n-a| < ε
 
--- #check показывает тип объявления; эта команда не доказывает цель.
+-/
 -- le_max_left N M доказывает N ≤ max N M.
 #check le_max_left
 -- le_max_right N M доказывает M ≤ max N M.
