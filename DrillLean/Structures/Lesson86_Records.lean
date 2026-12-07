@@ -78,14 +78,17 @@ example (p : Point) : Point.mk p.x p.y = p := by
 Докажи: (p.add q).add r = p.add (q.add r)
 
 -/
--- Моё прочтение:
+-- Моё прочтение: от перемены слагаемых результат суммы векторов не меняется
 -- Здесь напиши theorem add_assoc_coordinates с собственной сигнатурой.
 
 theorem add_assoc_coordinates
   (p q r : Point):
   (p.add q).add r = p.add (q.add r) := by
-  unfold Point.add
-
+  ext
+  <;>
+  dsimp [Point.add]
+  <;>
+  ring
 
 
 /- 2. scale_distributes
@@ -93,16 +96,29 @@ theorem add_assoc_coordinates
 Докажи: Point.scale a (p.add q) = (Point.scale a p).add (Point.scale a q)
 
 -/
--- Моё прочтение:
+-- Моё прочтение: операция scale слева сохраняет операцию add
 -- Здесь напиши theorem scale_distributes с собственной сигнатурой.
+
+theorem scale_distributes
+  (a : ℤ) (p q : Point) :
+  Point.scale a (p.add q) = (Point.scale a p).add (Point.scale a q) := by
+  ext <;>
+  dsimp [Point.scale, Point.add]
+  <;>
+  ring
 
 /- 3. swap_twice
 Дано: (p : Point)
 Докажи: p.swap.swap = p
 
 -/
--- Моё прочтение:
+-- Моё прочтение: операция swap над результатом операции swap возвращает исходный элемент
 -- Здесь напиши theorem swap_twice с собственной сигнатурой.
+
+theorem swap_twice
+  (p : Point) :
+  p.swap.swap = p := by
+  dsimp [Point.swap]
 
 /- 4. scale_composes
 Дано: (a b : ℤ) (p : Point)
@@ -111,6 +127,16 @@ theorem add_assoc_coordinates
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem scale_composes с собственной сигнатурой.
+
+theorem scale_composes
+  (a b : ℤ)
+  (p : Point) :
+  Point.scale a (Point.scale b p) = Point.scale (a * b) p := by
+  ext <;>
+  dsimp [Point.scale]
+  <;>
+  ring
+
 
 /- Проверка по памяти. Без экрана выпиши тип Point.ext; объясни, почему rfl не докажет коммутативность сложения переменных. -/
 
