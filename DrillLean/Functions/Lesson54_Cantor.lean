@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 
-open Set Function
+open Set Function Classical
 
 namespace DrillLean.Functions.Lesson54
 
@@ -97,15 +97,34 @@ theorem surjection_from_full_range
   Injective f
 Обратное направление к №48.2. Сигнатуру и доказательство напиши самостоятельно.
 -/
--- Моё прочтение: Если обратная функция f отображает каждый элемент образа f в изначальный элемент, функция инъективна.
+-- Моё прочтение: Если для любого множества аргументов прообраз при f от образа f на этом множестве равен изначальному множеству, функция инъективна.
 -- Здесь напиши theorem injective_from_recovery с собственными параметрами и доказательством.
+#print Function.Surjective
+#print Function.Injective
+#check' Set.ext_iff
 
 theorem injective_from_recovery
-  (f : α → β) (h : ∀ s : Set α, f ⁻¹' (f '' s) = s) : Injective f := by
+  (f : α → β)
+  (h : ∀ s : Set α, f ⁻¹' (f '' s) = s) :
+  Injective f := by
   unfold Injective
-
-
-
+  intro a1 a2 ha12
+  unfold preimage at h
+  unfold image at h
+  dsimp at h
+  set s : Set α := {a1}
+  have h_all := h s
+  rw [Set.ext_iff] at h_all
+  simp only [Set.mem_ofPred_eq] at h_all
+  have h_all_1 := (h_all a1).mpr
+  have h_all_2 := (h_all a2).mp
+  rw [ha12] at h_all_1
+  have : a1 ∈ s := by
+    rfl
+  specialize h_all_1 this
+  specialize h_all_2 h_all_1
+  have hf := mem_singleton_iff.mp h_all_2
+  exact hf.symm
 
 /- 3. diagonal_differs_at_every_index
 
@@ -118,6 +137,27 @@ theorem injective_from_recovery
 -- Моё прочтение:
 -- Здесь напиши theorem diagonal_differs_at_every_index с собственными параметрами и доказательством.
 
+--#check' Set.ext_iff
+--#check compl_iff
+-- #check notMem_ofPred_iff
+-- #check notMem_iff
+-- #check compl_iff_not
+
+theorem diagonal_differs_at_every_index
+  (f : α → Set α)
+  (a : α) :
+  diagonal f ≠ f a := by
+  unfold diagonal
+  intro h
+  have : {x | x ∉ f x} = {x | x ∈ (f x) ᶜ} := by
+    simp only [mem_compl_iff]
+  rw [this] at h
+  clear this
+  simp only [Set.ext_iff] at h
+  specialize h a
+  dsimp at h
+  simp only [mem_compl_iff, not_iff_self] at h
+
 /- 4. cantor_no_surjection
 
 Дано:
@@ -128,6 +168,18 @@ theorem injective_from_recovery
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem cantor_no_surjection с собственными параметрами и доказательством.
+
+theorem cantor_no_surjection
+(f : α → Set α) : ¬ Surjective f := by
+  unfold Surjective
+  intro h
+  set d := diagonal f with hd
+  specialize h d
+  unfold d at h
+  obtain ⟨a, h⟩ := h
+  replace h := h.symm
+  have := diagonal_differs_at_every_index f a
+  contradiction
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Восстанови без файла определения image, preimage, range, Injective, Surjective,

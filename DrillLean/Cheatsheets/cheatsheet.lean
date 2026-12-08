@@ -153,3 +153,8 @@ open Set Function
 
 --
 -- Set.iInter_of_empty iInter_of_empty (s : ι → Set α) : ⋂ i, s i = univ
+
+-- Из равенства множеств получить эквивалентность
+-- принадлежности произвольного элемента.
+
+--rw [Set.ext_iff] at h
