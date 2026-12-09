@@ -47,17 +47,17 @@ Function.invFun — определение выбранной обратной �
 
 -- invFun — функция, возвращающая выбранное обратное отображение.
 -- Условие Nonempty относится к исходному типу той функции, которую обращают.
-#check Function.invFun
+#check' Function.invFun
 -- invFun_eq принимает h : ∃ y, g y = x и доказывает g (invFun g x) = x.
 -- Инъективности в этой сигнатуре нет: любой выбранный прообраз имеет нужный образ.
-#check Function.invFun_eq
+#check' Function.invFun_eq
 -- leftInverse_invFun получает Injective g и даёт LeftInverse (invFun g) g.
 -- По определению это утверждение ∀ y, invFun g (g y) = y.
-#check Function.leftInverse_invFun
+#check' Function.leftInverse_invFun
 -- schroeder_bernstein — теорема: из двух инъективностей получается
 -- ∃ h : α → β, Bijective h. Свидетелем существования будет функция h,
 -- а второй частью доказательства — подтверждение её биективности.
-#check Function.Embedding.schroeder_bernstein
+#check' Function.Embedding.schroeder_bernstein
 
 noncomputable section
 open Classical
@@ -90,8 +90,21 @@ example : Injective (fun n : ℕ => n + 1) := by
   Injective f
 
 -/
--- Моё прочтение:
+-- Моё прочтение: если функция является левой обратной к другой, она инъективна
 -- Здесь напиши theorem inverse_injective и доказательство.
+
+theorem inverse_injective
+  {α β : Type*}
+  (f : α → β)
+  (g : β → α)
+  (h : LeftInverse g f) : Injective f := by
+  unfold Injective
+  unfold LeftInverse at h
+  intro a1 a2 ha
+  have hg2 := h a2
+  have hg1 := h a1
+  rw [ha] at hg1
+  rw [hg2.symm, hg1.symm]
 
 /- 2. inverse_on_image
 Дано:
@@ -100,8 +113,33 @@ example : Injective (fun n : ℕ => n + 1) := by
   g (invFun g x) = x
 
 -/
--- Моё прочтение:
+-- Моё прочтение: если чото обладает свойством, то оно обладает свойством, я ебал эти choose
 -- Здесь напиши theorem inverse_on_image и доказательство.
+
+open Classical
+
+theorem inverse_on_image
+  {α β : Type*}
+  [Nonempty β]
+  (g : β → α)
+  {x : α}
+  (hx : x ∈ g '' univ) :
+  g (invFun g x) = x := by
+  unfold invFun
+  unfold image at hx
+  unfold univ at hx
+  dsimp at hx
+  obtain ⟨b, ⟨ha, hg⟩⟩ := hx
+  split
+  rename_i h
+  exact h.choose_spec
+  rename_i h
+  unfold Classical.arbitrary
+  rename_i inst
+  simp only [not_exists] at h
+  specialize h b
+  absurd hg
+  exact h
 
 /- 3. successor_not_surjective
 Дано:
@@ -112,6 +150,13 @@ example : Injective (fun n : ℕ => n + 1) := by
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem successor_not_surjective и доказательство.
+theorem successor_not_surjective : ¬ Surjective (fun n : ℕ => n + 1) := by
+  unfold Surjective
+  intro h
+  dsimp at h
+  replace h := h 0
+  obtain ⟨a, h⟩ := h
+  omega
 
 /- 4. bernstein_application
 Дано:
@@ -122,6 +167,17 @@ example : Injective (fun n : ℕ => n + 1) := by
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem bernstein_application и доказательство.
+
+theorem bernstein_application
+  {α β : Type*}
+  {f : α → β}
+  {g : β → α}
+  (hf : Injective f)
+  (hg : Injective g) :
+  ∃ z : α → β, Bijective z := by
+  apply Function.Embedding.schroeder_bernstein
+  exact hf
+  exact hg
 
 /- По памяти: Чем g (invFun g x) = x отличается от invFun g (g y) = y? Где нужна инъективность? -/
 

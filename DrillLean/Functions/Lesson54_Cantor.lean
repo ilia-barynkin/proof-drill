@@ -134,7 +134,7 @@ theorem injective_from_recovery
   diagonal f ≠ f a
 
 -/
--- Моё прочтение:
+-- Моё прочтение: диагональная функция не равна исходной
 -- Здесь напиши theorem diagonal_differs_at_every_index с собственными параметрами и доказательством.
 
 --#check' Set.ext_iff
@@ -166,7 +166,7 @@ theorem diagonal_differs_at_every_index
   ¬ Surjective f
 Завершающая теорема. Можно использовать №3; дополнительных условий на α нет.
 -/
--- Моё прочтение:
+-- Моё прочтение: не существует сюръективной функции, отображающей элемент в множество элементов этого типа
 -- Здесь напиши theorem cantor_no_surjection с собственными параметрами и доказательством.
 
 theorem cantor_no_surjection
