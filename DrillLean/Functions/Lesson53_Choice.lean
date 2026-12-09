@@ -1,6 +1,7 @@
 import Mathlib
 
 set_option autoImplicit false
+--set_option pp.profs
 
 open Set Function Classical
 
@@ -99,47 +100,6 @@ theorem chosenInverse_spec
 -- Моё прочтение:
 -- Здесь напиши theorem chosen_is_left с собственными параметрами и доказательством.
 
-/-
--- example : Injective f ↔ LeftInverse (inverse f) f := by
---   unfold Injective
---   unfold LeftInverse
---   unfold inverse
---   constructor
---   intro hi
---   intro x
---   split
---   rename_i h_1
---   have hy := choose_spec h_1
---   set y := choose h_1 with hy_1
---   replace hi := @hi y x hy
---   exact hi
---   rename_i hne
---   --let hnene := ∃x_1, f x_1 = f x
---   rename_i inst
---   replace hi := @hi x
---   have inv := inverse f
---   push_neg at hne
---   specialize hne x
---   absurd hne
---   rfl
---   intro hi x_1 x_2
---   intro hfeq
---   have huy := hi x_1
---   have pizda := hi x_2
---   have killmepls : ∃ x, f x = f x_1 := by
---     apply Exists.intro x_2
---     exact hfeq.symm
---   rw [dif_pos killmepls] at huy
---   have ihatemylife : ∃ x, f x = f x_2 := by
---     apply Exists.intro x_1
---     exact hfeq
---   rw [dif_pos ihatemylife] at pizda
---   rw [huy.symm, pizda.symm]
---   congr
---   funext z
---   rw [hfeq]
--/
-
 ----
 
 theorem chosen_is_left
@@ -147,32 +107,21 @@ theorem chosen_is_left
   (f : α -> β)
   (hf : Injective f) :
   LeftInverse (chosenInverse f) f := by
-  classical
+  unfold Injective at *
+  unfold LeftInverse at *
+  intro a
   unfold chosenInverse
-  unfold LeftInverse
-  intro x
-  unfold Injective at hf
-  dsimp
-  specialize @hf x
   split
   rename_i h
-  have hc := choose_spec h
-  set c := choose h
-  replace hc := hc
-  specialize @hf c hc.symm
-  exact hf.symm
-  rename_i h hn
-
-
-
--- впизду это говно
-
-
-
-
-
-
-
+  let wh := choose h
+  have hw := choose_spec h
+  have hf1 := @hf wh a hw
+  exact hf1
+  rename_i h
+  rw [not_exists] at h
+  replace h := h a
+  absurd h
+  rfl
 
 
 /- 2. chosen_is_right
@@ -186,16 +135,59 @@ theorem chosen_is_left
 -- Моё прочтение:
 -- Здесь напиши theorem chosen_is_right с собственными параметрами и доказательством.
 
+theorem chosen_is_right
+  [Inhabited α]
+  (f : α → β)
+  (hf : Surjective f) :
+  RightInverse (chosenInverse f) f := by
+  intro x
+  unfold chosenInverse
+  split
+  rename_i h
+  let w := choose h
+  have hw := choose_spec h
+  exact hw
+  rename_i h
+  rw [not_exists] at h
+  unfold Surjective at *
+  replace hf := hf x
+  rename_i inst
+  obtain ⟨a, hf⟩ := hf
+  specialize h a
+  absurd h hf
+  simp only [not_false_eq_true]
+
+
 /- 3. left_exactly_when_injective
 
 Дано:
   [Inhabited α] (f : α → β)
 Докажи:
   LeftInverse (chosenInverse f) f ↔ Injective f
+
 Используй №1 и результат предыдущего урока.
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem left_exactly_when_injective с собственными параметрами и доказательством.
+
+#check' chosen_is_left
+
+theorem left_exactly_when_injective
+  [Inhabited α]
+  (f : α → β) :
+  LeftInverse (chosenInverse f) f ↔ Injective f := by
+  --unfold LeftInverse
+  apply symm
+  constructor
+  intro h
+  exact chosen_is_left f h
+  intro h
+  unfold Injective
+  intro a1 a2 ha
+  have hi := h.injective
+  unfold Injective at hi
+  specialize @hi a1 a2 ha
+  exact hi
 
 /- 4. right_exactly_when_surjective
 
@@ -205,6 +197,17 @@ theorem chosen_is_left
   RightInverse (chosenInverse f) f ↔ Surjective f
 
 -/
+
+theorem right_exactly_when_surjective
+  [Inhabited α] (f : α → β) :
+  RightInverse (chosenInverse f) f ↔ Surjective f := by
+  symm
+  constructor
+  apply chosen_is_right
+  intro h
+  exact h.surjective
+
+
 -- Моё прочтение:
 -- Здесь напиши theorem right_exactly_when_surjective с собственными параметрами и доказательством.
 
