@@ -138,6 +138,16 @@ open Set Function
 --
 -- Classical.choose             (h : ∃ x, p x) : α
 -- Classical.choose_spec        (h : ∃ x, p x) : p (Classical.choose h)
+/-
+
+invFun (f : α → β) : β → α
+
+invFun_eq (h : ∃ a, f a = b) : f (invFun f b) = b
+
+leftInverse_invFun (hf : Injective f) : LeftInverse (invFun f) f
+
+Embedding.schroeder_bernstein (hf : Injective f) (hg : Injective g) : ∃ h, Bijective h
+-/
 ---
 ----
 -----

@@ -1,0 +1,16 @@
+import DrillLean.C04_2_Functions.Lesson060_Expressions
+import DrillLean.C04_2_Functions.Lesson061_Injective
+import DrillLean.C04_2_Functions.Lesson062_Surjective
+import DrillLean.C04_2_Functions.Lesson063_Preimage
+import DrillLean.C04_2_Functions.Lesson064_Image
+import DrillLean.C04_2_Functions.Lesson065_ImagePreimage
+import DrillLean.C04_2_Functions.Lesson066_Intersections
+import DrillLean.C04_2_Functions.Lesson067_RangeRestrictions
+import DrillLean.C04_2_Functions.Lesson068_Families
+import DrillLean.C04_2_Functions.Lesson069_Inverses
+import DrillLean.C04_2_Functions.Lesson070_Choice
+import DrillLean.C04_2_Functions.Lesson071_Cantor
+import DrillLean.C04_2_Functions.Additional
+import DrillLean.C04_2_Functions.AdditionalInv
+
+/- Все уроки серии «Функции». Дополнительные задачи собраны в Additional.lean и AdditionalInv.lean. -/

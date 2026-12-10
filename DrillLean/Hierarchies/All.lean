@@ -1,8 +1,0 @@
-import DrillLean.Hierarchies.Lesson92_Inheritance
-import DrillLean.Hierarchies.Lesson93_GroupsRingsOrders
-import DrillLean.Hierarchies.Lesson94_ModulesAndDiamonds
-import DrillLean.Hierarchies.Lesson95_Morphisms
-import DrillLean.Hierarchies.Lesson96_Subobjects
-import DrillLean.Hierarchies.Lesson97_Quotients
-import DrillLean.Hierarchies.Additional
-import DrillLean.Hierarchies.AdditionalInv

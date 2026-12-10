@@ -1,0 +1,10 @@
+import DrillLean.C06_Discrete.Lesson081_FinsetLogic
+import DrillLean.C06_Discrete.Lesson082_FiniteConstructions
+import DrillLean.C06_Discrete.Lesson083_PrimesModFour
+import DrillLean.C06_Discrete.Lesson084_FiniteTypes
+import DrillLean.C06_Discrete.Lesson085_TriangleCounting
+import DrillLean.C06_Discrete.Lesson086_DoubleCounting
+import DrillLean.C06_Discrete.Lesson087_Lists
+import DrillLean.C06_Discrete.Lesson088_TreesSyntax
+import DrillLean.C06_Discrete.Additional
+import DrillLean.C06_Discrete.AdditionalInv

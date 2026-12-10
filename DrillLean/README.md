@@ -2,25 +2,27 @@
 
 Практические серии по всем 13 главам [Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/), согласованные с Lean и mathlib **4.34.0**.
 
-Здесь **106 уроков**. Номера 35–54 относятся к ранее созданным сериям Sets/Functions; 55–140 добавляют остальные главы и отдельное завершение раздела 4.3. Порядок изучения задаётся таблицей и предпосылками, а не простым увеличением номера файла.
+В курсе **106 уроков**. Номера до 35 относятся к более ранним занятиям в корне `DrillLean`. Маршрут по книге начинается с [Lesson035_FirstFile](C01_Introduction/Lesson035_FirstFile.lean). Дальше открывай файлы по возрастанию номера. Каталоги `C04_1_Sets`, `C04_2_Functions` и `C04_3_SchroederBernstein` соответствуют трём разделам главы 4.
 
 ## Главы, уроки и читшиты
 
 | Глава источника | Пояснения и порядок работы | Номера уроков | Читшит |
 |---|---|---|---|
-| [1. Введение](https://leanprover-community.github.io/mathematics_in_lean/C01_Introduction.html) | [Introduction](Introduction/README.md) | 55–56 | [Introduction](Introduction/Cheatsheet.md) |
-| [2. Основы](https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html) | [Basics](Basics/README.md) | 57–63 | [Basics](Basics/Cheatsheet.md) |
-| [3. Логика](https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html) | [Logic](Logic/README.md) | 64–71 | [Logic](Logic/Cheatsheet.md) |
-| [4. Множества и функции](https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html) | [Sets](Sets/README.md), [Functions](Functions/README.md), [SchroederBernstein](SchroederBernstein/README.md) | 35–42, 43–54, 138–140 | [Sets](Sets/Cheatsheet.md), [Functions](Functions/Cheatsheet.md), [SchroederBernstein](SchroederBernstein/Cheatsheet.md) |
-| [5. Элементарная теория чисел](https://leanprover-community.github.io/mathematics_in_lean/C05_Elementary_Number_Theory.html) | [NumberTheory](NumberTheory/README.md) | 72–78 | [NumberTheory](NumberTheory/Cheatsheet.md) |
-| [6. Дискретная математика](https://leanprover-community.github.io/mathematics_in_lean/C06_Discrete_Mathematics.html) | [Discrete](Discrete/README.md) | 79–85 | [Discrete](Discrete/Cheatsheet.md) |
-| [7. Структуры](https://leanprover-community.github.io/mathematics_in_lean/C07_Structures.html) | [Structures](Structures/README.md) | 86–91 | [Structures](Structures/Cheatsheet.md) |
-| [8. Иерархии](https://leanprover-community.github.io/mathematics_in_lean/C08_Hierarchies.html) | [Hierarchies](Hierarchies/README.md) | 92–97 | [Hierarchies](Hierarchies/Cheatsheet.md) |
-| [9. Группы и кольца](https://leanprover-community.github.io/mathematics_in_lean/C09_Groups_and_Rings.html) | [GroupsRings](GroupsRings/README.md) | 98–104 | [GroupsRings](GroupsRings/Cheatsheet.md) |
-| [10. Линейная алгебра](https://leanprover-community.github.io/mathematics_in_lean/C10_Linear_Algebra.html) | [LinearAlgebra](LinearAlgebra/README.md) | 105–112 | [LinearAlgebra](LinearAlgebra/Cheatsheet.md) |
-| [11. Топология](https://leanprover-community.github.io/mathematics_in_lean/C11_Topology.html) | [Topology](Topology/README.md) | 113–121 | [Topology](Topology/Cheatsheet.md) |
-| [12. Дифференциальное исчисление](https://leanprover-community.github.io/mathematics_in_lean/C12_Differential_Calculus.html) | [DifferentialCalculus](DifferentialCalculus/README.md) | 122–129 | [DifferentialCalculus](DifferentialCalculus/Cheatsheet.md) |
-| [13. Интегрирование и теория меры](https://leanprover-community.github.io/mathematics_in_lean/C13_Integration_and_Measure_Theory.html) | [MeasureIntegration](MeasureIntegration/README.md) | 130–137 | [MeasureIntegration](MeasureIntegration/Cheatsheet.md) |
+| [1. Введение](https://leanprover-community.github.io/mathematics_in_lean/C01_Introduction.html) | [Introduction](C01_Introduction/README.md) | 35–36 | [Introduction](C01_Introduction/Cheatsheet.md) |
+| [2. Основы](https://leanprover-community.github.io/mathematics_in_lean/C02_Basics.html) | [Basics](C02_Basics/README.md) | 37–43 | [Basics](C02_Basics/Cheatsheet.md) |
+| [3. Логика](https://leanprover-community.github.io/mathematics_in_lean/C03_Logic.html) | [Logic](C03_Logic/README.md) | 44–51 | [Logic](C03_Logic/Cheatsheet.md) |
+| [4. Множества и функции](https://leanprover-community.github.io/mathematics_in_lean/C04_Sets_and_Functions.html) | [Sets](C04_1_Sets/README.md), [Functions](C04_2_Functions/README.md), [SchroederBernstein](C04_3_SchroederBernstein/README.md) | 52–59, 60–71, 72–74 | [Sets](C04_1_Sets/Cheatsheet.md), [Functions](C04_2_Functions/Cheatsheet.md), [SchroederBernstein](C04_3_SchroederBernstein/Cheatsheet.md) |
+| [5. Элементарная теория чисел](https://leanprover-community.github.io/mathematics_in_lean/C05_Elementary_Number_Theory.html) | [NumberTheory](C05_NumberTheory/README.md) | 75–80, [83](C06_Discrete/Lesson083_PrimesModFour.lean) | [NumberTheory](C05_NumberTheory/Cheatsheet.md) |
+| [6. Дискретная математика](https://leanprover-community.github.io/mathematics_in_lean/C06_Discrete_Mathematics.html) | [Discrete](C06_Discrete/README.md) | 81–82, 84–88 | [Discrete](C06_Discrete/Cheatsheet.md) |
+| [7. Структуры](https://leanprover-community.github.io/mathematics_in_lean/C07_Structures.html) | [Structures](C07_Structures/README.md) | 89–94 | [Structures](C07_Structures/Cheatsheet.md) |
+| [8. Иерархии](https://leanprover-community.github.io/mathematics_in_lean/C08_Hierarchies.html) | [Hierarchies](C08_Hierarchies/README.md) | 95–100 | [Hierarchies](C08_Hierarchies/Cheatsheet.md) |
+| [9. Группы и кольца](https://leanprover-community.github.io/mathematics_in_lean/C09_Groups_and_Rings.html) | [GroupsRings](C09_GroupsRings/README.md) | 101–107 | [GroupsRings](C09_GroupsRings/Cheatsheet.md) |
+| [10. Линейная алгебра](https://leanprover-community.github.io/mathematics_in_lean/C10_Linear_Algebra.html) | [LinearAlgebra](C10_LinearAlgebra/README.md) | 108–115 | [LinearAlgebra](C10_LinearAlgebra/Cheatsheet.md) |
+| [11. Топология](https://leanprover-community.github.io/mathematics_in_lean/C11_Topology.html) | [Topology](C11_Topology/README.md) | 116–124 | [Topology](C11_Topology/Cheatsheet.md) |
+| [12. Дифференциальное исчисление](https://leanprover-community.github.io/mathematics_in_lean/C12_Differential_Calculus.html) | [DifferentialCalculus](C12_DifferentialCalculus/README.md) | 125–132 | [DifferentialCalculus](C12_DifferentialCalculus/Cheatsheet.md) |
+| [13. Интегрирование и теория меры](https://leanprover-community.github.io/mathematics_in_lean/C13_Integration_and_Measure_Theory.html) | [MeasureIntegration](C13_MeasureIntegration/README.md) | 133–140 | [MeasureIntegration](C13_MeasureIntegration/Cheatsheet.md) |
+
+Урок №83 завершает тему простых чисел из главы 5. Он находится в `C06_Discrete` и идёт сразу после №81–82 о конечных наборах.
 
 В каждом README сначала объясняются математические объекты и их запись в Lean, затем — условия результатов и смысл уже готовых примеров. Таблица покрытия связывает темы с разделами книги. Читшит нужен для поиска: он указывает исходные данные, имя леммы и результат её применения. Короткий вызов из читшита предполагает перечисленный там контекст; это не самостоятельный файл с автоматически доступными гипотезами.
 
@@ -30,11 +32,11 @@
 |---|---|---|
 | Introduction → Basics → Logic | Школьная алгебра; определения нужных объектов вводятся в уроках | Работа с типами, гипотезами, кванторами, равенствами и неравенствами |
 | Sets → Functions | Базовая логика | Множества, свидетели, образы/прообразы, инъекции, сюръекции и обратные |
+| SchroederBernstein | Sets и Functions. С №73 нужна рекурсия по натуральным (см. [№77](C05_NumberTheory/Lesson077_RecursionSums.lean)) | Поэтапное доказательство существования биекции из двух инъекций |
 | NumberTheory → Discrete | Basics, Logic; для Finset — Sets | Индукция, рекурсия, простые числа, конечные множества и подсчёт |
 | Structures → Hierarchies | Функции, определения и простые доказательства | Собственные объекты, классы типов, морфизмы и подобъекты |
 | GroupsRings → LinearAlgebra | Structures, Hierarchies; конечные типы из Discrete | Алгебраические структуры, линейные отображения, матрицы, базисы и размерность |
 | Topology → DifferentialCalculus → MeasureIntegration | Логика, множества, функции; для нормированных пространств — нужные уроки LinearAlgebra | Фильтры, непрерывность, производные, интегралы и меры |
-| SchroederBernstein | Sets, Functions и индукция из NumberTheory | Поэтапное доказательство существования биекции из двух инъекций |
 
 Математические предпосылки каждого отдельного урока перечислены в его заголовке. Например, перед применением линейной производной нужно различать обычную функцию и непрерывное линейное отображение; это отдельный подготовительный шаг.
 
@@ -46,21 +48,21 @@
 
 | Первая подборка | Какие результаты можно восстановить по памяти | Продолжение в AdditionalInv.lean |
 |---|---|---|
-| [Введение](Introduction/Additional.lean) | Законы арифметики натуральных чисел, чётность суммы и произведения, отсутствие наибольшего натурального числа | [Натуральное вычитание, чётность и нумерация по блокам](Introduction/AdditionalInv.lean) |
-| [Основы](Basics/Additional.lean) | Выделение полного квадрата, неравенство Коши для двух координат, включение и непересекаемость шаров | [Средние, расстояния и точки минимума](Basics/AdditionalInv.lean) |
-| [Логика](Logic/Additional.lean) | Законы де Моргана для высказываний, порядок кванторов, теорема о зажатой последовательности | [Голосование, кванторы и критерии предела](Logic/AdditionalInv.lean) |
-| [Множества](Sets/Additional.lean) | Законы де Моргана для двух множеств и для семейств, симметрическая разность, условие, при котором булеан объединения равен объединению булеанов | [Сечения, разбиения и трансверсали](Sets/AdditionalInv.lean) |
-| [Функции](Functions/Additional.lean) | Критерии инъективности и биективности через слои, разложение функции через сюръекцию, неподвижные точки идемпотентной функции | [Замена значений, склейка функций и периоды точек](Functions/AdditionalInv.lean) |
-| [Кантор–Бернштейн](SchroederBernstein/Additional.lean) | Гостиница Гильберта, счётность целых и рациональных чисел, несчётность семейств двоичных последовательностей | [Биекции с условиями, счётные описания и классы последовательностей](SchroederBernstein/AdditionalInv.lean) |
-| [Теория чисел](NumberTheory/Additional.lean) | Тождество Безу, малая теорема Ферма, сравнение Вильсона и китайская теорема об остатках | [Пары делителей, функция Эйлера и десятичные периоды](NumberTheory/AdditionalInv.lean) |
-| [Дискретная математика](Discrete/Additional.lean) | Включения и исключения, тождество Вандермонда, принцип Дирихле и подсчёт узлов двоичного дерева | [Двоичные слова, степени вершин и паросочетания](Discrete/AdditionalInv.lean) |
-| [Структуры](Structures/Additional.lean) | Тождество Лагранжа на плоскости, оценки взвешенной суммы, обратимые гауссовы целые | [Середины на решётке, веса и округлённое деление](Structures/AdditionalInv.lean) |
-| [Иерархии](Hierarchies/Additional.lean) | Единственность дополнения в дистрибутивной решётке, равенство гомоморфизмов на образующих, факторизация по слоям | [Сопряжённые отображения порядка, замыкания и аннуляторы](Hierarchies/AdditionalInv.lean) |
-| [Группы и кольца](GroupsRings/Additional.lean) | Изоморфизм образов двух гомоморфизмов с одинаковым ядром, критерии простоты и максимальности идеала, оценка числа корней многочлена | [Стабилизаторы, радикалы идеалов и кратные корни](GroupsRings/AdditionalInv.lean) |
-| [Линейная алгебра](LinearAlgebra/Additional.lean) | Разложение по образу и ядру проектора, собственные векторы, теорема о ранге и дефекте | [Линейные функционалы, гиперплоскости и ядра степеней](LinearAlgebra/AdditionalInv.lean) |
-| [Топология](Topology/Additional.lean) | Граница множества, промежуточные значения, неподвижная точка отображения отрезка в себя, теорема о вложенных отрезках | [Расстояние до множества, компоненты связности и компактность](Topology/AdditionalInv.lean) |
-| [Дифференциальное исчисление](DifferentialCalculus/Additional.lean) | Монотонность по знаку производной, сохранение энергии осциллятора, симметрия второй производной | [Симметрии, изломы графиков и производная Фреше](DifferentialCalculus/AdditionalInv.lean) |
-| [Интегрирование и мера](MeasureIntegration/Additional.lean) | Интегрирование по частям, непрерывность меры, лемма Фату и первая лемма Бореля — Кантелли | [Перенос меры, дисперсия и сходимость по интегралу ошибки](MeasureIntegration/AdditionalInv.lean) |
+| [Введение](C01_Introduction/Additional.lean) | Законы арифметики натуральных чисел, чётность суммы и произведения, отсутствие наибольшего натурального числа | [Натуральное вычитание, чётность и нумерация по блокам](C01_Introduction/AdditionalInv.lean) |
+| [Основы](C02_Basics/Additional.lean) | Выделение полного квадрата, неравенство Коши для двух координат, включение и непересекаемость шаров | [Средние, расстояния и точки минимума](C02_Basics/AdditionalInv.lean) |
+| [Логика](C03_Logic/Additional.lean) | Законы де Моргана для высказываний, порядок кванторов, теорема о зажатой последовательности | [Голосование, кванторы и критерии предела](C03_Logic/AdditionalInv.lean) |
+| [Множества](C04_1_Sets/Additional.lean) | Законы де Моргана для двух множеств и для семейств, симметрическая разность, условие, при котором булеан объединения равен объединению булеанов | [Сечения, разбиения и трансверсали](C04_1_Sets/AdditionalInv.lean) |
+| [Функции](C04_2_Functions/Additional.lean) | Критерии инъективности и биективности через слои, разложение функции через сюръекцию, неподвижные точки идемпотентной функции | [Замена значений, склейка функций и периоды точек](C04_2_Functions/AdditionalInv.lean) |
+| [Кантор–Бернштейн](C04_3_SchroederBernstein/Additional.lean) | Гостиница Гильберта, счётность целых и рациональных чисел, несчётность семейств двоичных последовательностей | [Биекции с условиями, счётные описания и классы последовательностей](C04_3_SchroederBernstein/AdditionalInv.lean) |
+| [Теория чисел](C05_NumberTheory/Additional.lean) | Тождество Безу, малая теорема Ферма, сравнение Вильсона и китайская теорема об остатках | [Пары делителей, функция Эйлера и десятичные периоды](C05_NumberTheory/AdditionalInv.lean) |
+| [Дискретная математика](C06_Discrete/Additional.lean) | Включения и исключения, тождество Вандермонда, принцип Дирихле и подсчёт узлов двоичного дерева | [Двоичные слова, степени вершин и паросочетания](C06_Discrete/AdditionalInv.lean) |
+| [Структуры](C07_Structures/Additional.lean) | Тождество Лагранжа на плоскости, оценки взвешенной суммы, обратимые гауссовы целые | [Середины на решётке, веса и округлённое деление](C07_Structures/AdditionalInv.lean) |
+| [Иерархии](C08_Hierarchies/Additional.lean) | Единственность дополнения в дистрибутивной решётке, равенство гомоморфизмов на образующих, факторизация по слоям | [Сопряжённые отображения порядка, замыкания и аннуляторы](C08_Hierarchies/AdditionalInv.lean) |
+| [Группы и кольца](C09_GroupsRings/Additional.lean) | Изоморфизм образов двух гомоморфизмов с одинаковым ядром, критерии простоты и максимальности идеала, оценка числа корней многочлена | [Стабилизаторы, радикалы идеалов и кратные корни](C09_GroupsRings/AdditionalInv.lean) |
+| [Линейная алгебра](C10_LinearAlgebra/Additional.lean) | Разложение по образу и ядру проектора, собственные векторы, теорема о ранге и дефекте | [Линейные функционалы, гиперплоскости и ядра степеней](C10_LinearAlgebra/AdditionalInv.lean) |
+| [Топология](C11_Topology/Additional.lean) | Граница множества, промежуточные значения, неподвижная точка отображения отрезка в себя, теорема о вложенных отрезках | [Расстояние до множества, компоненты связности и компактность](C11_Topology/AdditionalInv.lean) |
+| [Дифференциальное исчисление](C12_DifferentialCalculus/Additional.lean) | Монотонность по знаку производной, сохранение энергии осциллятора, симметрия второй производной | [Симметрии, изломы графиков и производная Фреше](C12_DifferentialCalculus/AdditionalInv.lean) |
+| [Интегрирование и мера](C13_MeasureIntegration/Additional.lean) | Интегрирование по частям, непрерывность меры, лемма Фату и первая лемма Бореля — Кантелли | [Перенос меры, дисперсия и сходимость по интегралу ошибки](C13_MeasureIntegration/AdditionalInv.lean) |
 
 ## Работа с одним уроком
 
@@ -97,14 +99,14 @@ $$
 Из корня репозитория можно проверить любую из двух подборок по множествам вместе с записанными в ней доказательствами.
 
 ```sh
-lake build DrillLean.Sets.Additional
-lake build DrillLean.Sets.AdditionalInv
+lake build DrillLean.C04_1_Sets.Additional
+lake build DrillLean.C04_1_Sets.AdditionalInv
 ```
 
 Из корня репозитория можно проверить отдельную серию:
 
 ```sh
-lake build DrillLean.LinearAlgebra.All
+lake build DrillLean.C10_LinearAlgebra.All
 ```
 
 Или весь маршрут по книге:
