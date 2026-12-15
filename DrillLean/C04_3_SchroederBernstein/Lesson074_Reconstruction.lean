@@ -6,51 +6,6 @@ open Set Filter Topology Function
 
 namespace DrillLean.C04_3_SchroederBernstein.Lesson074
 
-/-!
-Урок 74. Сборка доказательства Кантора–Бернштейна
-Источник: Mathematics in Lean, 4.3 The Schröder–Bernstein theorem.
-
-Предпосылки: №73. Определения повторены, поэтому файл компилируется отдельно.
-Цель: самостоятельно доказать свойства подготовленной конструкции,
-а затем сформулировать существование биекции с нужными условиями.
-
-layer f g n : Set α — слой с номером n, region f g : Set α — объединение
-всех слоёв, candidate f g : α → β — функция, заданная двумя ветвями.
-Эти определения сами не являются доказательствами свойств candidate.
-Injective (candidate f g), Surjective (candidate f g) и Bijective (candidate f g)
-— отдельные утверждения, которые нужно отличать от самой функции.
-
-Инъективность сравнивает две точки исходного типа при равенстве их образов.
-Сюръективность требует прообраз для любого элемента целевого типа.
-По определению Bijective соединяет два этих свойства знаком ∧.
-В заключении ∃ h : α → β, Bijective h буква h обозначает выбранную функцию;
-помимо неё нужно доказательство её биективности.
-
-В определении candidate есть условие [Nonempty β], необходимое invFun g.
-В формулировке теоремы о двух инъекциях такого условия нет.
-Различие условий конструкции и итогового утверждения нужно учитывать
-в самостоятельном доказательстве, не добавляя гипотезу в итоговую теорему.
-
-Ниже разобраны только два готовых факта: раскрытие ветви candidate
-при данном условии и невозможность попадания значения g в начальный слой.
-Можно пользоваться своими предыдущими заданиями. В этом уроке не вызывай
-библиотечную теорему Кантора–Бернштейна: требуется реконструкция доказательства.
-
-В каждом задании: запиши своё прочтение, затем сам theorem с параметрами
-и доказательством. Ниже указаны все параметры, гипотезы и точная цель.
-Пояснения и рисунки: README.md; сводка API: Cheatsheet.md.
--/
-
--- Bijective — определение свойства функции: Injective f ∧ Surjective f.
--- #check показывает его тип, но не доказывает биективность выбранной функции.
-#check Function.Bijective
--- leftInverse_invFun использует инъективность g, чтобы доказать
--- invFun g (g y) = y для любого y. Это направление отличается от invFun_eq.
-#check Function.leftInverse_invFun
--- isEmpty_or_nonempty α даёт IsEmpty α ∨ Nonempty α: либо в типе нет
--- элементов, либо существует элемент. Это утверждения о типе α, не о Set α.
-#check isEmpty_or_nonempty
-
 noncomputable section
 open Classical
 
@@ -66,66 +21,189 @@ def region {α β : Type*} (f : α → β) (g : β → α) : Set α := ⋃ n, la
 def candidate {α β : Type*} [Nonempty β] (f : α → β) (g : β → α) (x : α) : β :=
   if x ∈ region f g then f x else invFun g x
 
-example {α β : Type*} [Nonempty β] (f : α → β) (g : β → α)
-    {x : α} (hx : x ∉ region f g) : candidate f g x = invFun g x := by
-  -- hx отрицает условие if. После раскрытия candidate упрощение
-  -- выбирает else, и обе стороны равенства становятся invFun g x.
-  simp [candidate, hx]
+theorem mem_reg
+  {α β : Type*}
+  (f : α → β)
+  (g : β → α)
+  (x : α)
+  (hx: x ∈ region f g) : ∃ i, x ∈ layer f g i := by
+  unfold region at hx
+  simp only [mem_iUnion] at hx
+  exact hx
 
-example {α β : Type*} (f : α → β) (g : β → α) (y : β) :
-    g y ∉ layer f g 0 := by
-  -- Цель — отрицание принадлежности. Принимаем предполагаемое
-  -- h : g y ∈ layer f g 0; теперь нужно вывести False.
-  intro h
-  -- Нулевой слой раскрывается в univ \ g '' univ, поэтому
-  -- h.2 : g y ∉ g '' univ. Оно принимает доказательство принадлежности
-  -- этому образу и выдаёт False.
-  -- ⟨y, mem_univ y, rfl⟩ доказывает g y ∈ g '' univ: прообраз — y,
-  -- он лежит в полном множестве, а требуемое равенство g y = g y даёт rfl.
-  -- Применение h.2 к этому доказательству завершает цель False.
-  exact h.2 ⟨y, mem_univ y, rfl⟩
+theorem not_mem_reg
+  {α β : Type*}
+  (f : α → β)
+  (g : β → α)
+  (x : α)
+  (hx: x ∉ region f g) : ∀ (i : ℕ), x ∉ layer f g i := by
+  unfold region at hx
+  simp only [mem_iUnion] at hx
+  simp only [not_exists] at hx
+  change ∀ (i : ℕ), x ∉ layer f g i at hx
+  exact hx
 
-/- 1. outside_right_inverse
-Дано:
-  {α β : Type*} [Nonempty β] (f : α → β) (g : β → α) {x : α} (hx : x ∉ region f g)
-Докажи:
-  g (invFun g x) = x
-Воспроизведи №73 без импортирования его решений.
--/
--- Моё прочтение:
--- Здесь напиши theorem outside_right_inverse и доказательство.
 
-/- 2. candidate_injective
-Дано:
-  {α β : Type*} [Nonempty β] (f : α → β) (g : β → α) (hf : Injective f)
-Докажи:
-  Injective (candidate f g)
+theorem outside_right_inverse
+  {α β: Type*}
+  [Nonempty β]
+  (f : α -> β)
+  (g : β -> α)
+  {x : α}
+  (hx : x ∉ region f g) :
+  g (invFun g x) = x := by
+  apply invFun_eq
+  unfold region at hx
+  unfold layer at hx
+  simp only [mem_iUnion] at hx
+  simp only [not_exists] at hx
+  specialize hx 0
+  simp at hx
+  exact hx
 
--/
--- Моё прочтение:
--- Здесь напиши theorem candidate_injective и доказательство.
+theorem on_ith_layer
+  {α β : Type*}
+  (f : α → β)
+  (g : β → α)
+  {x : α}
+  (i : ℕ)
+  (h : x ∉ layer f g i) :
+  (match i with
+    | 0     => ∃ y : β, x = g y
+    | n + 1 => ∀ y : β, y ∈ f '' layer f g n → x ≠ g y) := by
+    unfold layer
+    cases i with
+    | zero =>
+      simp_all
+      unfold layer at h
+      simp only [image_univ, Set.mem_sdiff, mem_range, mem_univ, true_and, not_exists] at h
+      by_contra!
+      simp_all
+      obtain ⟨y, h⟩ := h
+      specialize this y
+      absurd this
+      exact h.symm
 
-/- 3. candidate_surjective
-Дано:
-  {α β : Type*} [Nonempty β] (f : α → β) (g : β → α) (hg : Injective g)
-Докажи:
-  Surjective (candidate f g)
+    | succ n =>
+      simp_all
+      change x ∉ g '' (f '' layer f g n) at h
+      intro x'
+      unfold layer at h
+      by_contra! hc
+      simp_all
+      obtain ⟨hc1, hc2⟩ := hc
 
--/
--- Моё прочтение:
--- Здесь напиши theorem candidate_surjective и доказательство.
+      specialize h x'
+      specialize h hc1
+      simp at h
 
-/- 4. bernstein_reconstructed
-Дано:
-  {α β : Type*} {f : α → β} {g : β → α} (hf : Injective f) (hg : Injective g)
-Докажи:
-  ∃ h : α → β, Bijective h
 
--/
--- Моё прочтение:
--- Здесь напиши theorem bernstein_reconstructed и доказательство.
+theorem mem_not_mem_reg
+  {α β : Type*}
+  [Nonempty β]
+  (f : α → β)
+  (g : β → α)
+  {a1 a2 : α}
+  (ha1 : a1 ∈ region f g)
+  (ha2 : a2 ∉ region f g)
+  (hcn : f a1 = invFun g a2 )
+  : a1 = a2 := by
+  have ha2' := not_mem_reg f g a2 ha2
+  have ha1' := mem_reg f g a1 ha1
+  obtain ⟨i, ha1⟩ := ha1'
+  --have ha2 (i + 1)
+  have ha2'' := ha2' (i + 1)
+  have ha2_succ := on_ith_layer f g (i + 1) ha2''
+  simp at ha2_succ
+  specialize @ha2_succ a1 ha1
+  replace hcn := congrArg g hcn
+  have hg := outside_right_inverse f g ha2
+  rw [hg] at hcn
+  rw [hcn] at ha2_succ
+  contradiction
 
-/- По памяти: Объясни смешанный случай инъективности без Lean. Зачем рассматривать n=0 отдельно в сюръективности? -/
+theorem candidate_injective
+  {α β : Type*}
+  [Nonempty β]
+  (f : α → β)
+  (g : β → α)
+  (hf : Injective f) :
+  Injective (candidate f g) := by
+  rintro a1 a2 hcn
+  unfold candidate at hcn
+  --h✝¹ : a1 ∈ region f g ∨ h✝ : a1 ∉ region f g
+  split at hcn
+  --h✝¹ : a2 ∈ region f g ∨ h✝ : a2 ∉ region f g
+  split at hcn
+  -- a1 ∈ region f g ∧ a2 ∈ region f g
+  exact hf hcn
+
+  rename_i ha_1 ha_2
+  exact mem_not_mem_reg f g ha_1 ha_2 hcn
+  split at hcn
+  rename_i ha_1 ha_2
+
+  exact (mem_not_mem_reg f g ha_2 ha_1 (hcn.symm)).symm
+  rename_i ha_1 ha_2
+  rename_i inst
+  have hori_1 := @outside_right_inverse α β inst f g a1 ha_1
+  have hori_2 := @outside_right_inverse α β inst f g a2 ha_2
+  simp_all only
+
+
+theorem candidate_surjective
+  {α β : Type*}
+  [Nonempty β]
+  (f : α → β)
+  (g : β → α)
+  (hg : Injective g)
+  : Surjective (candidate f g) := by
+  intro y
+  by_cases hy : g y ∈ region f g
+  · replace hy := mem_reg f g (g y) hy
+    rcases hy with ⟨i, h⟩
+    rcases i with _ | i
+    · simp [layer] at h
+    simp [layer] at h
+    rcases h with ⟨w, hw, h⟩
+    use w
+    simp [candidate]
+    have hwr : w ∈ region f g := by
+      simp [region]
+      use i
+    simp [hwr]
+    apply hg
+    exact h
+  have holi := leftInverse_invFun hg
+  use (g y)
+  simp [candidate]
+  simp [hy]
+  apply holi
+
+theorem bernstein_reconstructed
+  {α β : Type*}
+  {f : α → β}
+  {g : β → α}
+  (hf : Injective f)
+  (hg : Injective g)
+  : ∃ h : α → β, Bijective h := by
+  have hnee := isEmpty_or_nonempty β
+  cases hnee
+  swap
+  · rename_i inst
+    have hsurj := candidate_surjective f g hg
+    have hsinj := candidate_injective f g hf
+    apply Exists.intro (candidate f g)
+    simp [Bijective, hsurj, hsinj]
+  · rename_i ninst
+    unfold Bijective
+    by_contra!
+    specialize this f hf
+    apply this
+    intro b
+    exfalso
+    apply ninst.false b
+
 
 end
 

@@ -89,7 +89,84 @@ example {α β : Type*} [Nonempty β] (f : α → β) (g : β → α)
 
 -/
 -- Моё прочтение:
+--  Пусть f функция из α в β, а g - из β в α
+--  Если значение типа α не принадлежит образу g на множестве всех возможных значений α, то x принадлежит объединению семейства множеств рекурсивно заданных множеств, где первое множество - дополнение к образу g: β -> α на множестве всех значений β, а каждое последующее является образом g образа f на предыдущем элементе семейства.
 -- Здесь напиши theorem initial_layer и доказательство.
+#reduce Set.ext_iff
+
+theorem mem_region_exists
+  {α β}
+  (f: α -> β)
+  (g: β -> α)
+  {x: α}:
+  x ∈ region f g <-> ∃ i, x ∈ layer f g i := by
+  constructor
+  intro h
+  unfold region at h
+  simp only [mem_iUnion] at h
+  exact h
+  intro h
+  obtain ⟨i, h⟩ := h
+  unfold region
+  simp only [mem_iUnion]
+  use i
+
+theorem on_ith_layer
+  {α β : Type*}
+  (f : α → β)
+  (g : β → α)
+  {x : α}
+  (i : ℕ)
+  (h : x ∉ layer f g i) :
+  (match i with
+    | 0     => ∃ y : β, x = g y
+    | n + 1 => ∀ y : β, y ∈ f '' layer f g n → x ≠ g y) := by
+    unfold layer
+    cases i with
+    | zero =>
+      simp_all
+      unfold layer at h
+      simp only [image_univ, Set.mem_sdiff, mem_range, mem_univ, true_and, not_exists] at h
+      by_contra!
+      simp_all
+      obtain ⟨y, h⟩ := h
+      specialize this y
+      absurd this
+      exact h.symm
+
+    | succ n =>
+      simp_all
+      change x ∉ g '' (f '' layer f g n) at h
+      intro x'
+      unfold layer at h
+      by_contra! hc
+      simp_all
+      obtain ⟨hc1, hc2⟩ := hc
+
+      specialize h x'
+      specialize h hc1
+      simp at h
+
+
+
+theorem initial_layer
+  (α β: Type*)
+  (f : α -> β)
+  (g : β -> α)
+  {x : α}
+  (hx : x ∉ g '' univ)
+  :x ∈ region f g := by
+  simp only [mem_region_exists]
+  by_contra! hc
+  specialize hc 0
+  have := on_ith_layer f g 0 hc
+  simp at this
+  unfold layer at *
+  simp only [image_univ, Set.mem_sdiff, mem_range, mem_univ, true_and, not_exists] at *
+  contradiction
+
+-- ход решения: если x не принадлежит образу g на всех возможных значениях β, то оно принадлежит его дополнению, т.е. первому множеству региона
+
 
 /- 2. region_forward
 Дано:
@@ -101,6 +178,27 @@ example {α β : Type*} [Nonempty β] (f : α → β) (g : β → α)
 -- Моё прочтение:
 -- Здесь напиши theorem region_forward и доказательство.
 
+theorem region_forward
+  {α β: Type*}
+  {x : α}
+  (f: α -> β)
+  (g: β -> α )
+  (hx: x ∈ region f g) :
+  g (f x) ∈ region f g := by
+  simp only [mem_region_exists] at hx
+  simp only [mem_region_exists]
+  obtain ⟨i, hx⟩ := hx
+  apply Exists.intro (i + 1)
+  by_contra! hc
+  set a := g (f x) with ha
+  have h := @on_ith_layer α β f g a (i + 1) hc
+  simp at h
+  specialize h x hx
+  contradiction
+
+
+
+
 /- 3. outside_has_preimage
 Дано:
   {α β : Type*} (f : α → β) (g : β → α) {x : α} (hx : x ∉ region f g)
@@ -108,8 +206,28 @@ example {α β : Type*} [Nonempty β] (f : α → β) (g : β → α)
   ∃ y, g y = x
 
 -/
--- Моё прочтение:
+-- Моё прочтение: у 0го слоя есть прообраз
 -- Здесь напиши theorem outside_has_preimage и доказательство.
+
+theorem outside_has_preimage
+  {α β : Type*} (f : α → β) (g : β → α) {x : α} (hx : x ∉ region f g) :
+  ∃ y, g y = x := by
+  --set pg := g '' univ with hpg
+  simp only [region, mem_iUnion, not_exists] at *
+  replace hx := on_ith_layer f g 0 (hx 0)
+  simp at hx
+  simp only [eq_comm]
+  exact hx
+
+  -- unfold region at hx
+  -- unfold layer at hx
+  -- simp only [mem_iUnion, not_exists] at hx
+  -- specialize hx 0
+  -- simp only [image_univ, Set.mem_sdiff, mem_range, mem_univ, true_and, not_exists] at *
+  -- by_contra! hc
+  -- absurd hx hc
+  -- simp only [not_false_eq_true]
+
 
 /- 4. outside_right_inverse
 Дано:
@@ -120,6 +238,24 @@ example {α β : Type*} [Nonempty β] (f : α → β) (g : β → α)
 -/
 -- Моё прочтение:
 -- Здесь напиши theorem outside_right_inverse и доказательство.
+
+theorem outside_right_inverse
+  {α β : Type*} [Nonempty β]
+  (f : α → β)
+  (g : β → α)
+  {x : α}
+  (hx : x ∉ region f g):
+  g (invFun g x) = x := by
+  set c := candidate f g x with h
+  unfold candidate at h
+  rw [ite_eq_right hx] at h
+  have hp := @outside_has_preimage α β f g x hx
+  simp [h.symm]
+  have y := choose_spec hp
+  rw [y.symm]
+  simp_all
+  unfold invFun
+  simp_all only [↓reduceDIte]
 
 /- По памяти: Нарисуй один переход x ↦ f x ↦ g (f x). Почему точка вне region обязательно лежит в образе g? -/
 

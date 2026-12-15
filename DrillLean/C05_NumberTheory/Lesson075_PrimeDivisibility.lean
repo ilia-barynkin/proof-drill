@@ -37,19 +37,19 @@ Nat.Coprime m n — утверждение о взаимной простоте:
 
 -- При hp : p.Prime выражение hp.dvd_mul имеет тип
 -- p ∣ a*b ↔ p ∣ a ∨ p ∣ b. Это эквивалентность; .mp использует её слева направо.
-#check Nat.Prime.dvd_mul
+#check' Nat.Prime.dvd_mul
 -- Из hp : p.Prime и h : p ∣ a^n теорема hp.dvd_of_dvd_pow h
 -- получает p ∣ a. Простота — существенная предпосылка о делителе.
-#check Nat.Prime.dvd_of_dvd_pow
+#check' Nat.Prime.dvd_of_dvd_pow
 -- Принимает доказательства k ∣ m и k ∣ n и даёт k ∣ Nat.gcd m n.
 -- Один и тот же k должен делить оба числа.
-#check Nat.dvd_gcd
+#check' Nat.dvd_gcd
 -- Это определение свойства типа ℕ → ℕ → Prop, а не готовое доказательство
 -- взаимной простоты любых двух чисел.
-#check Nat.Coprime
+#check' Nat.Coprime
 -- При ha : a ≠ 0 заключение имеет вид a*b = a*c ↔ b = c.
 -- Название относится к изменяющемуся правому аргументу: сокращается общий левый a.
-#check mul_right_inj'
+#check' mul_right_inj'
 
 -- Даны простой p и доказательство h : p ∣ a*b. Требуется дизъюнкция.
 -- hp.dvd_mul предоставляет нужную эквивалентность; её .mp принимает h

@@ -138,6 +138,28 @@ open Set Function
 --
 -- Classical.choose             (h : ∃ x, p x) : α
 -- Classical.choose_spec        (h : ∃ x, p x) : p (Classical.choose h)
+--
+--
+-- prime_divisibility
+-- #reduce Nat.Prime.dvd_mul
+Information
+Nat.Prime.dvd_mul
+Line 43
+#reduce Nat.Prime.dvd_of_dvd_pow
+Information
+Nat.Prime.dvd_of_dvd_pow
+Line 46
+#reduce Nat.dvd_gcd
+Information
+Nat.dvd_gcd
+Line 49
+#reduce Nat.Coprime
+Information
+fun m n => m.gcd n = 1
+Line 52
+#check' mul_right_inj'
+Information
+mul_right_inj' (ha : a ≠ 0) : a * b = a * c ↔ b = c
 /-
 
 invFun (f : α → β) : β → α
