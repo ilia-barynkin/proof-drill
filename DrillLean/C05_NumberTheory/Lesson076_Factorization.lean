@@ -12,6 +12,7 @@ namespace DrillLean.C05_NumberTheory.Lesson076
 в их разложениях. Предпосылки: №75, функции, congrArg, арифметика степеней.
 
 Для n : ℕ объект n.factorization хранит показатели простых делителей n.
+-- т.е. если a = p₁^α₁ * p₂^α₂ * ... * pₙ^αₙ * ..., то a.factorization pₙ = αₙ
 Его тип ℕ →₀ ℕ обозначает функцию с конечным числом ненулевых значений.
 Применение n.factorization p возвращает натуральное число — показатель p.
 Такое число нужно отличать от утверждения о нём, например n.factorization p = 1.
@@ -26,28 +27,29 @@ namespace DrillLean.C05_NumberTheory.Lesson076
 Сложение этих функций и умножение на натуральный скаляр действуют на значения
 в каждой точке. Поэтому возведение n в степень k умножает его показатели на k.
 
-В комментариях знак ⊢ обозначает текущую цель; имена с типами показывают,
-какие объекты и доказательства уже доступны.
+
 Источник: Mathematics in Lean. Разбор и рисунки: README.md; опорные леммы: Cheatsheet.md.
 В заданиях самостоятельно запиши сигнатуры theorem и доказательства.
 -/
+-- a = p₁ ᵃ
 
+#check' Nat.factorization
 -- При ha : a ≠ 0 и hb : b ≠ 0 заключение:
 -- (a*b).factorization = a.factorization + b.factorization. Обе стороны — функции.
-#check Nat.factorization_mul
+#check' Nat.factorization_mul
 -- Nat.factorization_pow n k утверждает
 -- (n^k).factorization = k • n.factorization. Здесь • умножает каждый показатель на k.
-#check Nat.factorization_pow
+#check' Nat.factorization_pow
 -- Из hp : p.Prime получается равенство p.factorization функции,
 -- которая равна 1 в точке p и 0 во всех остальных точках.
-#check Nat.Prime.factorization
+#check' Nat.Prime.factorization
 -- Если n ≠ 0, произведение элементов списка n.primeFactorsList равно n.
 -- Список содержит простые множители с повторениями.
-#check Nat.prod_primeFactorsList
+#check' Nat.prod_primeFactorsList
 -- Даны список l с l.prod = n и простота каждого его элемента.
 -- Заключение l.Perm n.primeFactorsList означает совпадение списков
 -- с точностью до перестановки, включая число повторений каждого множителя.
-#check Nat.primeFactorsList_unique
+#check' Nat.primeFactorsList_unique
 
 -- Нужно равенство показателей в одной точке p. rw заменяет функцию
 -- (n^k).factorization на k • n.factorization по теореме о степени.
@@ -72,7 +74,27 @@ example : (0 : ℕ).factorization 2 = 0 := by simp
 
 -/
 -- Моё прочтение:
+-- a = a₁^α₁ * a₂^α₂ * ... * aₙ^αₙ
+-- b = b₁^β₁ * b₂^β₂ * ... * bₙ^βₙ
+-- (a * b) = p₁^γ₁ * p₂^γ₂ * ... * pₙ^γₙ
+-- ⊢ γₖ = αₖ + βₖ при pₖ = aₖ = bₖ = p
 -- Здесь напиши theorem valuation_product с собственными параметрами и доказательством.
+
+theorem valuation_product
+  {a b : ℕ}
+  (ha : a ≠ 0)
+  (hb : b ≠ 0)
+  (p : ℕ)
+:
+  (a*b).factorization p = a.factorization p + b.factorization p := by
+  rw [Nat.factorization_mul]
+  rw [Finsupp.coe_add]
+  rw [Pi.add_apply]
+  apply ha
+  apply hb
+
+
+
 
 /- 2. prime_times_square
 Дано:

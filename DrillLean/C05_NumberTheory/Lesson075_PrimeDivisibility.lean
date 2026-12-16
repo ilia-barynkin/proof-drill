@@ -2,84 +2,81 @@ import Mathlib
 
 set_option autoImplicit false
 open BigOperators Finset
+open Function
+open Classical
 
 namespace DrillLean.C05_NumberTheory.Lesson075
 
-/-!
-Урок 75. Простой делитель и несократимая дробь
-
-Цель: читать утверждения о делимости и понимать, какие дополнительные сведения
-даёт простота делителя. Предпосылки: ℕ, существование, «или», отрицание.
-
-Для натуральных a и b утверждение a ∣ b означает существование множителя k,
-для которого b = a * k. Число k служит свидетелем; доказательство делимости
-содержит и выбранное число, и подтверждение равенства. Запись h : a ∣ b
-означает, что такое доказательство уже дано.
-
-Nat.Prime — свойство натуральных чисел; hp : p.Prime доказывает простоту p.
-Простой делитель произведения должен делить хотя бы один множитель.
-Результатом является «p ∣ a или p ∣ b»: без дополнительных сведений нельзя
-утверждать, что обязательно выполняется заранее выбранная сторона.
-
-Nat.Coprime m n — утверждение о взаимной простоте: по определению gcd m n = 1.
-Здесь gcd обозначает наибольший общий делитель. Параметры m и n — числа,
-а доказательство Nat.Coprime m n подтверждает свойство этой пары чисел.
-
-Сокращение общего множителя в a*b = a*c требует условия a ≠ 0:
-при a = 0 равенство не ограничивало бы b и c. Ниже отдельно показаны
-применение теоремы о простом делителе и вычисления с конкретными числами.
-
-В комментариях знак ⊢ обозначает текущую цель; имена с типами показывают,
-какие объекты и доказательства уже доступны.
-Источник: Mathematics in Lean. Разбор и рисунки: README.md; опорные леммы: Cheatsheet.md.
-В заданиях самостоятельно запиши сигнатуры theorem и доказательства.
--/
-
--- При hp : p.Prime выражение hp.dvd_mul имеет тип
--- p ∣ a*b ↔ p ∣ a ∨ p ∣ b. Это эквивалентность; .mp использует её слева направо.
 #check' Nat.Prime.dvd_mul
--- Из hp : p.Prime и h : p ∣ a^n теорема hp.dvd_of_dvd_pow h
--- получает p ∣ a. Простота — существенная предпосылка о делителе.
 #check' Nat.Prime.dvd_of_dvd_pow
--- Принимает доказательства k ∣ m и k ∣ n и даёт k ∣ Nat.gcd m n.
--- Один и тот же k должен делить оба числа.
 #check' Nat.dvd_gcd
--- Это определение свойства типа ℕ → ℕ → Prop, а не готовое доказательство
--- взаимной простоты любых двух чисел.
 #check' Nat.Coprime
--- При ha : a ≠ 0 заключение имеет вид a*b = a*c ↔ b = c.
--- Название относится к изменяющемуся правому аргументу: сокращается общий левый a.
 #check' mul_right_inj'
+#check' Nat.prime_def_lt
+#check' Nat.Prime.eq_one_or_self_of_dvd
+#check' Nat.prime_two
+#check' Nat.prime_three
 
--- Даны простой p и доказательство h : p ∣ a*b. Требуется дизъюнкция.
--- hp.dvd_mul предоставляет нужную эквивалентность; её .mp принимает h
--- и возвращает доказательство p ∣ a ∨ p ∣ b, совпадающее с целью.
-example {p a b : ℕ} (hp : p.Prime) (h : p ∣ a*b) : p ∣ a ∨ p ∣ b := hp.dvd_mul.mp h
--- Здесь h : 3*a = 3*b, цель a = b. Коэффициент 3 фиксирован, поэтому
--- равенство является линейным арифметическим условием. omega выводит из него
--- равенство a и b; ей не приходится рассуждать о произведении двух неизвестных.
-example {a b : ℕ} (h : 3*a = 3*b) : a=b := by omega
--- Цель утверждает gcd 12 7 = 1. norm_num проверяет взаимную простоту
--- конкретных натуральных чисел и строит доказательство этого утверждения.
-example : Nat.Coprime 12 7 := by norm_num
 
-/- 1. prime_dvd_cube
-Дано:
-  {p m : ℕ} (hp : p.Prime) (h : p ∣ m^3)
-Докажи:
-  p ∣ m
+-- mil
+example
+  (a b c : Nat)
+  (h : a * b = a * c)
+  (h' : a ≠ 0)
+  : b = c := by
+  -- apply? suggests the following:
+  --(mul_right_inj' h').mp h
+  have :
 
--/
+example {m n : ℕ} (coprime_mn : m.Coprime n) : m ^ 2 ≠ 2 * n ^ 2 := by
+  intro sqr_eq
+  have : 2 ∣ m := by
+    sorry
+  obtain ⟨k, meq⟩ := dvd_iff_exists_eq_mul_left.mp this
+  have : 2 * (2 * k ^ 2) = 2 * n ^ 2 := by
+    rw [← sqr_eq, meq]
+    ring
+  have : 2 * k ^ 2 = n ^ 2 :=
+    sorry
+  have : 2 ∣ n := by
+    sorry
+  have : 2 ∣ m.gcd n := by
+    sorry
+  have : 2 ∣ 1 := by
+    sorry
+  norm_num at this
+-- /mil
+
+example
+  {p a b : ℕ}
+  (hp : p.Prime)
+  (h : p ∣ a*b) :
+  p ∣ a ∨ p ∣ b := hp.dvd_mul.mp h
+example
+  {a b : ℕ}
+  (h : 3*a = 3*b) :
+  a=b := by omega
+example
+  :Nat.Coprime 12 7 := by norm_num
+
+theorem prime_dvd_cube
+  {p m : ℕ}
+  (hp : p.Prime)
+  (h : p ∣ m^3)
+  : p ∣ m := by
+  exact hp.dvd_of_dvd_pow h
 -- Моё прочтение:
--- Здесь напиши theorem prime_dvd_cube с собственными параметрами и доказательством.
 
-/- 2. common_prime_impossible
-Дано:
-  {p m n : ℕ} (hp : p.Prime) (hm : p ∣ m) (hn : p ∣ n) (hc : m.Coprime n)
-Докажи:
-  False
+theorem common_prime_impossible
+  {p m n : ℕ}
+  (hp : p.Prime)
+  (hm : p ∣ m)
+  (hn : p ∣ n)
+  (hc : m.Coprime n) :
+  False:= by
 
--/
+
+
 -- Моё прочтение:
 -- Здесь напиши theorem common_prime_impossible с собственными параметрами и доказательством.
 

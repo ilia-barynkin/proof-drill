@@ -139,27 +139,24 @@ open Set Function
 -- Classical.choose             (h : ∃ x, p x) : α
 -- Classical.choose_spec        (h : ∃ x, p x) : p (Classical.choose h)
 --
---
 -- prime_divisibility
--- #reduce Nat.Prime.dvd_mul
-Information
-Nat.Prime.dvd_mul
-Line 43
-#reduce Nat.Prime.dvd_of_dvd_pow
-Information
-Nat.Prime.dvd_of_dvd_pow
-Line 46
-#reduce Nat.dvd_gcd
-Information
-Nat.dvd_gcd
-Line 49
-#reduce Nat.Coprime
-Information
-fun m n => m.gcd n = 1
-Line 52
-#check' mul_right_inj'
-Information
-mul_right_inj' (ha : a ≠ 0) : a * b = a * c ↔ b = c
+-- GCDMonoid.gcd                        : α → α → α
+-- Nat.Prime.dvd_mul                    (pp : Nat.Prime p) : p ∣ m * n ↔ p ∣ m ∨ p ∣ n
+-- Nat.Prime.dvd_of_dvd_pow             (pp : Nat.Prime p) (h : p ∣ m ^ n) : p ∣ m
+-- Nat.dvd_gcd                          : k ∣ m → k ∣ n → k ∣ m.gcd n
+-- Nat.Coprime                          (m n : ℕ) : Prop
+-- mul_right_inj'                       (ha : a ≠ 0) : a * b = a * c ↔ b = c
+-- Nat.prime_def_lt :                   Nat.Prime p ↔ 2 ≤ p ∧ ∀ m < p, m ∣ p → m = 1
+-- Nat.Prime.eq_one_or_self_of_dvd      (pp : Nat.Prime p) (m : ℕ) (hm : m ∣ p) : m = 1 ∨ m = p
+--
+--
+-- factorization
+--
+-- Nat.factorization_mul (ha : a ≠ 0) (hb : b ≠ 0) : (a * b).factorization = a.factorization + b.factorization
+-- Nat.factorization_pow (n k : ℕ) : (n ^ k).factorization = k • n.factorization
+-- Nat.Prime.factorization (hp : Nat.Prime p) : p.factorization = fun₀ | p => 1
+-- Nat.prod_primeFactorsList : n ≠ 0 → n.primeFactorsList.prod = n
+-- Nat.primeFactorsList_unique (h₁ : l.prod = n) (h₂ : ∀ p ∈ l, Nat.Prime p) : l.Perm n.primeFactorsList
 /-
 
 invFun (f : α → β) : β → α
