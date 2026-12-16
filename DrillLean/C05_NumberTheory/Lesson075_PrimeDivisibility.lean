@@ -17,21 +17,28 @@ namespace DrillLean.C05_NumberTheory.Lesson075
 #check' Nat.prime_two
 #check' Nat.prime_three
 
+#check' pow_two
+
 
 -- mil
-example
-  (a b c : Nat)
-  (h : a * b = a * c)
-  (h' : a ≠ 0)
-  : b = c := by
-  -- apply? suggests the following:
-  --(mul_right_inj' h').mp h
-  have :
+
+theorem even_of_even_sqr
+  {m : ℕ} (h : 2 ∣ m ^ 2) : 2 ∣ m := by
+  rw [pow_two] at h
+  rw [Nat.prime_two.dvd_mul] at h
+  obtain ⟨h_l, h_r⟩ := h
+  apply Exists.intro h_l
+  exact h_r
+  rename_i h
+  exact h
+
 
 example {m n : ℕ} (coprime_mn : m.Coprime n) : m ^ 2 ≠ 2 * n ^ 2 := by
   intro sqr_eq
-  have : 2 ∣ m := by
-    sorry
+  have h2dmm : 2 ∣ m ^ 2 := by
+    apply Exists.intro (n * n)
+    nlinarith
+  have : 2 ∣ m := even_of_even_sqr h2dmm
   obtain ⟨k, meq⟩ := dvd_iff_exists_eq_mul_left.mp this
   have : 2 * (2 * k ^ 2) = 2 * n ^ 2 := by
     rw [← sqr_eq, meq]
@@ -45,7 +52,8 @@ example {m n : ℕ} (coprime_mn : m.Coprime n) : m ^ 2 ≠ 2 * n ^ 2 := by
   have : 2 ∣ 1 := by
     sorry
   norm_num at this
--- /mil
+
+--mil
 
 example
   {p a b : ℕ}
