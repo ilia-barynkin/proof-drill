@@ -16,12 +16,11 @@ namespace DrillLean.C05_NumberTheory.Lesson075
 #check' Nat.Prime.eq_one_or_self_of_dvd
 #check' Nat.prime_two
 #check' Nat.prime_three
-
 #check' pow_two
 
 
 -- mil
-
+#loogle _ % 0
 theorem even_of_even_sqr
   {m : ℕ} (h : 2 ∣ m ^ 2) : 2 ∣ m := by
   rw [pow_two] at h
@@ -31,7 +30,6 @@ theorem even_of_even_sqr
   exact h_r
   rename_i h
   exact h
-
 
 example {m n : ℕ} (coprime_mn : m.Coprime n) : m ^ 2 ≠ 2 * n ^ 2 := by
   intro sqr_eq
@@ -43,15 +41,42 @@ example {m n : ℕ} (coprime_mn : m.Coprime n) : m ^ 2 ≠ 2 * n ^ 2 := by
   have : 2 * (2 * k ^ 2) = 2 * n ^ 2 := by
     rw [← sqr_eq, meq]
     ring
-  have : 2 * k ^ 2 = n ^ 2 :=
-    sorry
+  have : 2 * k ^ 2 = n ^ 2 := by
+    simp at this
+    apply this
+
   have : 2 ∣ n := by
-    sorry
+    have h2dnn : 2 ∣ n ^ 2 := by
+      apply Exists.intro (k ^ 2)
+      exact this.symm
+    have := Nat.prime_two.dvd_of_dvd_pow h2dnn
+    exact this
+
   have : 2 ∣ m.gcd n := by
-    sorry
-  have : 2 ∣ 1 := by
-    sorry
-  norm_num at this
+    --rename_i h0 h1 h2
+    --exact @Nat.dvd_gcd 2 m n h0 this
+    unfold Nat.gcd
+    split
+    exact this
+    rename_i h0 h1 h2
+    rename_i h
+    clear * - h this
+    induction m, n using Nat.gcd.induction with
+    | H0 n =>
+      simp only [Nat.mod_zero]
+      simp only [Nat.gcd_zero_right]
+      exact this
+    | H1 m n hpos h' =>
+      have h''' := @Nat.dvd_gcd 2 n m this h
+      simp_all
+      have hiv := @Nat.dvd_gcd 2 m n h this
+      have hv := (@Nat.dvd_mod_iff 2 n m h).mpr this
+      specialize h' hv
+      have hvi := @Nat.dvd_gcd 2 (n % m) m hv h
+      exact hvi
+
+
+  sorry
 
 --mil
 
