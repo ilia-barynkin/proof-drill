@@ -140,14 +140,24 @@ open Set Function
 -- Classical.choose_spec        (h : ∃ x, p x) : p (Classical.choose h)
 --
 -- prime_divisibility
--- GCDMonoid.gcd                        : α → α → α
--- Nat.Prime.dvd_mul                    (pp : Nat.Prime p) : p ∣ m * n ↔ p ∣ m ∨ p ∣ n
--- Nat.Prime.dvd_of_dvd_pow             (pp : Nat.Prime p) (h : p ∣ m ^ n) : p ∣ m
--- Nat.dvd_gcd                          : k ∣ m → k ∣ n → k ∣ m.gcd n
--- Nat.Coprime                          (m n : ℕ) : Prop
--- mul_right_inj'                       (ha : a ≠ 0) : a * b = a * c ↔ b = c
--- Nat.prime_def_lt :                   Nat.Prime p ↔ 2 ≤ p ∧ ∀ m < p, m ∣ p → m = 1
--- Nat.Prime.eq_one_or_self_of_dvd      (pp : Nat.Prime p) (m : ℕ) (hm : m ∣ p) : m = 1 ∨ m = p
+--
+-- Nat.Coprime (m n : ℕ) : Prop, fun m n => m.gcd n = 1
+-- Nat.Prime.dvd_mul (pp : Nat.Prime p) : p ∣ m * n ↔ p ∣ m ∨ p ∣ n
+-- Nat.Prime.dvd_of_dvd_pow (pp : Nat.Prime p) (h : p ∣ m ^ n) : p ∣ m
+-- Nat.Prime.eq_one_or_self_of_dvd (pp : Nat.Prime p) (m : ℕ) (hm : m ∣ p) : m = 1 ∨ m = p
+-- Nat.Prime.two_le ∀ {p : ℕ}, Nat.Prime p → 2 ≤ p
+-- Nat.prime_def_lt : Nat.Prime p ↔ 2 ≤ p ∧ ∀ m < p, m ∣ p → m = 1
+-- Nat.prime_three : Nat.Prime 3
+-- Nat.prime_two : Nat.Prime 2
+-- Nat.add_one_ne_add_one_iff : a + 1 ≠ b + 1 ↔ a ≠ b
+-- Nat.dvd_gcd : k ∣ m → k ∣ n → k ∣ m.gcd n
+-- Nat.dvd_mod_iff (h : k ∣ n) : k ∣ m % n ↔ k ∣ m
+-- Nat.dvd_one : n ∣ 1 ↔ n = 1
+-- Nat.gcd (m n : ℕ) : ℕ
+-- Nat.gcd.induction (m n : ℕ) (H0 : ∀ (n : ℕ), P 0 n) (H1 : ∀ (m n : ℕ), 0 < m → P (n % m) m → P m n) : P m n
+-- Nat.gcd_zero_right (n : ℕ) : n.gcd 0 = n
+-- Nat.mod_zero (a : ℕ) : a % 0 = a
+-- Nat.one_ne_zero : 1 ≠ 0
 --
 --
 -- factorization
