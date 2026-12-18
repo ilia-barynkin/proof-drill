@@ -162,11 +162,15 @@ open Set Function
 --
 -- factorization
 --
+-- Nat.factorization (n : ℕ) : ℕ →₀ ℕ
 -- Nat.factorization_mul (ha : a ≠ 0) (hb : b ≠ 0) : (a * b).factorization = a.factorization + b.factorization
 -- Nat.factorization_pow (n k : ℕ) : (n ^ k).factorization = k • n.factorization
 -- Nat.Prime.factorization (hp : Nat.Prime p) : p.factorization = fun₀ | p => 1
 -- Nat.prod_primeFactorsList : n ≠ 0 → n.primeFactorsList.prod = n
 -- Nat.primeFactorsList_unique (h₁ : l.prod = n) (h₂ : ∀ p ∈ l, Nat.Prime p) : l.Perm n.primeFactorsList
+-- Nat.primeFactorsList : ℕ → List ℕ
+-- Nat.prime_of_mem_primeFactorsList {n p : ℕ} : p ∈ n.primeFactorsList → Nat.Prime p
+
 /-
 
 invFun (f : α → β) : β → α

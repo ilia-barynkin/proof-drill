@@ -34,51 +34,27 @@ namespace DrillLean.C05_NumberTheory.Lesson076
 -- a = p₁ ᵃ
 
 #check' Nat.factorization
--- При ha : a ≠ 0 и hb : b ≠ 0 заключение:
--- (a*b).factorization = a.factorization + b.factorization. Обе стороны — функции.
 #check' Nat.factorization_mul
--- Nat.factorization_pow n k утверждает
--- (n^k).factorization = k • n.factorization. Здесь • умножает каждый показатель на k.
 #check' Nat.factorization_pow
--- Из hp : p.Prime получается равенство p.factorization функции,
--- которая равна 1 в точке p и 0 во всех остальных точках.
 #check' Nat.Prime.factorization
--- Если n ≠ 0, произведение элементов списка n.primeFactorsList равно n.
--- Список содержит простые множители с повторениями.
+#check' Nat.primeFactorsList
 #check' Nat.prod_primeFactorsList
--- Даны список l с l.prod = n и простота каждого его элемента.
--- Заключение l.Perm n.primeFactorsList означает совпадение списков
--- с точностью до перестановки, включая число повторений каждого множителя.
-#check' Nat.primeFactorsList_unique
+#check' Nat.prime_of_mem_primeFactorsList
 
--- Нужно равенство показателей в одной точке p. rw заменяет функцию
--- (n^k).factorization на k • n.factorization по теореме о степени.
--- После применения к p остаётся равенство, следующее из определения
--- натурального скалярного умножения; rfl проверяет это вычислением.
-example (n k p : ℕ) : (n^k).factorization p = k*n.factorization p := by
-  rw [Nat.factorization_pow]; rfl
--- Дано hp : p.Prime; цель — показатель p в разложении p равен 1.
--- rw [hp.factorization] заменяет разложение функцией с единственной
--- ненулевой точкой p. simp вычисляет значение этой функции в её собственной точке.
-example {p : ℕ} (hp : p.Prime) : p.factorization p = 1 := by
-  rw [hp.factorization]; simp
--- Цель касается специального случая нуля. simp использует правило
--- о нулевой factorization и вычисляет значение нулевой функции в точке 2.
-example : (0 : ℕ).factorization 2 = 0 := by simp
+theorem factorization_mul' {m n : ℕ} (mnez : m ≠ 0) (nnez : n ≠ 0) (p : ℕ) :
+    (m * n).factorization p = m.factorization p + n.factorization p := by
+  rw [Nat.factorization_mul mnez nnez]
+  rfl
 
-/- 1. valuation_product
-Дано:
-  {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) (p : ℕ)
-Докажи:
-  (a*b).factorization p = a.factorization p + b.factorization p
+theorem factorization_pow' (n k p : ℕ) :
+    (n ^ k).factorization p = k * n.factorization p := by
+  rw [Nat.factorization_pow]
+  rfl
 
--/
--- Моё прочтение:
--- a = a₁^α₁ * a₂^α₂ * ... * aₙ^αₙ
--- b = b₁^β₁ * b₂^β₂ * ... * bₙ^βₙ
--- (a * b) = p₁^γ₁ * p₂^γ₂ * ... * pₙ^γₙ
--- ⊢ γₖ = αₖ + βₖ при pₖ = aₖ = bₖ = p
--- Здесь напиши theorem valuation_product с собственными параметрами и доказательством.
+theorem Nat.Prime.factorization' {p : ℕ} (prime_p : p.Prime) :
+    p.factorization p = 1 := by
+  rw [prime_p.factorization]
+  simp
 
 theorem valuation_product
   {a b : ℕ}
@@ -93,28 +69,48 @@ theorem valuation_product
   apply ha
   apply hb
 
+theorem prime_times_square
+  {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0):
+  (p*n^2).factorization p = 1+2*n.factorization p := by
+  rw [Nat.factorization_mul]
+  simp [@Nat.Prime.factorization' p hp]
+  exact Nat.Prime.ne_zero hp
+  intro h
+  rw [Nat.pow_eq_zero] at h
+  obtain ⟨h⟩  := h
+  contradiction
+
+
+theorem no_prime_square_ratio_contra:
+  ∃ (p m n : ℕ), (p.Prime) ∧ (n ≠ 0) ∧ m^2 = p*n^2 := by
+  apply Exists.intro 2
+  apply Exists.intro 2
+  apply Exists.intro 1
+  constructor
+  exact Nat.prime_two
+  constructor
+  exact one_ne_zero
+  sorry
 
 
 
-/- 2. prime_times_square
-Дано:
-  {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0)
-Докажи:
-  (p*n^2).factorization p = 1+2*n.factorization p
 
--/
--- Моё прочтение:
--- Здесь напиши theorem prime_times_square с собственными параметрами и доказательством.
+theorem no_prime_square_ratio
+  {p m n : ℕ} (hp : p.Prime) (hn : n ≠ 0) :
+  m^2 ≠ p*n^2 := by
+  intro h
+  apply congrArg p.factorization at h
+  have:= Nat.Prime.factoriz
 
-/- 3. no_prime_square_ratio
-Дано:
-  {p m n : ℕ} (hp : p.Prime) (hn : n ≠ 0)
-Докажи:
-  m^2 ≠ p*n^2
-Здесь взаимная простота уже не нужна.
--/
--- Моё прочтение:
--- Здесь напиши theorem no_prime_square_ratio с собственными параметрами и доказательством.
+
+
+
+
+
+
+
+
+
 
 /- 4. root_exponent_obstruction
 Дано:
