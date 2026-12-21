@@ -52,8 +52,6 @@ theorem prime_times_square
   obtain ⟨h⟩  := h
   contradiction
 
-#find Even <-> ¬Odd
-
 theorem no_prime_square_ratio
   {p m n : ℕ} (hp : p.Prime) (hn : n ≠ 0) :
   m^2 ≠ p*n^2 := by
@@ -75,17 +73,31 @@ theorem no_prime_square_ratio
   rw [hc] at h_even_not_odd
   contradiction
 
-
-/- 4. root_exponent_obstruction
-Дано:
+theorem root_exponent_obstruction
   {m n r k p : ℕ} (hn : n ≠ 0) (h : m^k = r*n^k)
-Докажи:
+:
+  --k=0 и r=0 входят в утверждение. - ?
   k ∣ r.factorization p
-Обобщение: k=0 и r=0 входят в утверждение.
--/
--- Моё прочтение:
--- Здесь напиши theorem root_exponent_obstruction с собственными параметрами и доказательством.
-
-/- Проверка по памяти: Вспомни условия factorization_mul. Почему n≠0 существенно в no_prime_square_ratio? -/
+:= by
+  rcases r with _ | r1
+  simp
+  apply congrArg (fun x => x.factorization p) at h
+  rw [factorization_mul', factorization_pow', factorization_pow'] at h
+  apply Exists.intro (m.factorization p - n.factorization p)
+  swap
+  by_contra! hc
+  have t: r1 < 0 := by
+    linarith
+  have nt := Nat.zero_le r1
+  contradiction
+  swap
+  by_contra! hc
+  rw [Nat.pow_eq_zero] at hc
+  obtain ⟨hcl, _⟩ := hc
+  contradiction
+  replace h : (r1 + 1).factorization p  = k * m.factorization p -  k * n.factorization p := by
+    omega
+  rw [Nat.mul_sub]
+  exact h
 
 end DrillLean.C05_NumberTheory.Lesson076
