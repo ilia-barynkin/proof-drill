@@ -69,8 +69,7 @@ noncomputable example (f : G →* H) (h : Function.Bijective f) : G ≃* H :=
   (f : G →* H) (x y z : G) : f (x * y * z) = f x * f y * f z
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem map_three с собственными параметрами и доказательством.
+
 
 /- 2. map_conjugate
 
@@ -78,8 +77,7 @@ noncomputable example (f : G →* H) (h : Function.Bijective f) : G ≃* H :=
   (f : G →* H) (x y : G) : f (x * y * x⁻¹) = f x * f y * (f x)⁻¹
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem map_conjugate с собственными параметрами и доказательством.
+
 
 /- 3. composite_inverse
 
@@ -87,8 +85,7 @@ noncomputable example (f : G →* H) (h : Function.Bijective f) : G ≃* H :=
   (f : G →* H) (g : H →* K) (x : G) : (g.comp f) x⁻¹ = (g (f x))⁻¹
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem composite_inverse с собственными параметрами и доказательством.
+
 
 /- 4. recover_by_iso
 
@@ -96,8 +93,7 @@ noncomputable example (f : G →* H) (h : Function.Bijective f) : G ≃* H :=
   (e : G ≃* H) (x y : G) (h : e x = e y) : x = y
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem recover_by_iso с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Назови дополнительное условие для x*y=y*x. Вспомни порядок композиции из урока 60; через два дня повтори map_conjugate без примеров.

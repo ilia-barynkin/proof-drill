@@ -83,8 +83,7 @@ example [FiniteDimensional K V] (φ : End K V) : aeval φ φ.charpoly = 0 := φ.
   (P Q : K[X]) (h : IsCoprime P Q) (φ : End K V) : ker (aeval φ P) ⊓ ker (aeval φ Q) = ⊥
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem coprime_kernel_intersection с собственными параметрами и доказательством.
+
 
 /- 2. coprime_kernel_sum
 
@@ -92,8 +91,7 @@ example [FiniteDimensional K V] (φ : End K V) : aeval φ φ.charpoly = 0 := φ.
   (P Q : K[X]) (h : IsCoprime P Q) (φ : End K V) : ker (aeval φ P) ⊔ ker (aeval φ Q) = ker (aeval φ (P*Q))
 Синтез. Разбей на два включения; общие промежуточные утверждения можно оформлять отдельными леммами.
 -/
--- Моё прочтение:
--- Здесь напиши theorem coprime_kernel_sum с собственными параметрами и доказательством.
+
 
 /- 3. eigenvector_equation
 
@@ -101,8 +99,7 @@ example [FiniteDimensional K V] (φ : End K V) : aeval φ φ.charpoly = 0 := φ.
   (φ : End K V) (a : K) (v : V) (h : v ∈ φ.eigenspace a) : φ v = a • v
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem eigenvector_equation с собственными параметрами и доказательством.
+
 
 /- 4. eigenvalue_root
 
@@ -110,8 +107,7 @@ example [FiniteDimensional K V] (φ : End K V) : aeval φ φ.charpoly = 0 := φ.
   [FiniteDimensional K V] (φ : End K V) (a : K) : φ.HasEigenvalue a ↔ (minpoly K φ).IsRoot a
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem eigenvalue_root с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Почему в Безу можно переставлять P и Q, но нельзя произвольно переставлять операторы? Через неделю повтори coprime_kernel_intersection, затем вернись к coprime_kernel_sum.

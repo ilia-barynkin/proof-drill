@@ -85,8 +85,7 @@ noncomputable example (f : R →+* S) : R ⧸ RingHom.ker f ≃+* f.range :=
   (f : R →+* S) (x y : R) : f ((x+y)^2) = (f x + f y)^2
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem map_square_sum с собственными параметрами и доказательством.
+
 
 /- 2. ideal_product_bound
 
@@ -94,8 +93,7 @@ noncomputable example (f : R →+* S) : R ⧸ RingHom.ker f ≃+* f.range :=
   (I J : Ideal R) : I*J ≤ I ⊓ J
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem ideal_product_bound с собственными параметрами и доказательством.
+
 
 /- 3. quotient_sum_zero
 
@@ -103,8 +101,7 @@ noncomputable example (f : R →+* S) : R ⧸ RingHom.ker f ≃+* f.range :=
   (I : Ideal R) (x y : R) (hx : x ∈ I) (hy : y ∈ I) : Ideal.Quotient.mk I (x+y) = 0
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem quotient_sum_zero с собственными параметрами и доказательством.
+
 
 /- 4. quotient_unit
 
@@ -112,8 +109,7 @@ noncomputable example (f : R →+* S) : R ⧸ RingHom.ker f ≃+* f.range :=
   (I : Ideal R) (u : Rˣ) : IsUnit (Ideal.Quotient.mk I (u : R))
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem quotient_unit с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Вспомни различие идеала и подкольца; проверь, когда 1∈I. Через три дня повтори quotient_sum_zero и №104.projection_kills.

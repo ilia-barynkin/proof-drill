@@ -217,8 +217,7 @@ theorem union_as_bounded_short
   ⋃₀ (insert s C) = s ∪ ⋃₀ C
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem union_insert_collection с собственными параметрами и доказательством.
+
 
 theorem union_insert_collection
   (C : Set (Set α)) (s : Set α) :

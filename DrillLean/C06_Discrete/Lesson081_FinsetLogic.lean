@@ -74,8 +74,7 @@ example : (({0,1} : Finset ℕ).image (fun _ => (0 : ℕ))).card = 1 := by decid
   r∩(s∪t) = (r∩s)∪(r∩t)
 Сначала через принадлежность; затем найди именованную лемму.
 -/
--- Моё прочтение:
--- Здесь напиши theorem finset_distribute с собственными параметрами и доказательством.
+
 
 /- 2. difference_twice
 Дано:
@@ -84,8 +83,7 @@ example : (({0,1} : Finset ℕ).image (fun _ => (0 : ℕ))).card = 1 := by decid
   (r \ s) \ t = r \ (s∪t)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem difference_twice с собственными параметрами и доказательством.
+
 
 /- 3. filter_twice
 Дано:
@@ -94,8 +92,7 @@ example : (({0,1} : Finset ℕ).image (fun _ => (0 : ℕ))).card = 1 := by decid
   (s.filter P).filter Q = s.filter (fun x => P x ∧ Q x)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem filter_twice с собственными параметрами и доказательством.
+
 
 /- 4. image_composition
 Дано:
@@ -104,8 +101,7 @@ example : (({0,1} : Finset ℕ).image (fun _ => (0 : ℕ))).card = 1 := by decid
   (s.image f).image g = s.image (g∘f)
 Повтори работу со свидетелями образа из C04_2_Functions.
 -/
--- Моё прочтение:
--- Здесь напиши theorem image_composition с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Какой тип имеет s:Finset α и что означает x∈s? Что исчезает при превращении списка в Finset? -/
 

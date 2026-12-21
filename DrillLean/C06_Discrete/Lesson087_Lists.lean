@@ -89,8 +89,7 @@ example {α β γ : Type*} (f : α→β) (g : β→γ) (as : List α) :
   app (app as bs) cs = app as (app bs cs)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem append_associative с собственными параметрами и доказательством.
+
 
 /- 2. map_append
 Дано:
@@ -99,8 +98,7 @@ example {α β γ : Type*} (f : α→β) (g : β→γ) (as : List α) :
   mmap f (app as bs) = app (mmap f as) (mmap f bs)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem map_append с собственными параметрами и доказательством.
+
 
 /- 3. reverse_append
 Дано:
@@ -109,8 +107,7 @@ example {α β γ : Type*} (f : α→β) (g : β→γ) (as : List α) :
   rev (as++bs) = rev bs++rev as
 Обрати внимание на порядок bs и as справа.
 -/
--- Моё прочтение:
--- Здесь напиши theorem reverse_append с собственными параметрами и доказательством.
+
 
 /- 4. reverse_involution
 Дано:
@@ -119,8 +116,7 @@ example {α β γ : Type*} (f : α→β) (g : β→γ) (as : List α) :
   rev (rev as) = as
 Синтез: используй reverse_append.
 -/
--- Моё прочтение:
--- Здесь напиши theorem reverse_involution с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Почему ++ не коммутативна? Воспроизведи №78 own_add_assoc и сравни форму индукции. -/
 

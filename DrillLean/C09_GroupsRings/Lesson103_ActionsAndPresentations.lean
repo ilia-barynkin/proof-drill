@@ -96,8 +96,7 @@ noncomputable example : G ≃* (MulAction.toPermHom G G).range :=
   (H : Subgroup G) : Nat.card H ∣ Nat.card G
 Восстанови из формулы индекса, не копируя пример.
 -/
--- Моё прочтение:
--- Здесь напиши theorem lagrange_divisibility с собственными параметрами и доказательством.
+
 
 /- 2. prime_power_subgroup
 
@@ -105,8 +104,7 @@ noncomputable example : G ≃* (MulAction.toPermHom G G).range :=
   [Finite G] (p n : ℕ) [Fact p.Prime] (h : p^n ∣ Nat.card G) : ∃ H : Subgroup G, Nat.card H = p^n
 Применение теоремы Силова; поясни роль Fact.
 -/
--- Моё прочтение:
--- Здесь напиши theorem prime_power_subgroup с собственными параметрами и доказательством.
+
 
 /- 3. action_cancel
 
@@ -114,8 +112,7 @@ noncomputable example : G ≃* (MulAction.toPermHom G G).range :=
   [MulAction G X] (g : G) (x : X) : g⁻¹ • (g • x) = x
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem action_cancel с собственными параметрами и доказательством.
+
 
 /- 4. lift_letter
 
@@ -123,8 +120,7 @@ noncomputable example : G ≃* (MulAction.toPermHom G G).range :=
   (f : S → G) (s : S) : FreeGroup.lift f (FreeGroup.of s) = f s
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem lift_letter с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 По памяти перечисли данные действия и условия спуска из PresentedGroup. Через неделю повтори action_cancel и №101.map_conjugate.

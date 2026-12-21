@@ -78,8 +78,7 @@ example (E F : Submodule K V) (h : IsCompl E F) : E ⊔ F = ⊤ := h.sup_eq_top
   (s t : Set V) (h : s ⊆ t) : Submodule.span K s ≤ Submodule.span K t
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem span_monotone с собственными параметрами и доказательством.
+
 
 /- 2. span_union
 
@@ -87,8 +86,7 @@ example (E F : Submodule K V) (h : IsCompl E F) : E ⊔ F = ⊤ := h.sup_eq_top
   (s t : Set V) : Submodule.span K (s ∪ t) = Submodule.span K s ⊔ Submodule.span K t
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem span_union с собственными параметрами и доказательством.
+
 
 /- 3. sum_decomposition
 
@@ -96,8 +94,7 @@ example (E F : Submodule K V) (h : IsCompl E F) : E ⊔ F = ⊤ := h.sup_eq_top
   (E F : Submodule K V) (x : V) (hx : x ∈ E ⊔ F) : ∃ e ∈ E, ∃ f ∈ F, x = e+f
 Сначала можно применить mem_sup; затем восстанови доказательство по span_induction как отдельное чтение.
 -/
--- Моё прочтение:
--- Здесь напиши theorem sum_decomposition с собственными параметрами и доказательством.
+
 
 /- 4. complement_intersection
 
@@ -105,8 +102,7 @@ example (E F : Submodule K V) (h : IsCompl E F) : E ⊔ F = ⊤ := h.sup_eq_top
   (E F : Submodule K V) (h : IsCompl E F) (x : V) (he : x ∈ E) (hf : x ∈ F) : x = 0
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem complement_intersection с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Назови четыре случая span_induction. Через три дня повтори sum_decomposition; объясни, почему три прямые на плоскости могут попарно пересекаться только в 0 и не давать прямую сумму.

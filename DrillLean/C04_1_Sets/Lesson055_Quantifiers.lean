@@ -213,8 +213,7 @@ example (a : α) : a ∈ ({a} : Set α) := by
   ∀ x ∈ s, P x
 Повторение применения включения.
 -/
--- Моё прочтение:
--- Здесь напиши theorem restrict_forall с собственными параметрами и доказательством.
+
 
 theorem restrict_forall
   (s t: Set α)
@@ -234,8 +233,7 @@ theorem restrict_forall
   ∃ x ∈ t, P x
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem move_witness с собственными параметрами и доказательством.
+
 
 theorem move_witness
   (s t : Set α)
@@ -258,8 +256,7 @@ theorem move_witness
   ({a} : Set α) ⊆ s ↔ a ∈ s
 После доказательства по определению найди короткую запись через опорную лемму.
 -/
--- Моё прочтение:
--- Здесь напиши theorem singleton_test с собственными параметрами и доказательством.
+
 -- здесь опять пришлось зарываться в apply,, потому что я в душе не ебу, как из твоих подсказок надо было до этого дойти
 
   theorem singleton_test
@@ -286,8 +283,7 @@ theorem move_witness
 Докажи:
   (s ∪ t).Nonempty ↔ s.Nonempty ∨ t.Nonempty
 
--- Моё прочтение:
--- Здесь напиши theorem union_has_witness с собственными параметрами и доказательством.
+
 -/
 theorem union_has_withess
   (s t : Set α) :

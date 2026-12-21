@@ -276,8 +276,7 @@ theorem primes_mod_4_eq_3_infinite : ∀ n, ∃ p > n, Nat.Prime p ∧ p % 4 = 3
   n%2=1
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem three_mod_four_is_odd с собственными параметрами и доказательством.
+
 
 /- 2. smaller_special_factor
 Дано:
@@ -286,8 +285,7 @@ theorem primes_mod_4_eq_3_infinite : ∀ n, ∃ p > n, Nat.Prime p ∧ p % 4 = 3
   ∃ p : ℕ, p.Prime ∧ p ∣ n ∧ p<n ∧ p%4=3
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem smaller_special_factor с собственными параметрами и доказательством.
+
 
 /- 3. special_prime_after_gap
 Дано:
@@ -296,8 +294,7 @@ theorem primes_mod_4_eq_3_infinite : ∀ n, ∃ p > n, Nat.Prime p ∧ p % 4 = 3
   ∃ p : ℕ, n+gap<p ∧ p.Prime ∧ p%4=3
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem special_prime_after_gap с собственными параметрами и доказательством.
+
 
 /- 4. special_prime_outside
 Дано:
@@ -306,8 +303,7 @@ theorem primes_mod_4_eq_3_infinite : ∀ n, ∃ p > n, Nat.Prime p ∧ p % 4 = 3
   ∃ p : ℕ, p.Prime ∧ p%4=3 ∧ p∉s
 Синтез: повтори №79 escape_finset с дополнительным свойством.
 -/
--- Моё прочтение:
--- Здесь напиши theorem special_prime_outside с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Зачем удаляется 3 из произведения? Почему один из двух множителей обязан иметь остаток 3? -/
 

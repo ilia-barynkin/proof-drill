@@ -83,8 +83,7 @@ example {ι : Type*} (A : ι → Type*) [∀ i, AddCommGroup (A i)] [∀ i, Modu
   (f : U →ₗ[K] V) (g : U →ₗ[K] W) : (LinearMap.fst K V W).comp (f.prod g) = f
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem first_projection с собственными параметрами и доказательством.
+
 
 /- 2. second_inclusion
 
@@ -92,8 +91,7 @@ example {ι : Type*} (A : ι → Type*) [∀ i, AddCommGroup (A i)] [∀ i, Modu
   (f : V →ₗ[K] U) (g : W →ₗ[K] U) : (f.coprod g).comp (LinearMap.inr K V W) = g
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem second_inclusion с собственными параметрами и доказательством.
+
 
 /- 3. pair_reconstruct
 
@@ -101,8 +99,7 @@ example {ι : Type*} (A : ι → Type*) [∀ i, AddCommGroup (A i)] [∀ i, Modu
   (v : V) (w : W) : LinearMap.inl K V W v + LinearMap.inr K V W w = (v,w)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem pair_reconstruct с собственными параметрами и доказательством.
+
 
 /- 4. finite_sum_product
 
@@ -110,8 +107,7 @@ example {ι : Type*} (A : ι → Type*) [∀ i, AddCommGroup (A i)] [∀ i, Modu
   {ι : Type*} [DecidableEq ι] [Fintype ι] (A : ι → Type*) [∀ i, AddCommGroup (A i)] [∀ i, Module K (A i)] : Nonempty ((⨁ i, A i) ≃ₗ[K] (Π i, A i))
 Применение универсального изоморфизма; объясни, где используется конечность.
 -/
--- Моё прочтение:
--- Здесь напиши theorem finite_sum_product с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Нарисуй типы prod и coprod без справочника. Через четыре дня повтори pair_reconstruct; придумай элемент бесконечного произведения с бесконечным носителем.

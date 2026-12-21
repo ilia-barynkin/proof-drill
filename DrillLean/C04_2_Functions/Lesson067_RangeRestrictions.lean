@@ -120,8 +120,7 @@ theorem range_full_iff_short
   range (g ∘ f) = g '' range f
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem range_composite с собственными параметрами и доказательством.
+
 
 theorem range_composite
   (f : α -> β)

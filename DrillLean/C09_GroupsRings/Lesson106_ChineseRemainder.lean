@@ -84,8 +84,7 @@ noncomputable example [Fintype ι] (I : ι → Ideal R)
   (I : ι → Ideal R) : Function.Injective (residues I)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem residues_injective с собственными параметрами и доказательством.
+
 
 /- 2. coprime_spans
 
@@ -93,8 +92,7 @@ noncomputable example [Fintype ι] (I : ι → Ideal R)
   (I J : Ideal R) (h : IsCoprime I J) : I ⊔ J = ⊤
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem coprime_spans с собственными параметрами и доказательством.
+
 
 /- 3. crt_has_preimage
 
@@ -102,8 +100,7 @@ noncomputable example [Fintype ι] (I : ι → Ideal R)
   [Fintype ι] (I : ι → Ideal R) (h : ∀ i j, i ≠ j → IsCoprime (I i) (I j)) (y : Π i, R ⧸ I i) : ∃ x, Ideal.quotientInfRingEquivPiQuotient I h x = y
 Применение готовой КТО; не утверждение, что её общая сюръективность здесь доказана заново.
 -/
--- Моё прочтение:
--- Здесь напиши theorem crt_has_preimage с собственными параметрами и доказательством.
+
 
 /- 4. integer_crt
 
@@ -111,8 +108,7 @@ noncomputable example [Fintype ι] (I : ι → Ideal R)
   [Fintype ι] (a : ι → ℕ) (h : ∀ i j, i ≠ j → (a i).Coprime (a j)) : Nonempty (ZMod (∏ i, a i) ≃+* Π i, ZMod (a i))
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem integer_crt с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Объясни, почему нулевые координаты означают принадлежность пересечению. Через неделю восстанови residues_injective; назови оба условия сюръективности.

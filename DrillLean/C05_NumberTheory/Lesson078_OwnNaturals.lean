@@ -99,8 +99,7 @@ example : ∀ n : U, U.add U.zero n = n
   U.add (U.add a b) c = U.add a (U.add b c)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem own_add_assoc с собственными параметрами и доказательством.
+
 
 /- 2. own_zero_mul
 Дано:
@@ -109,8 +108,7 @@ example : ∀ n : U, U.add U.zero n = n
   U.mul U.zero n = U.zero
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem own_zero_mul с собственными параметрами и доказательством.
+
 
 /- 3. own_mul_add
 Дано:
@@ -119,8 +117,7 @@ example : ∀ n : U, U.add U.zero n = n
   U.mul a (U.add b c) = U.add (U.mul a b) (U.mul a c)
 Можно использовать own_add_assoc.
 -/
--- Моё прочтение:
--- Здесь напиши theorem own_mul_add с собственными параметрами и доказательством.
+
 
 /- 4. own_mul_comm
 Дано:
@@ -129,8 +126,7 @@ example : ∀ n : U, U.add U.zero n = n
   U.mul a b = U.mul b a
 Синтез. При необходимости сформулируй и докажи локальную лемму для succ слева.
 -/
--- Моё прочтение:
--- Здесь напиши theorem own_mul_comm с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Какой аргумент уменьшается в add? Воспроизведи own_add_assoc без просмотра. -/
 

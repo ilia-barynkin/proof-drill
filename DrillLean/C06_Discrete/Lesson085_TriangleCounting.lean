@@ -90,8 +90,7 @@ example (j k : ℕ) (h : j≠k) : Disjoint (row j) (row k) := by
   (Finset.range n ∪ (Finset.range n).image (fun i => m+i)).card = 2*n
 Повторение: инъективность сдвига и непересекаемость.
 -/
--- Моё прочтение:
--- Здесь напиши theorem translated_intervals с собственными параметрами и доказательством.
+
 
 /- 2. triangle_rows
 Дано:
@@ -100,8 +99,7 @@ example (j k : ℕ) (h : j≠k) : Disjoint (row j) (row k) := by
   triangle n = (Finset.range (n+1)).biUnion row
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem triangle_rows с собственными параметрами и доказательством.
+
 
 /- 3. triangle_card
 Дано:
@@ -110,8 +108,7 @@ example (j k : ℕ) (h : j≠k) : Disjoint (row j) (row k) := by
   (triangle n).card = (n+1)*n/2
 Синтез: слои и сумма. Можно использовать triangle_rows.
 -/
--- Моё прочтение:
--- Здесь напиши theorem triangle_card с собственными параметрами и доказательством.
+
 
 /- 4. weak_triangle_card
 Дано:
@@ -120,8 +117,7 @@ example (j k : ℕ) (h : j≠k) : Disjoint (row j) (row k) := by
   (weakTriangle n).card = (triangle n).card
 Построй биекцию точек; сравни границы i≤j<n и i<j≤n.
 -/
--- Моё прочтение:
--- Здесь напиши theorem weak_triangle_card с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Где нужны инъективность и непересекаемость? Проверь формулу на n=0; что считается при n=1? -/
 

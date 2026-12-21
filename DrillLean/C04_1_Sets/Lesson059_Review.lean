@@ -169,8 +169,7 @@ theorem diff_is_whole_iff
   (⋃ i, A i) ⊆ s ↔ ∀ i, A i ⊆ s
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem union_cover_iff с собственными параметрами и доказательством.
+
 
 theorem finite_prefixes_cover_naturals :
   (⋃ n : ℕ, {k : ℕ | k ≤ n}) = univ := by

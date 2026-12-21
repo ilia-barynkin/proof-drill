@@ -173,8 +173,7 @@ end PropForm
   t.depth ≤ t.size
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem tree_depth_bound с собственными параметрами и доказательством.
+
 
 /- 2. tree_flip_size
 Дано:
@@ -183,8 +182,7 @@ end PropForm
   (BinTree.flip t).size=t.size
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem tree_flip_size с собственными параметрами и доказательством.
+
 
 /- 3. substitution_absent
 Дано:
@@ -193,8 +191,7 @@ end PropForm
   A.subst n C = A
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem substitution_absent с собственными параметрами и доказательством.
+
 
 /- 4. substitution_semantics
 Дано:
@@ -203,8 +200,7 @@ end PropForm
   (A.subst n C).eval v = A.eval (fun m => if m=n then C.eval v else v m)
 Итог: связываем операцию над синтаксисом с изменением оценки.
 -/
--- Моё прочтение:
--- Здесь напиши theorem substitution_semantics с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Почему число гипотез зависит от конструктора? Чем Bool отличается от Prop? Воспроизведи №86 coprime_pair. -/
 

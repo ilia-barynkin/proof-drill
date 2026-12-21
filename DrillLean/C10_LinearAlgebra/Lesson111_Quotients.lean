@@ -77,8 +77,7 @@ noncomputable example (f : V →ₗ[K] W) : (V ⧸ f.ker) ≃ₗ[K] f.range := f
   (f : V →ₗ[K] W) (E : Submodule K V) (F : Submodule K W) : E.map f ≤ F ↔ E ≤ F.comap f
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem map_comap_adjunction с собственными параметрами и доказательством.
+
 
 /- 2. injective_kernel
 
@@ -86,8 +85,7 @@ noncomputable example (f : V →ₗ[K] W) : (V ⧸ f.ker) ≃ₗ[K] f.range := f
   (f : V →ₗ[K] W) (h : f.ker = ⊥) : Function.Injective f
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem injective_kernel с собственными параметрами и доказательством.
+
 
 /- 3. quotient_map_comap
 
@@ -95,8 +93,7 @@ noncomputable example (f : V →ₗ[K] W) : (V ⧸ f.ker) ≃ₗ[K] f.range := f
   (E : Submodule K V) (F : Submodule K (V ⧸ E)) : (F.comap E.mkQ).map E.mkQ = F
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem quotient_map_comap с собственными параметрами и доказательством.
+
 
 /- 4. quotient_comap_map
 
@@ -104,8 +101,7 @@ noncomputable example (f : V →ₗ[K] W) : (V ⧸ f.ker) ≃ₗ[K] f.range := f
   (E F : Submodule K V) (h : E ≤ F) : (F.map E.mkQ).comap E.mkQ = F
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem quotient_comap_map с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 По памяти сформулируй условие liftQ. Через неделю повтори обе стороны соответствия и сравни №106.residues_injective с injective_kernel.

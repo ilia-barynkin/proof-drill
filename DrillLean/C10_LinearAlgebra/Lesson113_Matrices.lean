@@ -88,8 +88,7 @@ example {n : ℕ} (v : Fin n → ℝ) : Matrix.vandermonde v = Matrix.of (fun i 
    : (!![1,2;0,1] : Matrix (Fin 2) (Fin 2) ℤ) * !![1,0;3,1] = !![7,2;3,1]
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem matrix_product с собственными параметрами и доказательством.
+
 
 /- 2. matrix_vector
 
@@ -97,8 +96,7 @@ example {n : ℕ} (v : Fin n → ℝ) : Matrix.vandermonde v = Matrix.of (fun i 
    : (!![2,0;0,3] : Matrix (Fin 2) (Fin 2) ℤ) *ᵥ ![4,5] = ![8,15]
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem matrix_vector с собственными параметрами и доказательством.
+
 
 /- 3. transpose_twice
 
@@ -106,8 +104,7 @@ example {n : ℕ} (v : Fin n → ℝ) : Matrix.vandermonde v = Matrix.of (fun i 
   (A : Matrix (Fin 2) (Fin 3) ℚ) : Aᵀᵀ = A
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem transpose_twice с собственными параметрами и доказательством.
+
 
 /- 4. inverse_check
 
@@ -115,8 +112,7 @@ example {n : ℕ} (v : Fin n → ℝ) : Matrix.vandermonde v = Matrix.of (fun i 
    : (!![1,2;3,4] : Matrix (Fin 2) (Fin 2) ℝ)⁻¹ * !![1,2;3,4] = 1
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem inverse_check с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Сравни типы Matrix (Fin 2) (Fin 2) ℤ и Fin 2→Fin 2→ℤ: где изменится экземпляр умножения? Через три дня повтори inverse_check с объяснением det≠0.

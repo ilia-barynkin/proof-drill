@@ -97,8 +97,7 @@ theorem chosenInverse_spec
   LeftInverse (chosenInverse f) f
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem chosen_is_left с собственными параметрами и доказательством.
+
 
 ----
 
@@ -132,8 +131,7 @@ theorem chosen_is_left
   RightInverse (chosenInverse f) f
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem chosen_is_right с собственными параметрами и доказательством.
+
 
 theorem chosen_is_right
   [Inhabited α]
@@ -167,8 +165,7 @@ theorem chosen_is_right
 
 Используй №1 и результат предыдущего урока.
 -/
--- Моё прочтение:
--- Здесь напиши theorem left_exactly_when_injective с собственными параметрами и доказательством.
+
 
 #check' chosen_is_left
 
@@ -208,8 +205,7 @@ theorem right_exactly_when_surjective
   exact h.surjective
 
 
--- Моё прочтение:
--- Здесь напиши theorem right_exactly_when_surjective с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти (закрой опорные имена и примеры).
 1. Как различаются типы choose h и choose_spec h?

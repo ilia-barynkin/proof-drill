@@ -93,8 +93,7 @@ example : (Finset.range 4).fold (fun x y : ℕ => x+y) 0 (fun i => i^2) = 14 := 
   (∏ x∈s, f x) ≠ 0
 Докажи через Finset.induction_on.
 -/
--- Моё прочтение:
--- Здесь напиши theorem nonzero_product с собственными параметрами и доказательством.
+
 
 /- 2. minimum_is_lower
 Дано:
@@ -103,8 +102,7 @@ example : (Finset.range 4).fold (fun x y : ℕ => x+y) 0 (fun i => i^2) = 14 := 
   s.min' h ≤ x
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem minimum_is_lower с собственными параметрами и доказательством.
+
 
 /- 3. union_witness
 Дано:
@@ -113,8 +111,7 @@ example : (Finset.range 4).fold (fun x y : ℕ => x+y) 0 (fun i => i^2) = 14 := 
   y∈s.biUnion f ↔ ∃ x∈s, y∈f x
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem union_witness с собственными параметрами и доказательством.
+
 
 /- 4. finite_bound
 Дано:
@@ -123,8 +120,7 @@ example : (Finset.range 4).fold (fun x y : ℕ => x+y) 0 (fun i => i^2) = 14 := 
   ∃ n : ℕ, ∀ x∈s, x<n
 Синтез: переход от конечности к численной границе; повторение №79.
 -/
--- Моё прочтение:
--- Здесь напиши theorem finite_bound с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Почему нужен ha:a∉s в шаге insert? Что можно выбрать из пустого набора? -/
 

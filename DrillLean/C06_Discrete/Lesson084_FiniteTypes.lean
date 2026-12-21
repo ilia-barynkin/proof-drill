@@ -77,8 +77,7 @@ example {I : Type*} [Fintype I] (γ : I→Type*) [∀ i, Fintype (γ i)] :
   Fintype.card ((α⊕β)×γ) = (Fintype.card α+Fintype.card β)*Fintype.card γ
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem sum_times_product с собственными параметрами и доказательством.
+
 
 /- 2. word_count
 Дано:
@@ -87,8 +86,7 @@ example {I : Type*} [Fintype I] (γ : I→Type*) [∀ i, Fintype (γ i)] :
   Fintype.card (Fin n→Fin k) = k^n
 Длина n, алфавит из k символов; не добавляй k>0.
 -/
--- Моё прочтение:
--- Здесь напиши theorem word_count с собственными параметрами и доказательством.
+
 
 /- 3. dependent_choices
 Дано:
@@ -97,8 +95,7 @@ example {I : Type*} [Fintype I] (γ : I→Type*) [∀ i, Fintype (γ i)] :
   Fintype.card ((i : I)→γ i) = ∏ i, Fintype.card (γ i)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem dependent_choices с собственными параметрами и доказательством.
+
 
 /- 4. count_by_equivalence
 Дано:
@@ -107,8 +104,7 @@ example {I : Type*} [Fintype I] (γ : I→Type*) [∀ i, Fintype (γ i)] :
   Fintype.card α = Fintype.card β
 Сформулируй своими словами, какие четыре поля нужны для Equiv.
 -/
--- Моё прочтение:
--- Здесь напиши theorem count_by_equivalence с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Сколько функций из пустого типа в пустой? Вспомни условия card_image: без инъективности мощность может упасть. -/
 

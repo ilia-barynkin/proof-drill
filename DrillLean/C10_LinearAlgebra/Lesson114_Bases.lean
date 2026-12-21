@@ -86,8 +86,7 @@ example [Finite ι] (v : ι → K) (i : ι) : (Pi.basisFun K ι).repr v i = v i 
   (B : Basis ι K V) (f g : V →ₗ[K] W) (h : ∀ i, f (B i) = g (B i)) : f = g
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem basis_determines_map с собственными параметрами и доказательством.
+
 
 /- 2. reconstruct_finite
 
@@ -95,8 +94,7 @@ example [Finite ι] (v : ι → K) (i : ι) : (Pi.basisFun K ι).repr v i = v i 
   [Fintype ι] (B : Basis ι K V) (v : V) : ∑ i, B.repr v i • B i = v
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem reconstruct_finite с собственными параметрами и доказательством.
+
 
 /- 3. coordinate_action
 
@@ -104,8 +102,7 @@ example [Finite ι] (v : ι → K) (i : ι) : (Pi.basisFun K ι).repr v i = v i 
   [Fintype ι] {κ : Type*} [Fintype κ] [DecidableEq κ] (B : Basis ι K V) (C : Basis κ K W) (f : V →ₗ[K] W) (v : V) : (toMatrix B C f) *ᵥ (B.repr v) = C.repr (f v)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem coordinate_action с собственными параметрами и доказательством.
+
 
 /- 4. det_basis_independent
 
@@ -113,8 +110,7 @@ example [Finite ι] (v : ι → K) (i : ι) : (Pi.basisFun K ι).repr v i = v i 
   [Fintype ι] (B C : Basis ι K V) (f : End K V) : (toMatrix B B f).det = (toMatrix C C f).det
 Синтез. Разрешено ввести две матрицы перехода и доказать их взаимную обратимость.
 -/
--- Моё прочтение:
--- Здесь напиши theorem det_basis_independent с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 По памяти укажи порядок базисов в toMatrix. Через неделю повтори coordinate_action и затем det_basis_independent, не подглядывая в промежуточные равенства.

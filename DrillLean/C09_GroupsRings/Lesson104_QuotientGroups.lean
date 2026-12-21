@@ -80,8 +80,7 @@ example (N M : Subgroup G) [N.Normal] [M.Normal] (h : N = M) : G ⧸ N ≃* G �
   [Finite G] (N M : Subgroup G) (h : Nat.card G = Nat.card N * Nat.card M) : Nat.card (G ⧸ N) = Nat.card M
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem quotient_card с собственными параметрами и доказательством.
+
 
 /- 2. projection_kills
 
@@ -89,8 +88,7 @@ example (N M : Subgroup G) [N.Normal] [M.Normal] (h : N = M) : G ⧸ N ≃* G �
   (N : Subgroup G) [N.Normal] (x : G) (hx : x ∈ N) : QuotientGroup.mk' N x = 1
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem projection_kills с собственными параметрами и доказательством.
+
 
 /- 3. pair_injective
 
@@ -98,8 +96,7 @@ example (N M : Subgroup G) [N.Normal] [M.Normal] (h : N = M) : G ⧸ N ≃* G �
   (N M : Subgroup G) [N.Normal] [M.Normal] (h : N ⊓ M = ⊥) : Function.Injective ((QuotientGroup.mk' N).prod (QuotientGroup.mk' M))
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem pair_injective с собственными параметрами и доказательством.
+
 
 /- 4. iso_from_bijective
 
@@ -107,8 +104,7 @@ example (N M : Subgroup G) [N.Normal] [M.Normal] (h : N = M) : G ⧸ N ≃* G �
   (f : G →* H) (h : Function.Bijective f) : ∃ e : G ≃* H, ∀ x, e x = f x
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem iso_from_bijective с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Почему фактор-множество существует без нормальности, а факторгруппа — нет? Через неделю восстанови pair_injective и №102.map_mono.

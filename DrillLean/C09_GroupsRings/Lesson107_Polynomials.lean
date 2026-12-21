@@ -94,8 +94,7 @@ noncomputable def circle : MvPolynomial (Fin 2) ℝ :=
   (r : R) : Polynomial.IsRoot (X - C r) r
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem linear_root с собственными параметрами и доказательством.
+
 
 /- 2. double_root
 
@@ -103,8 +102,7 @@ noncomputable def circle : MvPolynomial (Fin 2) ℝ :=
   [IsDomain R] (r : R) : ((X - C r)^2).roots = 2 • {r}
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem double_root с собственными параметрами и доказательством.
+
 
 /- 3. degree_product
 
@@ -112,8 +110,7 @@ noncomputable def circle : MvPolynomial (Fin 2) ℝ :=
   [IsDomain R] (p q : R[X]) (hp : p ≠ 0) (hq : q ≠ 0) : (p*q).natDegree = p.natDegree + q.natDegree
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem degree_product с собственными параметрами и доказательством.
+
 
 /- 4. circle_point
 
@@ -121,8 +118,7 @@ noncomputable def circle : MvPolynomial (Fin 2) ℝ :=
    : MvPolynomial.eval ![0,1] circle = 0
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem circle_point с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Что меняется при переходе от eval к aeval? Через неделю повтори degree_product с полным списком условий; подготовь определение aeval для урока 112.

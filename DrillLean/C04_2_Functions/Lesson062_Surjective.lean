@@ -177,8 +177,7 @@ theorem composite_forces_outer
   ¬ Surjective (fun n : ℕ => n + 4)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem natural_shift_misses_zero с собственными параметрами и доказательством.
+
 
 theorem natural_shift_misses_zero : ¬ Surjective (fun n : ℕ => n + 4) := by
   intro h

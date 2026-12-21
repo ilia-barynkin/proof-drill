@@ -180,8 +180,7 @@ example (s : Set α) : s ⊆ s := by
   {n : ℕ | b ≤ n} ⊆ {n : ℕ | a ≤ n}
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem threshold_inclusion с собственными параметрами и доказательством.
+
 
 theorem threshold_inclusion
   (a b : ℕ)
@@ -201,8 +200,7 @@ theorem threshold_inclusion
   s ⊆ u
 Два доказательства: сначала через intro, затем через одну опорную лемму.
 -/
--- Моё прочтение:
--- Здесь напиши theorem subset_chain с собственными параметрами и доказательством.
+
 
 theorem subset_chain
   (s t u : Set α)
@@ -227,8 +225,7 @@ theorem subset_chain_mem
   s ∩ t ⊆ s
 После доказательства по принадлежности повтори через опорную лемму.
 -/
--- Моё прочтение:
--- Здесь напиши theorem inter_left с собственными параметрами и доказательством.
+
 theorem inter_left_membership
   (s t : Set α) :
   s ∩ t ⊆ s := by
@@ -253,8 +250,7 @@ theorem inter_left
   {x | P x} ⊆ {x | R x}
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem predicate_transport с собственными параметрами и доказательством.
+
 
 theorem predicate_transport
   (P Q R : α -> Prop)

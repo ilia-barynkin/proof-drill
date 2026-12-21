@@ -129,8 +129,7 @@ theorem injective_image_intersection_short
   f '' (({false} : Set Bool) ∩ {true}) ≠ (f '' {false}) ∩ (f '' {true})
 Запиши утверждение с let как показано или введи f отдельным def. Докажи неравенство множеств.
 -/
--- Моё прочтение:
--- Здесь напиши theorem intersection_counterexample с собственными параметрами и доказательством.
+
 
 #check' Bool.compl_singleton
 

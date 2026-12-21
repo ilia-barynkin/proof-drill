@@ -22,15 +22,9 @@ example (n : ℕ) : fac n = ∏ i ∈ Finset.range n, (i+1) := by
   | zero => simp [fac]
   | succ n ih => simp [fac, ih, Finset.prod_range_succ, mul_comm]
 
-/- 1. factorial_agrees
-Дано:
-  (n : ℕ)
-Докажи:
+theorem factorial_agrees
+  (n : ℕ) :
   fac n = Nat.factorial n
-
--/
--- Моё прочтение:
--- Здесь напиши theorem factorial_agrees с собственными параметрами и доказательством.
 
 /- 2. factorial_lower_bound
 Дано:
@@ -39,8 +33,7 @@ example (n : ℕ) : fac n = ∏ i ∈ Finset.range n, (i+1) := by
   2^(n-1) ≤ fac n
 Повторение: усечённое вычитание в ℕ.
 -/
--- Моё прочтение:
--- Здесь напиши theorem factorial_lower_bound с собственными параметрами и доказательством.
+
 
 /- 3. sum_naturals
 Дано:
@@ -49,8 +42,7 @@ example (n : ℕ) : fac n = ∏ i ∈ Finset.range n, (i+1) := by
   2*(∑ i ∈ Finset.range (n+1), i) = n*(n+1)
 Докажи индукцией; затем можешь оформить вариант с /2.
 -/
--- Моё прочтение:
--- Здесь напиши theorem sum_naturals с собственными параметрами и доказательством.
+
 
 /- 4. sum_squares
 Дано:
@@ -59,8 +51,7 @@ example (n : ℕ) : fac n = ∏ i ∈ Finset.range n, (i+1) := by
   6*(∑ i ∈ Finset.range (n+1), i^2) = n*(n+1)*(2*n+1)
 Синтез: индукция и полиномиальное тождество.
 -/
--- Моё прочтение:
--- Здесь напиши theorem sum_squares с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Назови новые слагаемое и множитель для range (n+1). Почему нельзя без условий сокращать /2? -/
 

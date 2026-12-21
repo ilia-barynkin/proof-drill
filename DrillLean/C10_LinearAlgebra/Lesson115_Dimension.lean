@@ -95,8 +95,7 @@ example [FiniteDimensional K V] : (finrank K V : Cardinal) = Module.rank K V := 
    : finrank ℚ (Fin 2 → ℚ) = 2
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem plane_dimension с собственными параметрами и доказательством.
+
 
 /- 2. subspace_bound
 
@@ -104,8 +103,7 @@ example [FiniteDimensional K V] : (finrank K V : Cardinal) = Module.rank K V := 
   [FiniteDimensional K V] (E : Submodule K V) : finrank K E ≤ finrank K V
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem subspace_bound с собственными параметрами и доказательством.
+
 
 /- 3. finite_basis_gives_dimension
 
@@ -113,8 +111,7 @@ example [FiniteDimensional K V] : (finrank K V : Cardinal) = Module.rank K V := 
   {ι : Type*} [Finite ι] (B : Basis ι K V) : FiniteDimensional K V
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem finite_basis_gives_dimension с собственными параметрами и доказательством.
+
 
 /- 4. intersection_nontrivial
 
@@ -122,8 +119,7 @@ example [FiniteDimensional K V] : (finrank K V : Cardinal) = Module.rank K V := 
   [FiniteDimensional K V] (E F : Submodule K V) (h : finrank K V < finrank K E + finrank K F) : Nontrivial (E ⊓ F : Submodule K V)
 Синтез. Проговори смысл Nontrivial для подпространства, прежде чем использовать числовое неравенство.
 -/
--- Моё прочтение:
--- Здесь напиши theorem intersection_nontrivial с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Назови два разных смысла finrank=0. Через неделю повтори intersection_nontrivial; через месяц начни с №110.sum_decomposition и восстанови весь путь до формулы размерностей.

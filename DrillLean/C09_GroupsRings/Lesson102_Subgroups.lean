@@ -76,8 +76,7 @@ example (x a b : G) : (x * a * x⁻¹) * (x * b * x⁻¹) = x * (a * b) * x⁻¹
   (f : G →* H) (S T : Subgroup H) (h : S ≤ T) : S.comap f ≤ T.comap f
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem comap_mono с собственными параметрами и доказательством.
+
 
 /- 2. map_mono
 
@@ -85,8 +84,7 @@ example (x a b : G) : (x * a * x⁻¹) * (x * b * x⁻¹) = x * (a * b) * x⁻¹
   (f : G →* H) (S T : Subgroup G) (h : S ≤ T) : S.map f ≤ T.map f
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem map_mono с собственными параметрами и доказательством.
+
 
 /- 3. map_composition
 
@@ -94,8 +92,7 @@ example (x a b : G) : (x * a * x⁻¹) * (x * b * x⁻¹) = x * (a * b) * x⁻¹
   (f : G →* H) (g : H →* K) (S : Subgroup G) : S.map (g.comp f) = (S.map f).map g
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem map_composition с собственными параметрами и доказательством.
+
 
 /- 4. conjugate_closed
 
@@ -103,8 +100,7 @@ example (x a b : G) : (x * a * x⁻¹) * (x * b * x⁻¹) = x * (a * b) * x⁻¹
   (x : G) (S : Subgroup G) (a b : G) (ha : ∃ h ∈ S, a = x*h*x⁻¹) (hb : ∃ h ∈ S, b = x*h*x⁻¹) : ∃ h ∈ S, a*b = x*h*x⁻¹
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem conjugate_closed с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Без файла объясни различие ⊔ и объединения. Через три дня восстанови map_composition и сравни с образом композиции из урока 64.

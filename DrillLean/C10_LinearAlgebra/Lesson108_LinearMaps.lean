@@ -81,8 +81,7 @@ example (a : K) : V →ₗ[K] V where
   (f : V →ₗ[K] W) (a b : K) (v w : V) : f (a • v + b • w) = a • f v + b • f w
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem map_linear_combination с собственными параметрами и доказательством.
+
 
 /- 2. composition_smul
 
@@ -90,8 +89,7 @@ example (a : K) : V →ₗ[K] V where
   (f : V →ₗ[K] W) (g : W →ₗ[K] U) (a : K) (v : V) : (g.comp f) (a • v) = a • g (f v)
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem composition_smul с собственными параметрами и доказательством.
+
 
 /- 3. sum_maps_apply
 
@@ -99,8 +97,7 @@ example (a : K) : V →ₗ[K] V where
   (f g : V →ₗ[K] W) (v : V) : (f+g) v = f v + g v
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem sum_maps_apply с собственными параметрами и доказательством.
+
 
 /- 4. linear_iso
 
@@ -108,8 +105,7 @@ example (a : K) : V →ₗ[K] V where
   (f : V →ₗ[K] W) (h : Function.Bijective f) : ∃ e : V ≃ₗ[K] W, ∀ v, e v = f v
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem linear_iso с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти.
 Без подсказок запиши тип композиции и два поля LinearMap. Через два дня повтори map_linear_combination и сравни с №101.map_three.

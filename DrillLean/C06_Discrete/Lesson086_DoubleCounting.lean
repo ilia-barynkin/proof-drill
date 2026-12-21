@@ -80,8 +80,7 @@ theorem consecutive_coprime (m : ℕ) : Nat.Coprime m (m+1) := by
   3*s.card ≤ t.card
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem three_to_one с собственными параметрами и доказательством.
+
 
 /- 2. crowded_half
 Дано:
@@ -90,8 +89,7 @@ theorem consecutive_coprime (m : ℕ) : Nat.Coprime m (m+1) := by
   ∃ t∈Finset.range n, 1<(A.filter (fun u => u/2=t)).card
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem crowded_half с собственными параметрами и доказательством.
+
 
 /- 3. same_half_neighbors
 Дано:
@@ -100,8 +98,7 @@ theorem consecutive_coprime (m : ℕ) : Nat.Coprime m (m+1) := by
   m=k+1 ∨ k=m+1
 Явно раскрой смысл деления на 2; omega разрешена.
 -/
--- Моё прочтение:
--- Здесь напиши theorem same_half_neighbors с собственными параметрами и доказательством.
+
 
 /- 4. coprime_pair
 Дано:
@@ -110,8 +107,7 @@ theorem consecutive_coprime (m : ℕ) : Nat.Coprime m (m+1) := by
   ∃ m∈A, ∃ k∈A, m≠k ∧ Nat.Coprime m k
 Синтез: можно использовать crowded_half и same_half_neighbors.
 -/
--- Моё прочтение:
--- Здесь напиши theorem coprime_pair с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Какие пары считает двойная сумма? Почему нужны разные m,k, если Coprime 1 1 тоже верно? -/
 

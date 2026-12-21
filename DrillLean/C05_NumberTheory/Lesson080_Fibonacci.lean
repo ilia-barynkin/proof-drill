@@ -123,8 +123,7 @@ example (n : ℕ) : n≠1 ↔ ∃ p : ℕ, p.Prime ∧ p∣n :=
   Nat.Coprime (fib n) (fib (n+1))
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem adjacent_coprime с собственными параметрами и доказательством.
+
 
 /- 2. accumulator_invariant
 Дано:
@@ -133,8 +132,7 @@ example (n : ℕ) : n≠1 ↔ ∃ p : ℕ, p.Prime ∧ p∣n :=
   fast.aux n (fib m) (fib (m+1)) = fib (n+m)
 Здесь generalizing m — цель упражнения.
 -/
--- Моё прочтение:
--- Здесь напиши theorem accumulator_invariant с собственными параметрами и доказательством.
+
 
 /- 3. fast_correct
 Дано:
@@ -143,8 +141,7 @@ example (n : ℕ) : n≠1 ↔ ∃ p : ℕ, p.Prime ∧ p∣n :=
   fast = fib
 Используй accumulator_invariant; равенство функций.
 -/
--- Моё прочтение:
--- Здесь напиши theorem fast_correct с собственными параметрами и доказательством.
+
 
 /- 4. fibonacci_square_identity
 Дано:
@@ -153,8 +150,7 @@ example (n : ℕ) : n≠1 ↔ ∃ p : ℕ, p.Prime ∧ p∣n :=
   (fib n)^2+(fib (n+1))^2 = fib (2*n+1)
 Синтез: примени подготовленное сложение индексов.
 -/
--- Моё прочтение:
--- Здесь напиши theorem fibonacci_square_identity с собственными параметрами и доказательством.
+
 
 /- Проверка по памяти: Почему фиксированного m в гипотезе недостаточно? Вспомни №76 root_exponent_obstruction и его условия. -/
 

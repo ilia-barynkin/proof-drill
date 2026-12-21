@@ -200,8 +200,7 @@ theorem diff_inside
   s \ u ⊆ s \ t
 
 -/
--- Моё прочтение:
--- Здесь напиши theorem subtract_larger с собственными параметрами и доказательством.
+
 
 theorem subtract_larger
   (s t u : Set α)
