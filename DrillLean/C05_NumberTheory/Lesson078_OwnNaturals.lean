@@ -5,129 +5,158 @@ open BigOperators Finset
 
 namespace DrillLean.C05_NumberTheory.Lesson078
 
-/-!
-Урок 78. Свои натуральные числа: определения и законы
+#check' Nat.succ_ne_zero
+#check' Nat.succ.inj
+#check' Nat.rec
 
-Цель: различать равенства, которые следуют вычислением определения,
-и равенства, для которых требуется индукция. Предпосылки: №77.
-
-inductive U вводит новый тип. Его конструкторы zero и succ описывают,
-как строить элементы: начать с zero и конечное число раз применить succ.
-Это отдельный тип, поэтому готовые арифметические правила для ℕ
-не становятся автоматически правилами для U.
-
-В определениях U.add и U.mul сопоставление с zero/succ выполняется
-по второму аргументу. Поэтому add n zero сразу вычисляется в n.
-Выражение add zero n при неизвестном n вычислить до конца нельзя:
-сначала нужно установить, каким конструктором построен n.
-Индукция даёт такое разбиение и дополнительное предположение для меньшего элемента.
-
-cases разбирает варианты построения объекта. induction также предоставляет
-гипотезу для рекурсивного аргумента. В ветви succ n имя n обозначает
-предшествующий элемент, а ih — уже доказанное утверждение о нём.
-Готовые теоремы ниже показывают, как получить законы сложения из определения.
-
-
-Источник: Mathematics in Lean. Разбор и рисунки: README.md; опорные леммы: Cheatsheet.md.
-В заданиях самостоятельно запиши сигнатуры theorem и доказательства.
--/
-
--- Для стандартных натуральных Nat.succ_ne_zero n доказывает n.succ ≠ 0:
--- разные конструкторы не дают один и тот же элемент. Это утверждение о ℕ.
-#check Nat.succ_ne_zero
--- Для ℕ из m.succ = n.succ получает m = n: конструктор succ сохраняет
--- достаточно информации для восстановления аргумента.
-#check Nat.succ.inj
--- Принцип рекурсии/индукции для ℕ принимает начальный результат
--- и шаг, строящий результат для n+1 из результата для n. Его motive задаёт
--- тип требуемого результата для каждого n; это не одна фиксированная арифметическая лемма.
-#check Nat.rec
-
--- Объявляем тип U. zero — готовый элемент U; succ — функция U → U.
--- Все дальнейшие операции определяются именно на этих элементах.
 inductive U where
   | zero : U
   | succ : U → U
 namespace U
--- Первый аргумент x сохраняется. При нулевом втором аргументе возвращается x;
--- при succ y вычисляется add x y, затем к результату применяется succ.
-def add : U → U → U
+@[simp] def add : U → U → U
   | x, zero => x
   | x, succ y => succ (add x y)
--- Умножение на zero возвращает zero. При succ y сначала вычисляется
--- mul x y, затем к нему прибавляется x с помощью уже определённой add.
-def mul : U → U → U
+@[simp] def mul : U → U → U
   | _, zero => zero
   | x, succ y => add (mul x y) x
--- Утверждение о нуле слева не является непосредственным правилом вычисления.
--- Индукция по n в базе даёт одинаковые выражения; в шаге simp раскрывает add
--- и использует ih, чтобы заменить add zero n на n под конструктором succ.
-theorem add_zero_left (n : U) : add zero n = n := by
+@[simp] theorem zero_add (n : U) : zero.add n = n := by
   induction n with
   | zero => rfl
   | succ n ih => simp [add, ih]
--- Здесь succ находится в первом аргументе, а add рекурсивна по второму.
--- Поэтому индукция идёт по n. В базе rfl вычисляет add при нуле справа;
--- в шаге раскрытие add оставляет то же равенство для n внутри succ, где подходит ih.
-theorem add_succ_left (m n : U) : add (succ m) n = succ (add m n) := by
+@[simp] theorem add_zero (n : U) : n.add zero = n := by
+  induction n
+  rw [add]
+  rfl
+@[simp] theorem succ_add (m n : U) : add m.succ n = succ (add m n) := by
   induction n with
   | zero => rfl
   | succ n ih => simp [add, ih]
--- Нужно переставить аргументы add. В базе левая сторона вычисляется в m,
--- а add_zero_left m утверждает add zero m = m; .symm меняет его направление.
--- В шаге правило add раскрывает succ справа, add_succ_left — succ слева,
--- а ih отождествляет оставшиеся внутренние суммы.
-theorem add_comm (m n : U) : add m n = add n m := by
+@[simp] theorem add_succ (m n : U) : add m n.succ = succ (m.add n) := by
   induction n with
-  | zero => exact (add_zero_left m).symm
-  | succ n ih => simp [add, add_succ_left, ih]
+  | zero => rfl
+  | succ n ih => simp [add]
+@[simp] theorem add_comm (m n : U) : add m n = add n m := by
+  induction n with
+  | zero => exact (zero_add m).symm
+  | succ n ih => simp [add, succ_add, ih]
 end U
--- Сопоставь рекурсивное доказательство с тактикой induction.
--- Требуется утверждение для каждого n : U; запись после него задаёт
--- доказательство отдельно для двух конструкторов. В ветви .zero обе стороны
--- вычисляются одинаково, поэтому подходит rfl. В ветви .succ n раскрывается
--- U.add, затем готовая U.add_zero_left n заменяет внутреннее сложение.
--- Этот пример использует уже доказанную теорему, а не вызывает себя рекурсивно.
-example : ∀ n : U, U.add U.zero n = n
-  | .zero => rfl
-  | .succ n => by simp [U.add, U.add_zero_left n]
 
-/- 1. own_add_assoc
-Дано:
-  (a b c : U)
-Докажи:
-  U.add (U.add a b) c = U.add a (U.add b c)
+@[simp] theorem own_add_right_comm (a b c : U) :
+    (a.add b).add c = (a.add c).add b := by
+  induction' a
+  induction' b
+  induction' c
+  simp
+  simp
+  simp
+  simp_all
 
--/
+@[simp] theorem own_add_assoc
+  (a b c : U) :
+  U.add (U.add a b) c = U.add a (U.add b c) := by
+  induction' a
+  induction' b
+  induction' c
+  simp
+  simp
+  simp
+  simp_all
+
+@[simp] theorem own_zero_mul
+  (n : U) :
+  U.mul U.zero n = U.zero := by
+  induction' n
+  simp
+  simp_all
+
+@[simp] theorem own_mul_zero
+  (n : U) :
+  U.mul n U.zero = U.zero := by
+  induction' n
+  simp
+  simp_all
+
+@[simp] theorem own_zero_succ_mul_right
+  (n : U) :
+  U.mul U.zero.succ n = n  := by
+  induction' n
+  simp
+  simp_all
+
+@[simp] theorem own_zero_succ_mul_left
+  (n : U) :
+  U.mul n U.zero.succ = n  := by
+  induction' n
+  simp
+  simp_all
+
+@[simp] theorem own_zero_succ_mul
+  (n : U) :
+  U.mul U.zero n.succ = U.zero := by
+  simp
+
+@[simp] theorem own_zero_mul_succ
+  (n : U) :
+  U.mul n.succ U.zero = U.zero := by
+  simp
+
+@[simp] theorem symm
+  (n m : U) :
+  n = m <-> m = n := by
+  constructor
+  intro h
+  rw [h]
+  intro h
+  rw [h]
+
+@[simp] theorem own_mul_succ (a b : U) :
+    a.mul b.succ = (a.mul b).add a := by
+  simp
+
+@[simp] theorem own_succ_mul (a b : U) :
+  a.succ.mul b = b.add (a.mul b) := by
+  induction' b
+  simp_all
+  rename_i b h
+  simp
+  rw [h, <-own_add_assoc]
+  simp
 
 
-/- 2. own_zero_mul
-Дано:
-  (n : U)
-Докажи:
-  U.mul U.zero n = U.zero
-
--/
+@[simp] theorem own_succ_mul_left (a b : U) :
+    a.succ.mul b = (a.mul b).add b := by
+  simp_all
 
 
-/- 3. own_mul_add
-Дано:
-  (a b c : U)
-Докажи:
-  U.mul a (U.add b c) = U.add (U.mul a b) (U.mul a c)
-Можно использовать own_add_assoc.
--/
+@[simp] theorem own_mul_comm
+  (a b : U) :
+  U.mul a b = U.mul b a := by
+  induction' a
+  induction' b
+  simp
+  simp
+  simp_all
 
 
-/- 4. own_mul_comm
-Дано:
-  (a b : U)
-Докажи:
-  U.mul a b = U.mul b a
-Синтез. При необходимости сформулируй и докажи локальную лемму для succ слева.
--/
+@[simp] theorem own_mul_add
+  (a b c : U) :
+  U.mul a (U.add b c) = U.add (U.mul a b) (U.mul a c) := by
+  induction' a
+  induction' b
+  induction' c
+  simp
+  simp
+  simp
+  rename_i a ih
+  rw [own_succ_mul, own_succ_mul, own_succ_mul]
+  set _0 := a.mul c
+  set _1 := a.mul b
+  rw [own_add_assoc, own_add_assoc]
+  rw [ih]
+  conv =>
+  pattern _1.add (c.add _0)
+  rw [<-own_add_assoc]
+  simp
 
-
-/- Проверка по памяти: Какой аргумент уменьшается в add? Воспроизведи own_add_assoc без просмотра. -/
 
 end DrillLean.C05_NumberTheory.Lesson078
