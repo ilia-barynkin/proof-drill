@@ -73,24 +73,35 @@ theorem factorial_lower_bound
       simp_all
     nlinarith
 
-/- 3. sum_naturals
-Дано:
-  (n : ℕ)
-Докажи:
-  2*(∑ i ∈ Finset.range (n+1), i) = n*(n+1)
-Докажи индукцией; затем можешь оформить вариант с /2.
--/
+#check' Finset.sum_range_succ
 
+theorem sum_naturals
+  (n : ℕ) :
+  2*(∑ i ∈ Finset.range (n+1), i) = n*(n+1) := by
+  induction n with
+  |zero => simp
+  |succ n ih =>
+    simp [Finset.sum_range_succ] at ih
+    simp [Finset.sum_range_succ]
+    set a := ∑ i ∈ range n, i + n
+    ring_nf
+    conv =>
+      pattern a * 2
+      rw [Nat.mul_comm]
+    rw [ih]
+    ring_nf
 
-/- 4. sum_squares
-Дано:
-  (n : ℕ)
-Докажи:
-  6*(∑ i ∈ Finset.range (n+1), i^2) = n*(n+1)*(2*n+1)
-Синтез: индукция и полиномиальное тождество.
--/
-
-
-/- Проверка по памяти: Назови новые слагаемое и множитель для range (n+1). Почему нельзя без условий сокращать /2? -/
+theorem sum_squares
+  (n : ℕ) :
+  6 * (∑ i ∈ Finset.range (n + 1), i ^ 2) = n * ( n + 1 ) * ( 2 * n + 1) := by
+  induction n with
+  |zero => simp
+  |succ n ih =>
+    simp [Finset.sum_range_succ] at *
+    set s := (∑ x ∈ range n, x ^ 2)
+    set c := s + n ^ 2
+    ring_nf at *
+    rw [ih]
+    ring_nf
 
 end DrillLean.C05_NumberTheory.Lesson077
