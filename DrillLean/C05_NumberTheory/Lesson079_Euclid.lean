@@ -34,22 +34,22 @@ Finset ℕ — тип конечных множеств натуральных �
 
 -- Чтобы доказать P n, достаточно для произвольного n построить P n
 -- при условии ∀ m < n, P m. Это условие становится гипотезой сильной индукции.
-#check Nat.strong_induction_on
+#check' Nat.strong_induction_on
 -- Для p : ℕ простота равносильна 2 ≤ p и утверждению, что любой
 -- делитель m < p равен 1. Все ограничения относятся к одному и тому же m.
-#check Nat.prime_def_lt
+#check' Nat.prime_def_lt
 -- Из 0 < m и m ≤ n получается m ∣ n.factorial.
 -- Теорема требует обе границы для m.
-#check Nat.dvd_factorial
+#check' Nat.dvd_factorial
 -- Из k ∣ m и k ∣ n получаем k ∣ m-n. Здесь разность натуральная;
 -- если вычитаемое больше, результат обрезается до нуля.
-#check Nat.dvd_sub
+#check' Nat.dvd_sub
 -- При hk : k ∈ s даёт f k ≤ s.sup f. Для f = id это k ≤ s.sup id;
 -- доказательство принадлежности связывает элемент с данным конечным множеством.
-#check Finset.le_sup
+#check' Finset.le_sup
 -- При функции f и hk : k ∈ s получает f k ∣ ∏ i ∈ s, f i:
 -- значение в одном из индексов является множителем всего произведения.
-#check Finset.dvd_prod_of_mem
+#check' Finset.dvd_prod_of_mem
 
 -- Даны h0 : m ≠ 0 и h1 : m ≠ 1. Разбор натурального m отбрасывает
 -- случаи 0 и 1 как противоречащие условиям. В оставшемся случае m имеет вид
@@ -106,40 +106,59 @@ example {p : ℕ} (hp : p.Prime) : ¬ p ∣ 1 := by
   have := hp.two_le
   omega
 
-/- 1. factorial_obstruction
-Дано:
-  {p n : ℕ} (hp : p.Prime) (h : p ∣ Nat.factorial n+1)
-Докажи:
-  n < p
+theorem factorial_obstruction
+  {p n : ℕ} (hp : p.Prime) (h : p ∣ Nat.factorial n+1) :
+  n < p := by
+  obtain ⟨hl, hr⟩ := Nat.prime_def_lt.mp hp
+  by_contra! hc
+  have h_dvd_fact := @Nat.dvd_factorial p n ?_ hc
+  have h_dvd_sub := Nat.dvd_sub h h_dvd_fact
+  conv at h_dvd_sub =>
+    pattern n.factorial + _ - _
+    simp
+  rw [Nat.dvd_one] at h_dvd_sub
+  linarith
+  linarith
 
--/
+--Используй подготовленный exists_prime_factor и своё factorial_obstruction.
+theorem euclid_unbounded
+  (n : ℕ):
+  ∃ p : ℕ, n < p ∧ p.Prime := by
+  have : 2 ≤ n.factorial + 1 := by
+    grind
+  obtain ⟨p, hp, hr⟩ := @exists_prime_factor (n.factorial + 1) this
+  have h_fo := @factorial_obstruction p n hp hr
+  apply Exists.intro p
+  simp [h_fo]
+  simp [hp]
+
+-- Из неограниченности получи формулировку через произвольное конечное множество.
+
+theorem escape_finset
+  (s : Finset ℕ) :
+  ∃ p : ℕ, p.Prime ∧ p ∉ s := by
+  set n := s.sup id with hn
+  obtain ⟨p, hnp, h_ppr⟩ := euclid_unbounded n
+  by_contra! hc
+  specialize hc p h_ppr
+  have := Finset.le_sup (f := id) hc
+  simp at this
+  rw [hn.symm] at this
+  linarith
+
+--Альтернативный механизм Евклида через произведение; s не обязано состоять из простых.
+theorem product_plus_one_escape
+  (s : Finset ℕ) {p : ℕ} (hp : p.Prime) (hd : p ∣ (∏ i ∈ s, i)+1) :
+  p ∉ s := by
+  by_contra! hc
+  have := Finset.dvd_prod_of_mem (f := id) hc
+  simp at this
+  have := Nat.dvd_sub hd this
+  simp at this
+  obtain ⟨hplt2⟩ := @Nat.prime_def_lt.mp hp
+  linarith
 
 
-/- 2. euclid_unbounded
-Дано:
-  (n : ℕ)
-Докажи:
-  ∃ p : ℕ, n < p ∧ p.Prime
-Используй подготовленный exists_prime_factor и своё factorial_obstruction.
--/
-
-
-/- 3. escape_finset
-Дано:
-  (s : Finset ℕ)
-Докажи:
-  ∃ p : ℕ, p.Prime ∧ p ∉ s
-Из неограниченности получи формулировку через произвольное конечное множество.
--/
-
-
-/- 4. product_plus_one_escape
-Дано:
-  (s : Finset ℕ) {p : ℕ} (hp : p.Prime) (hd : p ∣ (∏ i ∈ s, i)+1)
-Докажи:
-  p ∉ s
-Альтернативный механизм Евклида через произведение; s не обязано состоять из простых.
--/
 
 
 /- Проверка по памяти: Чем «для каждого n найдётся p>n» отличается по типу от «вне каждого Finset есть p»? -/
