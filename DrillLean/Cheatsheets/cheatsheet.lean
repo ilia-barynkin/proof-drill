@@ -201,3 +201,12 @@ Embedding.schroeder_bernstein (hf : Injective f) (hg : Injective g) : ∃ h, Bij
 -- принадлежности произвольного элемента.
 
 --rw [Set.ext_iff] at h
+
+--- finsets
+
+--Finset.ext             (h : ∀ (a : α), a ∈ s₁ ↔ a ∈ s₂) : s₁ = s₂
+--Finset.mem_inter       : a ∈ s₁ ∩ s₂ ↔ a ∈ s₁ ∧ a ∈ s₂
+--Finset.mem_union       : a ∈ s ∪ t ↔ a ∈ s ∨ a ∈ t
+--Finset.mem_sdiff       : a ∈ s \ t ↔ a ∈ s ∧ a ∉ t
+--Finset.mem_filter      : a ∈ filter p s ↔ a ∈ s ∧ p a
+--Finset.mem_image       : b ∈ image f s ↔ ∃ a ∈ s, f a = b
