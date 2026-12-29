@@ -34,42 +34,45 @@ Classical.choose_spec h подтверждает его принадлежнос
 В заданиях самостоятельно запиши сигнатуры theorem и доказательства.
 -/
 
+#check' Finset.induction_on
 -- Принимает доказательство для ∅ и шаг для insert a s при a ∉ s
 -- и уже доказанном свойстве s. Затем получает свойство любого заданного Finset.
-#check Finset.induction_on
+#check' Finset.prod_insert
 -- При ha : a ∉ s даёт произведение по insert a s как f a,
 -- умноженное на произведение по s. Условие ha исключает повторный подсчёт элемента.
-#check Finset.prod_insert
+#check' Finset.mem_powerset
 -- t ∈ s.powerset ↔ t ⊆ s. Левая часть говорит о принадлежности
 -- набора t набору подмножеств; правая — о включении элементов t в s.
-#check Finset.mem_powerset
+#check' Finset.mem_biUnion
 -- b ∈ s.biUnion f ↔ ∃ a ∈ s, b ∈ f a.
 -- В свидетельстве существования выбирается индекс a, а не сам элемент b.
-#check Finset.mem_biUnion
+#check' Finset.min
 -- s.min : WithTop α. Тип WithTop α содержит значения α и дополнительное
 -- верхнее значение, используемое для пустого набора.
-#check Finset.min
+#check' Finset.min'
 -- s.min' h : α при h : s.Nonempty. Доказанная непустота позволяет
 -- получить минимум внутри исходного типа.
-#check Finset.min'
+#check' Finset.max
 -- s.max : WithBot α. Дополнительное нижнее значение соответствует
 -- пустому набору; для непустого возвращается поднятый в этот тип максимум.
-#check Finset.max
+#check' Finset.max'
 -- s.max' h : α при h : s.Nonempty; непустота исключает случай без максимума.
-#check Finset.max'
+#check' Finset.inf
 -- s.inf f объединяет значения f через операцию нижней грани.
 -- Нужны соответствующий порядок и верхний элемент для пустого набора.
-#check Finset.inf
+#check' Finset.sup
 -- s.sup f объединяет значения f через операцию верхней грани.
 -- Нужен нижний элемент для пустого набора; в ℕ это 0.
-#check Finset.sup
+#check' Finset.fold
 -- s.fold op b f сворачивает значения f a по a ∈ s с начальным b.
 -- Экземпляры Std.Commutative op и Std.Associative op подтверждают, что результат
 -- не зависит от порядка и расстановки скобок.
-#check Finset.fold
+#check' Finset.mem_toList
 -- a ∈ s.toList ↔ a ∈ s. Переход к списку сохраняет принадлежность,
 -- но конкретный порядок элементов этой эквивалентностью не задаётся.
-#check Finset.mem_toList
+#check' Finset.mem_insert
+
+--#check forall_*
 
 -- Цель — именно эквивалентность из mem_powerset для этих s и t.
 -- Готовая теорема имеет ожидаемый тип и используется без дополнительных шагов.
@@ -86,40 +89,87 @@ example (s : Finset ℕ) (h : s.Nonempty) : Classical.choose h ∈ s :=
 example : (Finset.range 4).fold (fun x y : ℕ => x+y) 0 (fun i => i^2) = 14 := by decide
 -- fold требует ассоциативности и коммутативности; сумма не зависит от порядка.
 
-/- 1. nonzero_product
-Дано:
-  {α : Type*} [DecidableEq α] (s : Finset α) (f : α→ℕ) (h : ∀ x∈s, f x ≠ 0)
-Докажи:
-  (∏ x∈s, f x) ≠ 0
-Докажи через Finset.induction_on.
--/
+-- mil
+#check Finset.induction
+
+example
+  {α : Type*}
+  [DecidableEq α]
+  (f : α → ℕ)
+  (s : Finset α)
+  (h : ∀ x ∈ s, f x ≠ 0)
+:
+  ∏ x ∈ s, f x ≠ 0
+:= by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s anins ih =>
+    rw [prod_insert anins]
+    apply mul_ne_zero
+    · apply h; apply mem_insert_self
+    apply ih
+    intros x xs
+    exact h x (mem_insert_of_mem xs)
+-- /mil
+
+--Докажи через Finset.induction_on.
+theorem nonzero_product
+  {α : Type*}
+  [DecidableEq α]
+  (s : Finset α)
+  (f : α→ℕ)
+  (h : ∀ x ∈ s, f x ≠ 0)
+:
+  (∏ x ∈ s, f x) ≠ 0
+:= by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s has ha =>
+    rw [prod_insert has]
+    rw [forall_mem_insert] at h
+    obtain ⟨hl, hr⟩ := h
+    specialize ha hr
+    exact Nat.mul_ne_zero hl ha
 
 
-/- 2. minimum_is_lower
-Дано:
+theorem minimum_is_lower
   (s : Finset ℕ) (h : s.Nonempty) {x : ℕ} (hx : x∈s)
-Докажи:
+:
   s.min' h ≤ x
+:= by
+  set m := Finset.min' s h with hm
+  obtain ⟨hms, hbs⟩ := (Finset.min'_eq_iff s h m).mp (hm.symm)
+  specialize hbs x hx
+  exact hbs
 
--/
+theorem union_witness
+  {α β : Type*}
+  [DecidableEq β]
+  (s : Finset α)
+  (f : α→Finset β)
+  (y : β)
+:
+  y ∈ s.biUnion f ↔ ∃ x ∈ s, y ∈ f x
+:= by
+  rw [mem_biUnion]
 
-
-/- 3. union_witness
-Дано:
-  {α β : Type*} [DecidableEq β] (s : Finset α) (f : α→Finset β) (y : β)
-Докажи:
-  y∈s.biUnion f ↔ ∃ x∈s, y∈f x
-
--/
-
-
-/- 4. finite_bound
-Дано:
+theorem finite_bound
   (s : Finset ℕ)
-Докажи:
-  ∃ n : ℕ, ∀ x∈s, x<n
-Синтез: переход от конечности к численной границе; повторение №79.
--/
+:
+  ∃ n : ℕ, ∀ x ∈ s, x < n
+:= by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | @insert a s has ha =>
+  obtain ⟨n, ha⟩ := ha
+  apply Exists.intro (n + a + 1)
+  rw [forall_mem_insert]
+  have : a < n + a + 1 := by linarith
+  simp [this]
+  intro x hx
+  specialize ha x hx
+  linarith
+
 
 
 /- Проверка по памяти: Почему нужен ha:a∉s в шаге insert? Что можно выбрать из пустого набора? -/

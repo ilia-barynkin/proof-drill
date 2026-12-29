@@ -210,3 +210,17 @@ Embedding.schroeder_bernstein (hf : Injective f) (hg : Injective g) : ∃ h, Bij
 --Finset.mem_sdiff       : a ∈ s \ t ↔ a ∈ s ∧ a ∉ t
 --Finset.mem_filter      : a ∈ filter p s ↔ a ∈ s ∧ p a
 --Finset.mem_image       : b ∈ image f s ↔ ∃ a ∈ s, f a = b
+
+--Finset.induction_on   (s : Finset α) (empty : motive ∅)
+--                      (insert : ∀ (a : α) (s : Finset α), a ∉ s → motive s → motive (insert a s)) : motive s
+--prod_insert           : a ∉ s → ∏ x ∈ insert a s, f x = f a * ∏ x ∈ s, f x
+--mem_powerset          : s ∈ t.powerset ↔ s ⊆ t
+--mem_biUnion           : b ∈ s.biUnion t ↔ ∃ a ∈ s, b ∈ t a
+--Finset.min            (s : Finset α) : WithTop α
+--min'                  (s : Finset α) (H : s.Nonempty) : α
+--Finset.max            (s : Finset α) : WithBot α
+--max'                  (s : Finset α) (H : s.Nonempty) : α
+--inf                   (s : Finset β) (f : β → α) : α
+--sup                   (s : Finset β) (f : β → α) : α
+--fold                  (op : β → β → β) (b : β) (f : α → β) (s : Finset α) : β
+--mem_toList            : a ∈ s.toList ↔ a ∈ s
